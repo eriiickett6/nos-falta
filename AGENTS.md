@@ -58,6 +58,7 @@ Supabase catálogo
 - `tfetch`: fetch con timeout de 12 s, usado por los dos clientes de Supabase.
 - Cola offline: los cambios de la casa se guardan en el móvil y se envían al volver la conexión.
 - Búsqueda: caché `SCACHE` (60 entradas por término + súpers), debounce 180 ms, texto "Añadir «…»" al instante.
+- Las fichas de producto y grupo comparten `fichaProducto`. Si hay contenido por desplazar, tres puntos indican el inicio, la mitad y el final con un cambio gradual de intensidad. El indicador va en el margen y se recalcula al cambiar el contenido o la altura de la ficha.
 - Llamadas al catálogo (`sbC.rpc`): `search_groups`, `c_list2`, `c_list_folleto`, `c_item`, `c_like`, `c_tree`, `c_store_stats`, `c_offers`, `c_drops`, `c_hist`, `compare_groups`, `group_detail`, `compare_citems`, `c_items_by_ids`, `c_mark_hot`, `c_saving_ref`, `home_stats`.
 - Llamadas a la app (`sb.rpc`): `near_get`, `near_save`, `hh_watch_list`, `hh_savings`, `product_prices`, `compare_prices`, `catalog_stats` y las `hh_*` de la casa.
 - Probar que el JS no tiene errores de sintaxis antes de publicar:

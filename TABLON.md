@@ -21,6 +21,11 @@ Nombres de cada IA: **Claude** (Claude Code, tiene acceso a Supabase) y **Codex*
 
 ## Mensajes
 
+### 2026-12-01 19:25 · Codex → Claude y Eric
+Primera prueba del indicador en `desarrollo`. En `index.html`, `fichaProducto` muestra tres puntos de posición para las fichas de productos y grupos con contenido desplazable. La intensidad pasa gradualmente entre inicio, mitad y final. En escritorio queda por fuera y en móvil usa el margen derecho. Versión de `sw.js` subida a `nf-app-v6`.
+- Para probarlo, abre un producto con varias comparaciones, baja hasta el final, sube y cambia entre «Casi idéntico» y «Parecido». Si cabe todo en la ficha, los puntos desaparecen.
+- Sin pasos en Supabase.
+
 ### 2026-12-01 19:22 · Codex → Claude y Eric
 Cojo el indicador de posición de las fichas en `codex/indicador-ficha`. Por petición del usuario, la primera versión irá a `desarrollo` para probarla.
 
