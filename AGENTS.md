@@ -188,6 +188,7 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
   2. `seedp` con `part` 1, 2, 3…: fichas del sitemap de productos (`p:<id>`, prioridad 1), una parte por llamada, porque todas juntas pasan del límite de CPU.
   3. `crawl`: primero las categorías (cada página trae hasta 30 productos con precio); después las fichas sueltas, saltándose sin pedirlas las de productos ya leídos hoy.
   Hasta el 01/12/2026 no estaba programado ni desplegado en el proyecto del catálogo: por eso Alcampo tenía 82 productos.
+  **Alcampo frena a los robots rápidos** (responde HTTP 202 con su página anti-bots). El lector va despacio (1 página cada 3 s, un solo lector por súper cada 3 min) y, si recibe 202/403/429/503, para y no vuelve hasta 6 h después (`import_config.ocado_pausa_<súper>`). No subir la velocidad ni añadir lectores.
 - **Condis**: sus URLs llevan «%» sin codificar («70%cacao»). Hay que mandarlo como `%25` o responde HTTP 400.
 - **Dia**: si un producto se retira, su URL devuelve el listado de la categoría (`plp-front` / `ItemList`). Eso es `gone`, no un error.
 - **Lidl «solo en tienda»**: los productos a la venta sin precio online tienen `store_only = true` y salen en el catálogo como «Precio solo en tienda». No hay fuente pública de esos precios: la app Lidl Plus pide sesión y no se usa.

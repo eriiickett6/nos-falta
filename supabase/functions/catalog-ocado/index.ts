@@ -8,7 +8,7 @@ const SITES: Record<string, string> = {
   alcampo: 'https://www.compraonline.alcampo.es',
 };
 const UA = 'Mozilla/5.0 (compatible; NosFaltaBot/0.1; proyecto escolar)';
-const PAUSE = 1500;
+const PAUSE = 3000; // una página cada 3 s: con más velocidad Alcampo responde 202 (protección anti-bots)
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 // primer nivel de categoría que NO leemos (no es comida, bebida, higiene, limpieza, bebé ni mascotas, o repite otras)
 const SKIP: Record<string, string[]> = {
@@ -142,6 +142,10 @@ Deno.serve(async (req) => {
 
   if (body.action === 'crawl') {
     const t0 = Date.now();
+    // si el súper nos frenó (202/403/429/503), no se vuelve a intentar hasta que pase la espera
+    const bkey = 'ocado_pausa_' + store;
+    const { data: bl } = await sb.from('import_config').select('value').eq('key', bkey).maybeSingle();
+    if (bl?.value && new Date(bl.value) > new Date()) return J({ ok: true, paused_until: bl.value });
     const { data: q } = await sb.from('c_queue').select('*').eq('store', store).eq('status', 'new').order('prio', { ascending: false }).limit(body.n ?? 30);
     // fichas cuyo producto ya se leyó hoy desde su categoría: no hace falta pedirlas
     const pids = (q || []).filter((j: any) => String(j.ext_id).startsWith('p:')).map((j: any) => String(j.ext_id).slice(2));
@@ -150,7 +154,7 @@ Deno.serve(async (req) => {
       const { data: f } = await sb.from('c_items').select('ext_id').eq('store', store).in('ext_id', pids).gt('updated_at', new Date(Date.now() - 20 * 3600e3).toISOString());
       for (const x of f || []) fresh.add(String(x.ext_id));
     }
-    let saved = 0, bad = 0, skipped = 0;
+    let saved = 0, bad = 0, skipped = 0, blocked = false;
     for (const job of q || []) {
       if (Date.now() - t0 > 100000) break;
       let status = 'done', err: string | null = null;
@@ -160,9 +164,17 @@ Deno.serve(async (req) => {
       try {
         const r = await get(job.url);
         if (r.status === 404) status = 'gone';
-        else if (!r.ok) { status = 'error'; err = 'HTTP ' + r.status; if (r.status === 429 || r.status === 403) await sleep(10000); }
+        else if ([202, 403, 429, 503].includes(r.status)) {
+          // protección anti-bots: paramos, dejamos la ficha en cola y esperamos 6 h (no se intenta saltar)
+          blocked = true;
+          await sb.from('import_config').upsert({ key: bkey, value: new Date(Date.now() + 6 * 3600e3).toISOString() }, { onConflict: 'key' });
+          break;
+        }
+        else if (!r.ok) { status = 'error'; err = 'HTTP ' + r.status; }
         else {
-          const st = state(await r.text());
+          const html = await r.text();
+          const st = state(html);
+          if (!st) { status = 'error'; err = 'sin datos'; throw new Error('sin datos'); }
           const ents = findKey(st, 'productEntities') || {};
           const isCat = String(job.ext_id).startsWith('cat:');
           const ctx = isCat ? catFromUrl(job.url) : undefined;
@@ -186,7 +198,7 @@ Deno.serve(async (req) => {
       await sb.from('c_queue').update({ status, err, last_at: new Date().toISOString(), tries: status === 'error' ? job.tries + 1 : 0 }).eq('store', store).eq('ext_id', job.ext_id);
       await sleep(PAUSE);
     }
-    return J({ ok: true, picked: (q || []).length, saved, skipped, errors: bad, ms: Date.now() - t0 });
+    return J({ ok: true, picked: (q || []).length, saved, skipped, errors: bad, blocked, ms: Date.now() - t0 });
   }
   return J({ error: 'action' });
 });
