@@ -183,7 +183,14 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 - **Mercadona**: dataset abierto de datania en Hugging Face (MIT). Su API bloquea robots, así que no se usa.
   Mercadona a veces quita del nombre visible la variedad que sí está en la URL (ej. su havarti se llama "Queso lonchas cremoso de vaca Hacendado"). `withVariety` añade entre paréntesis las variedades de una lista fija (havarti, emmental, gouda…) que salen en la URL y no en el nombre. Para que se encuentre otra variedad, añádela a `VARIEDADES`.
 - **Open Prices** (Open Food Facts): `openprices` acción `fill`. Sirve de poco en Lidl (unos 90 precios).
-- **Ocado** (Bonpreu/Esclat, Alcampo): páginas de categoría públicas (`catalog-ocado`).
+- **Ocado** (Bonpreu/Esclat, Alcampo): `catalog-ocado`. Su robots.txt solo bloquea login, carrito, pago y (Bonpreu) `/api/`.
+  1. `seed`: categorías hoja del sitemap (`cat:<id>`, prioridad 9). Las de primer nivel que no son comida (juguetes, bricolaje, libros, «per a la llar»…) o están duplicadas (campañas, folletos) quedan en `skip` (lista `SKIP`).
+  2. `seedp` con `part` 1, 2, 3…: fichas del sitemap de productos (`p:<id>`, prioridad 1), una parte por llamada, porque todas juntas pasan del límite de CPU.
+  3. `crawl`: primero las categorías (cada página trae hasta 30 productos con precio); después las fichas sueltas, saltándose sin pedirlas las de productos ya leídos hoy.
+  Hasta el 01/12/2026 no estaba programado ni desplegado en el proyecto del catálogo: por eso Alcampo tenía 82 productos.
+- **Condis**: sus URLs llevan «%» sin codificar («70%cacao»). Hay que mandarlo como `%25` o responde HTTP 400.
+- **Dia**: si un producto se retira, su URL devuelve el listado de la categoría (`plp-front` / `ItemList`). Eso es `gone`, no un error.
+- **Lidl «solo en tienda»**: los productos a la venta sin precio online tienen `store_only = true` y salen en el catálogo como «Precio solo en tienda». No hay fuente pública de esos precios: la app Lidl Plus pide sesión y no se usa.
 - **Gadis**: `catalog-scan` solo detecta cambios por categoría y nunca escribe precios.
 
 ### 5.8 Cambiar la app y publicar

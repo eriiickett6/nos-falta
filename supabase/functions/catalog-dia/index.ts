@@ -125,8 +125,11 @@ Deno.serve(async (req) => {
         if (r.status === 404 || r.status === 410) status = 'gone';
         else if (r.status !== 200) { status = 'error'; err = 'HTTP ' + r.status; if ([202, 403, 429, 503].includes(r.status)) blocked = true; }
         else {
-          const it = parse(await r.text(), r.url || job.url);
-          if (!it) { status = 'error'; err = 'sin datos'; }
+          const html = await r.text();
+          const it = parse(html, r.url || job.url);
+          // producto retirado: Dia devuelve el listado de su categoría (plp-front / ItemList) en vez de la ficha
+          if (!it && /plp-front|"@type":\s*"ItemList"/.test(html)) status = 'gone';
+          else if (!it) { status = 'error'; err = 'sin datos'; }
           else {
             const { _cats, ...row } = it;
             for (const c of _cats as any[]) if (!cats.has(c.ext)) cats.set(c.ext, { store: 'dia', ...c });

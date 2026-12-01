@@ -30,3 +30,10 @@ create unique index if not exists c_mcount_pk on public.c_mcount(item_id);
 -- c_items_deal: 'multi' solo si promo_text es 2x1 / "2ª unidad…" / "N por…"; Lidl con oferta con fecha y sin 30 días de historial → se fía del tachado
 
 -- 27/11/2026: c_store_stats_mv (nº de productos por súper, se refresca cada hora en catalogo-emparejar); c_store_stats() la lee
+
+-- 01/12/2026: Alcampo y Bonpreu (catalog-ocado) programados; Lidl «solo en tienda»
+-- crawl_plan: ocado-alcampo-1/2 y ocado-bonpreu-1/2 (crawl cada 2 min); seed-* y seedp-*-N una vez al día
+-- c_queue de Ocado: 'cat:<id>' (prio 9, primero) y 'p:<id>' (prio 1, ficha suelta; se salta si el producto ya se leyó hoy)
+-- status 'skip' = categoría que no es comida/bebida/higiene/limpieza/bebé/mascotas (o duplicada): no se lee
+-- c_items.store_only: Lidl a la venta pero sin precio online («Precio solo en tienda»). Lo recalcula c_store_only_refresh(),
+--   que llama c_flyer_apply cada 20 min. c_list2 enseña también los store_only; c_list2 y c_item devuelven store_only.

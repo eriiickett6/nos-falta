@@ -1305,7 +1305,8 @@ const kStores=()=>{const z=zStores();const l=z?KSTORES.filter(([id])=>z.includes
 let KMODE=(()=>{try{return localStorage.getItem('nf-cmp')||'rec'}catch(e){return 'rec'}})();
 const kUnit=u=>u==='kg'?'/kg':u==='l'?'/l':'';
 function kPrice(it,big){
-  if(it.price==null)return h('div',{class:big?'bigp':'kprice'},h('span',{class:'s'},'Sin precio online'));
+  // Lidl: productos a la venta sin precio en su web («En tienda»)
+  if(it.price==null)return h('div',{class:big?'bigp':'kprice'},h('span',{class:'s'},it.store_only?'Precio solo en tienda':'Sin precio online'));
   const main=it.loose&&it.unit_price!=null?fmt(it.unit_price)+kUnit(it.unit):fmt(it.price);
   const small=!it.loose&&it.unit_price!=null&&it.unit?fmt(it.unit_price)+kUnit(it.unit):(it.loose&&it.size_label&&/aprox/i.test(it.size_label)?'≈ '+fmt(it.price)+' la pieza':'');
   const old=it.old_price&&it.old_price>it.price?h('s',null,fmt(it.old_price)):null;

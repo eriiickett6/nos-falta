@@ -1,5 +1,6 @@
 // Catálogo de súpers con tienda online Ocado (Bonpreu/Esclat, Alcampo).
-// Leemos las páginas de categoría públicas (robots.txt las permite): cada una trae sus productos con precio.
+// Leemos las páginas de categoría públicas (robots.txt las permite: solo bloquean login, carrito, pago y /api/) y,
+// para los productos que no salen en las primeras 30 de su categoría, la ficha de cada producto del sitemap.
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
 const SITES: Record<string, string> = {
@@ -9,6 +10,13 @@ const SITES: Record<string, string> = {
 const UA = 'Mozilla/5.0 (compatible; NosFaltaBot/0.1; proyecto escolar)';
 const PAUSE = 1500;
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+// primer nivel de categoría que NO leemos (no es comida, bebida, higiene, limpieza, bebé ni mascotas, o repite otras)
+const SKIP: Record<string, string[]> = {
+  alcampo: ['folletos-y-promociones', 'hogar-y-decoración', 'juguetes', 'campañas', 'electrodomésticos', 'bricolaje', 'papelería',
+    'jardín-y-terraza', 'tecnología', 'automóvil', 'libros', 'deportes-y-maletas', 'textil'],
+  bonpreu: ['per-la-llar', 'nadal', 'ofertes', 'novetats', 'avança-t-a-nadal', 'acció-solidària', 'productes-km0'],
+};
+const topOf = (u: string) => decodeURIComponent(u).replace(/^https:\/\/[^/]+\/categories\//, '').split('/')[0];
 const n = (v: unknown) => { const x = parseFloat(String(v ?? '')); return isFinite(x) ? x : null; };
 
 function state(html: string): any {
@@ -83,45 +91,72 @@ Deno.serve(async (req) => {
   if (!base) return J({ error: 'store' });
   const get = (u: string) => fetch(u, { headers: { 'User-Agent': UA, 'Accept-Language': 'es-ES,es;q=0.9,ca;q=0.8' } });
 
+  if (body.action === 'robots') {
+    const r = await get(base + '/robots.txt');
+    return J({ status: r.status, txt: (await r.text()).slice(0, 4000) });
+  }
+
   if (body.action === 'test') {
     const r = await get(body.url); const html = await r.text();
     const st = state(html); const ents = findKey(st, 'productEntities') || {};
     const vals = Object.values(ents) as any[];
     const cat = findKey(st, 'currentCategory');
-    return J({ status: r.status, n: vals.length, cat, raw: vals[0], item: vals[0] ? toItem(store, base, vals[0]) : null });
+    const out = { status: r.status, url: body.url, n: vals.length, cat: cat ? { productCount: cat.productCount, name: cat.name, keys: Object.keys(cat).slice(0, 30) } : null,
+      pag: findKey(st, 'pagination') || findKey(st, 'pageInfo') || null, item: vals[0] ? toItem(store, base, vals[0]) : null };
+    await sb.from('import_config').upsert({ key: 'dbg_ocado_' + store, value: JSON.stringify(out).slice(0, 6000) }, { onConflict: 'key' });
+    return J(out);
   }
 
   if (body.action === 'seed') {
+    // 1) categorías hoja (las que no tienen subcategorías). Lineal: se apuntan todos los «padres» y se quitan.
     const r = await get(base + '/sitemaps/sitemap-categories-part1.xml');
     const xml = await r.text();
-    const locs = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map(m => m[1]).filter(u => u.includes('/categories/'));
-    // solo hojas: categorías que no son prefijo de otra
-    const paths = locs.map(u => ({ u, p: u.replace(/\/[0-9a-f-]{36}$/, '') }));
-    const leaves = paths.filter(a => !paths.some(b => b !== a && b.p.startsWith(a.p + '/')));
-    const rows = leaves.map(x => ({ store, ext_id: 'cat:' + x.u.split('/').pop(), url: x.u, status: 'new' }));
+    const locs: string[] = [];
+    for (const m of xml.matchAll(/<loc>\s*([^<\s]+\/categories\/[^<\s]+)\s*<\/loc>/g)) locs.push(m[1]);
+    const pathOf = (u: string) => u.replace(/\/[0-9a-f-]{36}$/, '');
+    const parents = new Set<string>();
+    for (const u of locs) { const p = pathOf(u); let k = p.lastIndexOf('/'); while (k > 0) { parents.add(p.slice(0, k)); k = p.lastIndexOf('/', k - 1); } }
+    const rows = locs.filter(u => !parents.has(pathOf(u))).map(u => ({ store, ext_id: 'cat:' + u.split('/').pop(), url: u, status: (SKIP[store] || []).includes(topOf(u)) ? 'skip' : 'new', prio: 9 }));
     for (let i = 0; i < rows.length; i += 500) {
       const { error } = await sb.from('c_queue').upsert(rows.slice(i, i + 500), { onConflict: 'store,ext_id' });
       if (error) return J({ error: error.message });
     }
-    // fichas sueltas (para los productos que no salen en las 30 primeras de su categoría)
-    let prods = 0;
-    for (const part of ['sitemap-products-part1.xml', 'sitemap-products-part2.xml', 'sitemap-products-part3.xml']) {
-      const rp = await get(base + '/sitemaps/' + part); if (!rp.ok) break;
-      const px = await rp.text();
-      const pr = [...px.matchAll(/<loc>\s*([^<\s]+\/products\/[^<\s]+\/([0-9A-Za-z]+))\s*<\/loc>/g)].map(m => ({ store, ext_id: 'p:' + m[2], url: m[1], status: 'later' }));
-      for (let i = 0; i < pr.length; i += 1000) await sb.from('c_queue').upsert(pr.slice(i, i + 1000), { onConflict: 'store,ext_id', ignoreDuplicates: true });
-      prods += pr.length;
+    return J({ ok: true, categories: locs.length, leaves: rows.length, skip: rows.filter(r => r.status === 'skip').length });
+  }
+
+  if (body.action === 'seedp') {
+    // 2) fichas de producto, una parte del sitemap por llamada (body.part = 1, 2, 3…), para no pasarnos de CPU.
+    // Todas a la cola con prioridad baja; las que ya salieron hoy en su categoría se saltan sin pedirlas.
+    const part = body.part ?? 1;
+    const rp = await get(base + '/sitemaps/sitemap-products-part' + part + '.xml');
+    if (!rp.ok) return J({ ok: true, part, done: true, status: rp.status });
+    const px = await rp.text();
+    const pr: any[] = [];
+    for (const m of px.matchAll(/<loc>\s*([^<\s]+\/products\/[^<\s]+\/([0-9A-Za-z]+))\s*<\/loc>/g)) pr.push({ store, ext_id: 'p:' + m[2], url: m[1], status: 'new', prio: 1 });
+    for (let i = 0; i < pr.length; i += 1000) {
+      const { error } = await sb.from('c_queue').upsert(pr.slice(i, i + 1000), { onConflict: 'store,ext_id' });
+      if (error) return J({ error: error.message, part });
     }
-    return J({ ok: true, categories: locs.length, leaves: rows.length, products: prods });
+    return J({ ok: true, part, products: pr.length });
   }
 
   if (body.action === 'crawl') {
     const t0 = Date.now();
-    const { data: q } = await sb.from('c_queue').select('*').eq('store', store).eq('status', 'new').limit(body.n ?? 30);
-    let saved = 0, bad = 0;
+    const { data: q } = await sb.from('c_queue').select('*').eq('store', store).eq('status', 'new').order('prio', { ascending: false }).limit(body.n ?? 30);
+    // fichas cuyo producto ya se leyó hoy desde su categoría: no hace falta pedirlas
+    const pids = (q || []).filter((j: any) => String(j.ext_id).startsWith('p:')).map((j: any) => String(j.ext_id).slice(2));
+    const fresh = new Set<string>();
+    if (pids.length) {
+      const { data: f } = await sb.from('c_items').select('ext_id').eq('store', store).in('ext_id', pids).gt('updated_at', new Date(Date.now() - 20 * 3600e3).toISOString());
+      for (const x of f || []) fresh.add(String(x.ext_id));
+    }
+    let saved = 0, bad = 0, skipped = 0;
     for (const job of q || []) {
       if (Date.now() - t0 > 100000) break;
       let status = 'done', err: string | null = null;
+      if (String(job.ext_id).startsWith('p:') && fresh.has(String(job.ext_id).slice(2))) {
+        skipped++; await sb.from('c_queue').update({ status: 'done', err: null, last_at: new Date().toISOString(), tries: 0 }).eq('store', store).eq('ext_id', job.ext_id); continue;
+      }
       try {
         const r = await get(job.url);
         if (r.status === 404) status = 'gone';
@@ -151,7 +186,7 @@ Deno.serve(async (req) => {
       await sb.from('c_queue').update({ status, err, last_at: new Date().toISOString(), tries: status === 'error' ? job.tries + 1 : 0 }).eq('store', store).eq('ext_id', job.ext_id);
       await sleep(PAUSE);
     }
-    return J({ ok: true, picked: (q || []).length, saved, errors: bad, ms: Date.now() - t0 });
+    return J({ ok: true, picked: (q || []).length, saved, skipped, errors: bad, ms: Date.now() - t0 });
   }
   return J({ error: 'action' });
 });

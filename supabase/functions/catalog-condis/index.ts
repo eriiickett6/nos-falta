@@ -139,7 +139,8 @@ Deno.serve(async (req) => {
       if (Date.now() - t0 > 100000) break;
       let status = 'done', err: string | null = null;
       try {
-        const r = await get(job.url);
+        // las URLs de Condis llevan «%» sin codificar («70%cacao», «0%-azucares»): hay que mandarlo como %25
+        const r = await get(job.url.replace(/%(?![0-9A-F]{2}(?:[^0-9A-Za-z]|$))/g, '%25'));
         if (r.status === 404 || r.status === 410) status = 'gone';
         else if (!r.ok || r.status !== 200) { status = 'error'; err = 'HTTP ' + r.status; if ([202, 403, 429, 503].includes(r.status)) blocked = true; }
         else {
