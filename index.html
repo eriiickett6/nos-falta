@@ -291,6 +291,11 @@ a.row:hover,button.row:hover{background:var(--fill)}
 .grab{width:42px;height:5px;border-radius:3px;background:var(--fill-2);margin:2px auto 14px}
 .sheet.product-sheet{scrollbar-width:none}
 .sheet.product-sheet::-webkit-scrollbar{display:none}
+.product-sheet-frame{position:relative;width:min(600px,100%);animation:sheetin .45s var(--ease) both}
+.product-sheet-frame>.product-sheet{width:100%;animation:none}
+.sheet-progress{position:absolute;top:50%;right:3px;transform:translateY(-50%);display:grid;gap:8px;padding:7px 2px;border:1px solid var(--line);border-radius:999px;background:var(--surface);pointer-events:none}
+.sheet-progress span{width:7px;height:7px;border-radius:50%;background:var(--accent-ink);transition:opacity .12s linear}
+@media(min-width:821px){.product-sheet-frame{animation-name:sheetin2}.sheet-progress{right:auto;left:calc(100% + 10px);padding-inline:4px}}
 .sheet-head{display:flex;gap:16px;align-items:center}
 .sheet-head .thumb{width:92px;height:92px;border-radius:18px;box-shadow:var(--sh-1)}
 .sheet-head h2{font-size:21px;font-weight:800;letter-spacing:-.025em;line-height:1.2}
@@ -1222,15 +1227,46 @@ $('#pPriced').addEventListener('click',e=>{P.priced=!P.priced;e.currentTarget.se
 $('#pMore').addEventListener('click',()=>loadProducts(false));
 
 /* ---------- Ficha de grupo ---------- */
-async function openGroup(gid){const root=$('#sheetRoot');
-  const close=()=>{root.replaceChildren();document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc);
-  const sheet=h('div',{class:'sheet product-sheet',role:'dialog','aria-modal':'true',onclick(e){e.stopPropagation()}},h('div',{class:'grab'}),h('div',{class:'empty'},'Comparando supermercados…'));
-  root.replaceChildren(h('div',{class:'scrim',onclick:close},sheet));
+function fichaProducto(carga){
+  const root=$('#sheetRoot');
+  const contenido=h('div',null,h('div',{class:'grab'}),h('div',{class:'empty'},carga));
+  const sheet=h('div',{class:'sheet product-sheet',role:'dialog','aria-modal':'true'},contenido);
+  const puntos=[h('span'),h('span'),h('span')];
+  const indicador=h('div',{class:'sheet-progress','aria-hidden':'true',hidden:true},...puntos);
+  const marco=h('div',{class:'product-sheet-frame',onclick(e){e.stopPropagation()}},sheet,indicador);
+  const close=()=>{if(marco.isConnected)root.replaceChildren()};
+  const esc=e=>{if(e.key==='Escape')close()};
+  function actualizar(){
+    const recorrido=sheet.scrollHeight-sheet.clientHeight;
+    indicador.hidden=recorrido<2;
+    if(indicador.hidden)return;
+    const posicion=2*Math.min(1,Math.max(0,sheet.scrollTop/recorrido));
+    puntos.forEach((p,i)=>{p.style.opacity=String(.28+.72*Math.max(0,1-Math.abs(i-posicion)))});
+  }
+  const medidas=new ResizeObserver(actualizar);
+  const retirada=new MutationObserver(()=>{
+    if(marco.isConnected)return;
+    medidas.disconnect();
+    retirada.disconnect();
+    document.removeEventListener('keydown',esc);
+  });
+  root.replaceChildren(h('div',{class:'scrim',onclick:close},marco));
+  document.addEventListener('keydown',esc);
+  sheet.addEventListener('scroll',actualizar,{passive:true});
+  medidas.observe(sheet);
+  medidas.observe(contenido);
+  retirada.observe(root,{childList:true});
+  actualizar();
+  return {sheet,contenido,close};
+}
+
+async function openGroup(gid){
+  const {sheet,contenido,close}=fichaProducto('Comparando supermercados…');
   const {data,error}=await sbC.rpc('group_detail',{gid});if(error||!data||!data.group){netError(error);close();return}
   const g=data.group,stores=data.stores,prods=data.products,withP=stores.filter(s=>s.has),best=withP[0];let shown=40;
   const img=(best&&best.image_url)||(prods.find(p=>p.image_url)||{}).image_url;
   function draw(){const it=inListG(gid);const last=withP[withP.length-1];
-    sheet.replaceChildren(h('div',{class:'grab'}),
+    contenido.replaceChildren(h('div',{class:'grab'}),
       h('div',{class:'sheet-head'},pic(img),h('div',{style:'min-width:0'},h('h2',null,g.name),h('div',{class:'sub'},pl(prods.length,'producto','productos')+' de '+pl(stores.filter(s=>s.n_products>0).length,'súper','súpers')+(CN[g.category_id]?' · '+CN[g.category_id]:''))),h('button',{class:'x',type:'button','aria-label':'Cerrar',onclick:close},ic('i-x'))),
       h('p',{class:'gtitle'},'El más barato de cada súper'),
       h('div',{class:'group'},...stores.filter(s=>s.n_products>0||s.has).map(s=>h(s.has?'button':'div',{class:'row',type:s.has?'button':null,style:'width:100%;text-align:left',onclick:s.has?()=>openItem(s.product_id):null},slogo(s.store_id),
@@ -1244,14 +1280,12 @@ async function openGroup(gid){const root=$('#sheetRoot');
         h('div',{class:'grow'},h('span',{class:'t'},p.name),h('span',{class:'s'},[p.brand,p.quantity_label,(p.stores||[]).map(sName).join(', ')].filter(Boolean).join(' · '))),
         p.unit_price!=null?h('div',{class:'rp'},h('span',{class:'price num',style:'display:block'},shownP(p.price,p.unit_price,p.unit,p.loose)),h('span',{class:'s'},sName(p.store_id))):null))),
       prods.length>shown?h('div',{class:'more'},h('button',{class:'btn btn-s btn-sm',type:'button',onclick(){shown+=60;draw()}},'Ver más productos')):null);
-    sheet.querySelector('.x').focus()}
+    sheet.querySelector('.x').focus({preventScroll:true})}
   draw()}
 
 /* ---------- Ficha ---------- */
-async function openProduct(pid){const root=$('#sheetRoot');
-  const close=()=>{root.replaceChildren();document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc);
-  const sheet=h('div',{class:'sheet product-sheet',role:'dialog','aria-modal':'true',onclick(e){e.stopPropagation()}},h('div',{class:'grab'}),h('div',{class:'empty'},'Buscando el mejor precio…'));
-  root.replaceChildren(h('div',{class:'scrim',onclick:close},sheet));
+async function openProduct(pid){
+  const {sheet,contenido,close}=fichaProducto('Buscando el mejor precio…');
   const [pr,rows]=await Promise.all([sb.from('products').select('*').eq('id',pid).single(),sb.rpc('product_prices',{pid})]);
   if(pr.error||rows.error){netError(pr.error||rows.error);close();return}
   const p=pr.data,ps=rows.data;
@@ -1273,7 +1307,7 @@ async function openProduct(pid){const root=$('#sheetRoot');
       h('div',{class:'grow'},h('span',{class:sub?'s':'t2'},m.name),h('span',{class:'s'},[m.brand,m.size_label].filter(Boolean).join(' · ')),h('span',{class:'tag '+KIND[m.kind][1],style:'margin-top:3px'},KIND[m.kind][0])),
       h('div',{class:'rp'},h('span',{class:'price num',style:'display:block;text-align:right'},m.loose&&m.unit_price!=null?fmt(m.unit_price)+kUnit(m.unit):fmt(m.price)),
         !m.loose&&m.unit_price!=null?h('span',{class:'s num',style:'display:block;text-align:right'},fmt(m.unit_price)+kUnit(m.unit)):null));
-    sheet.replaceChildren(h('div',{class:'grab'}),
+    contenido.replaceChildren(h('div',{class:'grab'}),
       h('div',{class:'sheet-head'},pic(p.image_url),h('div',{style:'min-width:0'},h('h2',null,p.name),h('div',{class:'sub'},[p.brand,p.quantity_label,CN[p.category_id]].filter(Boolean).join(' · ')),p.own_brand_of?h('span',{class:'tag tag-n',style:'margin-top:4px'},'Marca propia de '+sName(p.own_brand_of)):null),h('button',{class:'x',type:'button','aria-label':'Cerrar',onclick:close},ic('i-x'))),
       h('p',{class:'gtitle'},'Precio en cada supermercado'),
       h('div',{class:'seg',role:'group','aria-label':'Cómo de parecido',style:'margin-bottom:10px'},...[['strict','Iguales'],['rec','Iguales y parecidos']].map(([m,l])=>h('button',{type:'button','aria-pressed':String(KMODE===m),onclick(){KMODE=m;try{localStorage.setItem('nf-cmp',m)}catch(e){}draw()}},l))),
@@ -1293,7 +1327,7 @@ async function openProduct(pid){const root=$('#sheetRoot');
       p.image_credit?h('p',{class:'foot-note'},'Foto: '+p.image_credit):null,
       h('div',{style:'display:flex;gap:10px;margin-top:14px'},
         h('button',{class:'btn btn-p',type:'button',style:'flex:1',async onclick(){await addProduct(p);draw()}},it?'Añadir otro ('+it.qty+' en la lista)':'Añadir a mi lista'+(best!=null?' · desde '+fmt(best):''))));
-    sheet.querySelector('.x').focus()}
+    sheet.querySelector('.x').focus({preventScroll:true})}
   draw()}
 
 
@@ -1422,10 +1456,8 @@ function kDiff(a,b){
   if(!same&&a.unit_price!=null&&b.unit_price!=null&&a.unit&&a.unit===b.unit){va=a.unit_price;vb=b.unit_price;by=kUnit(a.unit)}
   const d=r2(vb-va);if(Math.abs(d)<0.005)return h('span',{class:'diff'},'Mismo precio');
   return h('span',{class:'diff '+(d<0?'good':'bad')},fmt(Math.abs(d))+by+(d<0?' más barato':' más caro')+' ('+Math.round(Math.abs(d)/va*100)+'%)')}
-async function openItem(id,productoFolleto){const root=$('#sheetRoot');loadWatch();
-  const close=()=>{root.replaceChildren();document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc);
-  const sheet=h('div',{class:'sheet product-sheet',role:'dialog','aria-modal':'true',onclick(e){e.stopPropagation()}},h('div',{class:'grab'}),h('div',{class:'empty'},'Buscando en otros supermercados…'));
-  root.replaceChildren(h('div',{class:'scrim',onclick:close},sheet));
+async function openItem(id,productoFolleto){loadWatch();
+  const {sheet,contenido,close}=fichaProducto('Buscando en otros supermercados…');
   const {data,error}=await sbC.rpc('c_item',{p_id:id});
   const it=data?.item||productoFolleto;if(!it){netError(error);close();return}
   const all=data?.matches||[];let added=false;let HI=null;sbC.rpc('c_hist',{p_id:id}).then(r=>{HI=r.data;if(sheet.isConnected)draw()});
@@ -1433,7 +1465,7 @@ async function openItem(id,productoFolleto){const root=$('#sheetRoot');loadWatch
   if(miss.length){const r=await sbC.rpc('c_like',{p_name:it.name,p_brand:null,p_qty:it.size_label||null,p_stores:miss,p_per:1});
     for(const g of (r.data||[]))for(const m of g.items)if(m.kind!=='parecido'||m.score>=0.5)all.push({...m,store:g.store,strict:m.kind==='igual'})}
   function draw(){const ms=KMODE==='strict'?all.filter(m=>m.strict):all;
-    sheet.replaceChildren(h('div',{class:'grab'}),
+    contenido.replaceChildren(h('div',{class:'grab'}),
       h('div',{class:'sheet-head'},pic(it.image_url),h('div',{style:'min-width:0'},h('h2',null,it.name),h('div',{class:'sub'},[kName(it.store),it.brand,it.size_label].filter(Boolean).join(' · ')),h('div',{class:'sub'},[it.top_name,it.cat_name].filter(Boolean).join(' › '))),h('button',{class:'x',type:'button','aria-label':'Cerrar',onclick:close},ic('i-x'))),
       kPrice(it,true),
       it.price==null?null:it.promo_text&&promoAvg(it)?h('span',{class:'tag tag-g'},'Promo: '+it.promo_text+' · '+fmt(it.price)+' una unidad; comprando '+promoAvg(it).n+' sale a '+fmt(promoAvg(it).avg)+' cada una'):/lidl plus/i.test(it.promo_text||'')?h('span',{class:'tag tag-g'},'Precio con Lidl Plus (la app gratuita de Lidl)'+(it.old_price&&it.old_price>it.price?' · antes '+fmt(it.old_price):'')):(it.old_price&&it.old_price>it.price?h('span',{class:'tag tag-g'},'Rebaja real · antes '+fmt(it.old_price)+(it.promo_until?' · hasta el '+new Date(it.promo_until).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'')):''),
@@ -1457,7 +1489,7 @@ async function openItem(id,productoFolleto){const root=$('#sheetRoot');loadWatch
       h('p',{class:'foot-note'},KMODE==='strict'?'Casi idéntico: mismo tipo, misma variedad y casi el mismo tamaño (±5%).':'Parecido: mismo tipo y variedad, tamaño parecido (±30%). Si el tamaño cambia, comparamos el precio por kilo o litro.'),
       h('div',{style:'display:flex;gap:10px;margin-top:14px'},h('button',{class:'btn btn-p',type:'button',style:'flex:1',async onclick(){await addCItem(it);added=true;draw()}},added?'Añadido ✓ · añadir otro':'Añadir a mi lista'),
         SES?h('button',{class:'btn btn-s'+(isWatched(it.id)?' on':''),type:'button','aria-pressed':String(isWatched(it.id)),title:'Avisarme si baja de precio',async onclick(){await toggleWatch(it);draw()}},ic('i-bell'),isWatched(it.id)?'Vigilando':'Avisar si baja'):null));
-    sheet.querySelector('.x').focus()}
+    sheet.querySelector('.x').focus({preventScroll:true})}
   draw()}
 
 /* ---------- Lista ---------- */

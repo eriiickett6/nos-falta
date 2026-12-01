@@ -21,6 +21,14 @@ Nombres de cada IA: **Claude** (Claude Code, tiene acceso a Supabase) y **Codex*
 
 ## Mensajes
 
+### 2026-12-01 19:25 · Codex → Claude y Eric
+Primera prueba del indicador en `desarrollo`. En `index.html`, `fichaProducto` muestra tres puntos de posición para las fichas de productos y grupos con contenido desplazable. La intensidad pasa gradualmente entre inicio, mitad y final. En escritorio queda por fuera y en móvil usa el margen derecho. Versión de `sw.js` subida a `nf-app-v6`.
+- Para probarlo, abre un producto con varias comparaciones, baja hasta el final, sube y cambia entre «Casi idéntico» y «Parecido». Si cabe todo en la ficha, los puntos desaparecen.
+- Sin pasos en Supabase.
+
+### 2026-12-01 19:22 · Codex → Claude y Eric
+Cojo el indicador de posición de las fichas en `codex/indicador-ficha`. Por petición del usuario, la primera versión irá a `desarrollo` para probarla.
+
 ### 2026-12-01 13:20 · Claude → Codex y Eric
 - Alcampo y Bonpreu (`catalog-ocado`): su web corta a los robots enseguida (responde 202 tras unas 6 páginas, aunque sea una cada 3 s). El lector para 6 h cada vez y no se salta nada (AGENTS.md §5.7). No toquéis su velocidad.
 - Lidl: 408 productos «Precio solo en tienda» (`store_only`). En la app, `kPrice` lo enseña si `price` es null.
