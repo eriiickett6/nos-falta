@@ -8,7 +8,9 @@ const SITES: Record<string, string> = {
   alcampo: 'https://www.compraonline.alcampo.es',
 };
 const UA = 'Mozilla/5.0 (compatible; NosFaltaBot/0.1; proyecto escolar)';
-const PAUSE = 3000; // una página cada 3 s: con más velocidad Alcampo responde 202 (protección anti-bots)
+// Lo básico de la compra se lee primero (prio 10); el resto después (prio 9).
+const BASIC = /(leche|llet|huevo|ou[s-]|lact|yogur|iogurt|pan[-/]|pa-|fleca|panader|fruta|fruit|verdur|carn|pollo|pollastre|pescad|peix|aceite|oli[-/]|arroz|arròs|pasta|legumbre|llegum|caf[eè]|agua|aigua|limpieza|neteja|drogu|papel-higi|paper-higi|detergent|higiene|bebe|nadons|pañal|bolquer|conserva|embutid|charcut|xarcut|queso|formatge|congel)/i;
+const PAUSE = 3000; // una página cada 3 s; además el plan solo pide 3 páginas cada 15 min: con más, Alcampo y Bonpreu responden 202 (protección anti-bots)
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 // primer nivel de categoría que NO leemos (no es comida, bebida, higiene, limpieza, bebé ni mascotas, o repite otras)
 const SKIP: Record<string, string[]> = {
@@ -116,9 +118,10 @@ Deno.serve(async (req) => {
     const pathOf = (u: string) => u.replace(/\/[0-9a-f-]{36}$/, '');
     const parents = new Set<string>();
     for (const u of locs) { const p = pathOf(u); let k = p.lastIndexOf('/'); while (k > 0) { parents.add(p.slice(0, k)); k = p.lastIndexOf('/', k - 1); } }
-    const rows = locs.filter(u => !parents.has(pathOf(u))).map(u => ({ store, ext_id: 'cat:' + u.split('/').pop(), url: u, status: (SKIP[store] || []).includes(topOf(u)) ? 'skip' : 'new', prio: 9 }));
+    const rows = locs.filter(u => !parents.has(pathOf(u))).map(u => ({ store, ext_id: 'cat:' + u.split('/').pop(), url: u, status: (SKIP[store] || []).includes(topOf(u)) ? 'skip' : 'new', prio: BASIC.test(decodeURIComponent(pathOf(u))) ? 10 : 9 }));
     for (let i = 0; i < rows.length; i += 500) {
-      const { error } = await sb.from('c_queue').upsert(rows.slice(i, i + 500), { onConflict: 'store,ext_id' });
+      // las que ya están en cola no se tocan (si no, cada día volverían a «new» y no se avanzaría nunca)
+      const { error } = await sb.from('c_queue').upsert(rows.slice(i, i + 500), { onConflict: 'store,ext_id', ignoreDuplicates: true });
       if (error) return J({ error: error.message });
     }
     return J({ ok: true, categories: locs.length, leaves: rows.length, skip: rows.filter(r => r.status === 'skip').length });
@@ -134,7 +137,7 @@ Deno.serve(async (req) => {
     const pr: any[] = [];
     for (const m of px.matchAll(/<loc>\s*([^<\s]+\/products\/[^<\s]+\/([0-9A-Za-z]+))\s*<\/loc>/g)) pr.push({ store, ext_id: 'p:' + m[2], url: m[1], status: 'new', prio: 1 });
     for (let i = 0; i < pr.length; i += 1000) {
-      const { error } = await sb.from('c_queue').upsert(pr.slice(i, i + 1000), { onConflict: 'store,ext_id' });
+      const { error } = await sb.from('c_queue').upsert(pr.slice(i, i + 1000), { onConflict: 'store,ext_id', ignoreDuplicates: true });
       if (error) return J({ error: error.message, part });
     }
     return J({ ok: true, part, products: pr.length });
@@ -146,7 +149,12 @@ Deno.serve(async (req) => {
     const bkey = 'ocado_pausa_' + store;
     const { data: bl } = await sb.from('import_config').select('value').eq('key', bkey).maybeSingle();
     if (bl?.value && new Date(bl.value) > new Date()) return J({ ok: true, paused_until: bl.value });
-    const { data: q } = await sb.from('c_queue').select('*').eq('store', store).eq('status', 'new').order('prio', { ascending: false }).limit(body.n ?? 30);
+    let { data: q } = await sb.from('c_queue').select('*').eq('store', store).eq('status', 'new').order('prio', { ascending: false }).order('last_at', { ascending: true, nullsFirst: true }).limit(body.n ?? 30);
+    if (!q?.length) {
+      // cola vacía: las categorías leídas hace más de 3 días vuelven a la cola para refrescar precios
+      await sb.from('c_queue').update({ status: 'new' }).eq('store', store).eq('status', 'done').like('ext_id', 'cat:%').lt('last_at', new Date(Date.now() - 3 * 86400e3).toISOString());
+      return J({ ok: true, picked: 0, refilled: true });
+    }
     // fichas cuyo producto ya se leyó hoy desde su categoría: no hace falta pedirlas
     const pids = (q || []).filter((j: any) => String(j.ext_id).startsWith('p:')).map((j: any) => String(j.ext_id).slice(2));
     const fresh = new Set<string>();
