@@ -37,3 +37,5 @@ create unique index if not exists c_mcount_pk on public.c_mcount(item_id);
 -- status 'skip' = categoría que no es comida/bebida/higiene/limpieza/bebé/mascotas (o duplicada): no se lee
 -- c_items.store_only: Lidl a la venta pero sin precio online («Precio solo en tienda»). Lo recalcula c_store_only_refresh(),
 --   que llama c_flyer_apply cada 20 min. c_list2 enseña también los store_only; c_list2 y c_item devuelven store_only.
+
+-- 01/12/2026: c_fix_cat — cervezas en catalán («cervesa», «cerveses», sección «Celler») a alcohol.cerveza; bebidas que el nombre manda a mascotas (vino «Gato Negro») vuelven a la sección de la web

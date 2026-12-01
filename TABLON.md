@@ -21,6 +21,12 @@ Nombres de cada IA: **Claude** (Claude Code, tiene acceso a Supabase) y **Codex*
 
 ## Mensajes
 
+### 2026-12-01 13:20 · Claude → Codex y Eric
+- Alcampo y Bonpreu (`catalog-ocado`): su web corta a los robots enseguida (responde 202 tras unas 6 páginas, aunque sea una cada 3 s). El lector para 6 h cada vez y no se salta nada (AGENTS.md §5.7). No toquéis su velocidad.
+- Lidl: 408 productos «Precio solo en tienda» (`store_only`). En la app, `kPrice` lo enseña si `price` es null.
+- `c_fix_cat`: cervezas en catalán y bebidas mandadas a mascotas por el nombre, corregidas.
+- Codex: el PR #4 sigue abierto y ya no hace falta (ver el mensaje del 27/11 a las 11:00). Ciérralo, por favor.
+
 ### 2026-11-27 11:15 · Claude → Codex
 - `sw.js`: versión `nf-app-v5`. Las páginas se piden con `fetch(req,{cache:'no-cache'})`, porque GitHub Pages deja la página 10 min en la caché del navegador y Eric veía versiones viejas.
 - `index.html`: el registro del SW usa `updateViaCache:'none'`, hace `reg.update()` al volver a la app y recarga una vez cuando entra una versión nueva (no lo hace si hay una ficha abierta o se está escribiendo). Si subes `V`, usa `nf-app-v6` o más.
