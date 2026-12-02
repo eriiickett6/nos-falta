@@ -724,6 +724,7 @@ button.link{background:none;border:0;padding:0;color:var(--accent-ink);font:inhe
       <h1 id="topTitle">Inicio</h1>
       <a href="#comparar" aria-label="Comparar precios"><svg class="i"><use href="#i-scale"/></svg></a>
       <a href="#zona" aria-label="Mi zona"><svg class="i"><use href="#i-pin"/></svg></a>
+      <a href="#idioma" id="langTop" role="button" aria-label="Idioma"><svg class="i"><use href="#i-globe"/></svg></a>
       <a href="#sobre" aria-label="Sobre Nos Falta"><svg class="i"><use href="#i-info"/></svg></a>
     </header>
 
@@ -1807,7 +1808,7 @@ function applyTheme(){const d=isDark();document.documentElement.classList.toggle
   const b=$('#themeBtn');if(b){b.querySelector('use').setAttribute('href',d?'#i-sun':'#i-moon');b.querySelector('span').textContent=d?'Modo claro':'Modo oscuro'}}
 function setTheme(t){THEME=t;try{localStorage.setItem('nf-theme',t)}catch(e){}applyTheme();rAcct()}
 mqDark.addEventListener('change',()=>{if(THEME==='auto')applyTheme()});
-{const b=$('#themeBtn');if(b)b.addEventListener('click',()=>setTheme(isDark()?'light':'dark'));{const lb=$('#langBtn');if(lb){lb.querySelector('span').textContent=(LANGS.find(x=>x[0]===(window.NF_LANG?NF_LANG.LANG:'es'))||LANGS[0])[1];lb.addEventListener('click',openLangPick)}}const o=$('#outBtn');if(o)o.addEventListener('click',()=>signOut())}
+{const b=$('#themeBtn');if(b)b.addEventListener('click',()=>setTheme(isDark()?'light':'dark'));{const lb=$('#langBtn');if(lb){lb.querySelector('span').textContent=(LANGS.find(x=>x[0]===(window.NF_LANG?NF_LANG.LANG:'es'))||LANGS[0])[1];lb.addEventListener('click',openLangPick)}}{const lt=$('#langTop');if(lt)lt.addEventListener('click',e=>{e.preventDefault();openLangPick()})}const o=$('#outBtn');if(o)o.addEventListener('click',()=>signOut())}
 applyTheme();
 function openInvite(){if(!SES||!ST.household)return;const root=$('#sheetRoot');const close=()=>root.replaceChildren();const code=SES.code;
   const url=location.origin+location.pathname+'?casa='+code;const text='¡Únete a «'+ST.household.name+'» en Nos Falta para hacer la lista de la compra juntos! Código: '+prettyCode(code);
