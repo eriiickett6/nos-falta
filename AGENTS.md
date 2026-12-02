@@ -99,7 +99,7 @@ Si creas una vista materializada nueva que lea el navegador: `grant select … t
 - `catalogo-emparejar` (:17 cada 3 h desde el 02/12/2026; antes cada hora) → `c_refresh_light()` + refresco de vistas.
 - `estadisticas-supers` (:47 cada hora) → solo `c_store_stats_mv` (cuántos productos tiene cada súper).
 - `catalogo-emparejar-diario` (01:07) → `c_refresh()` completo + `c_mcount`.
-- **Disk IO**: el proyecto del catálogo es pequeño y el 02/12/2026 Supabase avisó de que gastaba su presupuesto de disco. Cuando se agota, las consultas van lentas y la app dice «No se han podido cargar los productos». No añadir trabajos programados frecuentes ni lectores nuevos sin mirar antes el gasto.
+- **Disk IO**: el proyecto del catálogo es pequeño y el 02/12/2026 Supabase avisó de que gastaba su presupuesto de disco. Cuando se agota, las consultas van lentas y la app dice «No se han podido cargar los productos». No añadir trabajos programados frecuentes ni lectores nuevos sin mirar antes el gasto. Los productos iguales no se reescriben (trigger `c_items_zz_noop`, 20 h) y el historial solo guarda cambios de precio o una línea por semana (`c_price_hist_same`): un lector puede hacer upsert siempre, pero el `select()` de vuelta no trae las filas que no cambiaron.
 - `bajadas-de-precio` (cada 6 h desde el 02/12/2026), `calentar-busqueda` (cada 10 min, `pg_prewarm`).
 
 ### Búsqueda: reglas de precisión
