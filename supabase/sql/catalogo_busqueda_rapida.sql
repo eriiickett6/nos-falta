@@ -53,3 +53,7 @@ create unique index if not exists c_mcount_pk on public.c_mcount(item_id);
 -- 02/12/2026 (tarde): c_list_cache — la primera página de «Todo · Más relevantes» de cada súper (y '*' = todos)
 --   se guarda ya calculada cada hora (cron estadisticas-supers → c_list_cache_refresh()). c_list2 la devuelve
 --   directamente si no hay búsqueda, categoría, orden distinto ni filtros (1 ms en vez de 1-2,5 s con la máquina frenada).
+
+-- 02/12/2026 (noche): c_list2 acepta p_q con alternativas separadas por «|» («leche|llet|esne|leite»), para buscar en
+--   cualquier idioma. Cada alternativa se normaliza; el filtro es (nname like '%alt%' or …) (palabras de 1-2 letras: como
+--   palabra suelta, «pa %» / «% pa %» / «% pa») y la expresión regular \m(alt1|alt2…). Sin «|» funciona igual que antes.
