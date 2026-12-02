@@ -7,6 +7,7 @@
 <meta name="description" content="Política de privacidad, aviso legal, cookies y condiciones de uso de Nos Falta.">
 <link rel="icon" type="image/png" sizes="32x32" href="img/brand/logo-32.png">
 <meta name="robots" content="noindex">
+<script src="i18n.js"></script>
 <style>
 :root{--bg:#F6F4EF;--card:#fff;--ink:#14181F;--mut:#5B6270;--ln:#E6E2D8;--br:#0F3D2E;--ac:#F26B1D}
 @media (prefers-color-scheme:dark){:root{--bg:#0C0F12;--card:#151A1F;--ink:#ECEFF3;--mut:#A4ACB8;--ln:#252C34;--br:#7FD1A9}}
@@ -107,6 +108,7 @@ Escribe a <mark>[privacidad@…]</mark> desde el email de tu cuenta. Te contesta
 <tr><th>Nombre</th><th>Para qué</th><th>Duración</th></tr>
 <tr><td><code>sb-…-auth-token</code></td><td>Mantener tu sesión iniciada</td><td>Hasta que cierres sesión</td></tr>
 <tr><td><code>nf-theme</code></td><td>Recordar modo claro u oscuro</td><td>Hasta que la borres</td></tr>
+<tr><td><code>nf-lang</code></td><td>Recordar el idioma que eliges</td><td>Hasta que la borres</td></tr>
 <tr><td><code>nf-cmp</code></td><td>Recordar los súpers que eliges en Comparar</td><td>Hasta que la borres</td></tr>
 <tr><td><code>nf-cache-*</code>, <code>nf-outbox</code></td><td>Usar la app sin internet y enviar los cambios cuando vuelva la conexión</td><td>Se borra al cerrar sesión</td></tr>
 <tr><td>Caché de la app (service worker)</td><td>Que la app abra rápido y sin conexión</td><td>Se renueva con cada versión</td></tr>
@@ -136,5 +138,6 @@ Escribe a <mark>[privacidad@…]</mark> desde el email de tu cuenta. Te contesta
 
 <p class="mut" style="margin-top:3em">Contacto: <mark>[hola@…]</mark></p>
 </main>
+<script>if(window.NF_LANG)NF_LANG.start();</script>
 </body>
 </html>
