@@ -96,9 +96,11 @@ Si creas una vista materializada nueva que lea el navegador: `grant select … t
 ### Cron (pg_cron)
 
 - `catalogo-tick` cada minuto → `ops.tick()` → ejecuta lo que toque de `ops.crawl_plan`.
-- `catalogo-emparejar` (:17 cada hora) → `c_refresh_light()` + refresco de vistas.
+- `catalogo-emparejar` (:17 cada 3 h desde el 02/12/2026; antes cada hora) → `c_refresh_light()` + refresco de vistas.
+- `estadisticas-supers` (:47 cada hora) → solo `c_store_stats_mv` (cuántos productos tiene cada súper).
 - `catalogo-emparejar-diario` (01:07) → `c_refresh()` completo + `c_mcount`.
-- `bajadas-de-precio` (cada 3 h), `calentar-busqueda` (cada 10 min, `pg_prewarm`).
+- **Disk IO**: el proyecto del catálogo es pequeño y el 02/12/2026 Supabase avisó de que gastaba su presupuesto de disco. Cuando se agota, las consultas van lentas y la app dice «No se han podido cargar los productos». No añadir trabajos programados frecuentes ni lectores nuevos sin mirar antes el gasto.
+- `bajadas-de-precio` (cada 6 h desde el 02/12/2026), `calentar-busqueda` (cada 10 min, `pg_prewarm`).
 
 ### Búsqueda: reglas de precisión
 
