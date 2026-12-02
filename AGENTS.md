@@ -97,9 +97,11 @@ Si creas una vista materializada nueva que lea el navegador: `grant select … t
 ### Cron (pg_cron)
 
 - `catalogo-tick` cada minuto → `ops.tick()` → ejecuta lo que toque de `ops.crawl_plan`.
-- `catalogo-emparejar` (:17 cada hora) → `c_refresh_light()` + refresco de vistas.
+- `catalogo-emparejar` (:17 cada 3 h desde el 02/12/2026; antes cada hora) → `c_refresh_light()` + refresco de vistas.
+- `estadisticas-supers` (:47 cada hora) → `c_store_stats_mv` (cuántos productos tiene cada súper) y `c_list_cache_refresh()` (primera página ya calculada de cada súper; si cambias las columnas de `c_list2`, recalcúlala).
 - `catalogo-emparejar-diario` (01:07) → `c_refresh()` completo + `c_mcount`.
-- `bajadas-de-precio` (cada 3 h), `calentar-busqueda` (cada 10 min, `pg_prewarm`).
+- **Disk IO**: el proyecto del catálogo es pequeño y el 02/12/2026 Supabase avisó de que gastaba su presupuesto de disco. Cuando se agota, las consultas van lentas y la app dice «No se han podido cargar los productos». No añadir trabajos programados frecuentes ni lectores nuevos sin mirar antes el gasto. Los productos iguales no se reescriben (trigger `c_items_zz_noop`, 20 h) y el historial solo guarda cambios de precio o una línea por semana (`c_price_hist_same`): un lector puede hacer upsert siempre, pero el `select()` de vuelta no trae las filas que no cambiaron.
+- `bajadas-de-precio` (cada 6 h desde el 02/12/2026), `calentar-busqueda` (cada 10 min, `pg_prewarm`).
 
 ### Búsqueda: reglas de precisión
 
@@ -189,7 +191,7 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
   2. `seedp` con `part` 1, 2, 3…: fichas del sitemap de productos (`p:<id>`, prioridad 1), una parte por llamada, porque todas juntas pasan del límite de CPU.
   3. `crawl`: primero las categorías (cada página trae hasta 30 productos con precio); después las fichas sueltas, saltándose sin pedirlas las de productos ya leídos hoy.
   Hasta el 01/12/2026 no estaba programado ni desplegado en el proyecto del catálogo: por eso Alcampo tenía 82 productos.
-  **Alcampo frena a los robots rápidos** (responde HTTP 202 con su página anti-bots). Bonpreu igual. El lector va muy despacio (desde el 01/12/2026: 3 páginas cada 15 min, una cada 3 s, un solo lector por súper) y, si recibe 202/403/429/503, para y no vuelve hasta 6 h después (`import_config.ocado_pausa_<súper>`). No subir la velocidad ni añadir lectores.
+  **Alcampo frena a los robots rápidos** (responde HTTP 202 con su página anti-bots). Bonpreu igual. El lector va muy despacio (3 páginas cada 10 min desde el 02/12/2026, una cada 3 s, un solo lector por súper; con 30 páginas cada 3 min nos frenaban, con 3 cada 15 min no) y, si recibe 202/403/429/503, para y no vuelve hasta 6 h después (`import_config.ocado_pausa_<súper>`). No subir la velocidad ni añadir lectores sin que Eric lo pida, y siempre en pasos pequeños.
   Orden de lectura: primero lo básico de la compra (leche, huevos, pan, fruta, carne, pescado, limpieza, bebé…: `prio` 10, regex `BASIC`), luego el resto de categorías (9) y al final las fichas sueltas (1). `seed`/`seedp` ya no reinician lo leído (`ignoreDuplicates`); cuando la cola se vacía, las categorías leídas hace más de 3 días vuelven a «new».
 - **Condis**: sus URLs llevan «%» sin codificar («70%cacao»). Hay que mandarlo como `%25` o responde HTTP 400.
 - **Dia**: si un producto se retira, su URL devuelve el listado de la categoría (`plp-front` / `ItemList`). Eso es `gone`, no un error.

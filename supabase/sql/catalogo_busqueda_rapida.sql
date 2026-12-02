@@ -39,3 +39,17 @@ create unique index if not exists c_mcount_pk on public.c_mcount(item_id);
 --   que llama c_flyer_apply cada 20 min. c_list2 enseña también los store_only; c_list2 y c_item devuelven store_only.
 
 -- 01/12/2026: c_fix_cat — cervezas en catalán («cervesa», «cerveses», sección «Celler») a alcohol.cerveza; bebidas que el nombre manda a mascotas (vino «Gato Negro») vuelven a la sección de la web
+
+-- 02/12/2026: c_list2 — la CTE f ya no copia i.* (filas muy anchas que iban a disco): solo las columnas que se devuelven. De ~1,5 s a ~50 ms por súper; con la base cargada pasaba de 3 s (statement_timeout de anon) y la app decía «No se han podido cargar los productos».
+
+-- 02/12/2026: menos escritura en disco (Supabase avisó del «Disk IO budget»)
+-- c_items: trigger c_items_zz_noop → c_items_skip_noop(): si un lector vuelve a guardar un producto igual
+--   (sin contar updated_at, checked_at ni nname, que es calculada) y ya se guardó en las últimas 20 h, no se escribe.
+-- c_price_hist: trigger c_price_hist_same → c_price_hist_skip_same(): línea nueva solo si cambia el precio,
+--   o una por semana si sigue igual (c_drops_mv necesita ≥3 días en 30 y la referencia de 30 días).
+-- c_hist: la gráfica añade el precio de hoy si no hay línea de hoy.
+-- c_refresh_light: Condis y Lidl ya aplican c_fix_cat al poner la categoría (antes ~225 productos cambiaban de categoría y volvían cada vez).
+
+-- 02/12/2026 (tarde): c_list_cache — la primera página de «Todo · Más relevantes» de cada súper (y '*' = todos)
+--   se guarda ya calculada cada hora (cron estadisticas-supers → c_list_cache_refresh()). c_list2 la devuelve
+--   directamente si no hay búsqueda, categoría, orden distinto ni filtros (1 ms en vez de 1-2,5 s con la máquina frenada).
