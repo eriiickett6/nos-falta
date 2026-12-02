@@ -49,3 +49,7 @@ create unique index if not exists c_mcount_pk on public.c_mcount(item_id);
 --   o una por semana si sigue igual (c_drops_mv necesita ≥3 días en 30 y la referencia de 30 días).
 -- c_hist: la gráfica añade el precio de hoy si no hay línea de hoy.
 -- c_refresh_light: Condis y Lidl ya aplican c_fix_cat al poner la categoría (antes ~225 productos cambiaban de categoría y volvían cada vez).
+
+-- 02/12/2026 (tarde): c_list_cache — la primera página de «Todo · Más relevantes» de cada súper (y '*' = todos)
+--   se guarda ya calculada cada hora (cron estadisticas-supers → c_list_cache_refresh()). c_list2 la devuelve
+--   directamente si no hay búsqueda, categoría, orden distinto ni filtros (1 ms en vez de 1-2,5 s con la máquina frenada).
