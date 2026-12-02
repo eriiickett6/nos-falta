@@ -39,3 +39,5 @@ create unique index if not exists c_mcount_pk on public.c_mcount(item_id);
 --   que llama c_flyer_apply cada 20 min. c_list2 enseña también los store_only; c_list2 y c_item devuelven store_only.
 
 -- 01/12/2026: c_fix_cat — cervezas en catalán («cervesa», «cerveses», sección «Celler») a alcohol.cerveza; bebidas que el nombre manda a mascotas (vino «Gato Negro») vuelven a la sección de la web
+
+-- 02/12/2026: c_list2 — la CTE f ya no copia i.* (filas muy anchas que iban a disco): solo las columnas que se devuelven. De ~1,5 s a ~50 ms por súper; con la base cargada pasaba de 3 s (statement_timeout de anon) y la app decía «No se han podido cargar los productos».
