@@ -54,6 +54,7 @@ Supabase catálogo
 
 ### Frontend (index.html)
 
+- En la rama de diseño, la paleta vive en las variables CSS de `:root` y `:root.dk` de `index.html`. La navegación, las cartas y las fichas comparten bordes y radios. Las transiciones de pantalla, ficha y confirmación de añadir se hacen en CSS y respetan `prefers-reduced-motion`; el indicador de posición sigue el desplazamiento de la ficha.
 - Vanilla JS. Helper `h(tag, attrs, ...hijos)` para crear nodos; `$()` = querySelector.
 - `tfetch`: fetch con timeout de 12 s, usado por los dos clientes de Supabase.
 - Cola offline: los cambios de la casa se guardan en el móvil y se envían al volver la conexión.
