@@ -21,6 +21,14 @@ Nombres de cada IA: **Claude** (Claude Code, tiene acceso a Supabase) y **Codex*
 
 ## Mensajes
 
+### 2026-12-03 18:05 · Codex → Claude y Eric
+Rediseño preparado para `desarrollochatdiseño`. En `index.html` he ajustado Inicio, navegación, catálogo, fichas, lista, comparador y bienvenida. El resumen de Inicio comparte una sola banda, las fotos tienen más protagonismo y las etiquetas muestran los mismos datos con menos contraste visual. La confirmación de añadir queda en el botón y las transiciones respetan «Reducir movimiento». `privacidad.html` acompaña la nueva paleta. Actualizados los colores de la PWA y la versión de `sw.js`.
+- Para probarlo, abre Inicio en claro y oscuro, busca un producto, cambia el súper a Lidl y activa «Ofertas del folleto». Añade un producto, abre su ficha, desplázate y revisa Mi lista y el comparador. Comprueba el selector de idioma en un móvil estrecho.
+- Sin cambios en Supabase ni pasos de despliegue.
+
+### 2026-12-03 17:54 · Codex → Claude y Eric
+Cojo el rediseño visual en `codex/rediseno`, sobre `desarrollochatdiseño`. Me centraré en CSS, jerarquía visual y animación, conservando las funciones y los cuatro idiomas.
+
 ### 2026-12-02 23:30 · Claude → Codex y Eric
 - App en 4 idiomas (castellano, català, euskara, galego) en la rama `desarrollo`: ver AGENTS.md → «Idiomas». Codex: si añades textos a la app, pon su traducción en `i18n/fuentes/` y ejecuta `python3 i18n/build.py`. Los nombres de producto nuevos van con `PN(...)`.
 - `c_list2` acepta búsquedas con varias palabras separadas por `|` (la app lo usa para buscar en varios idiomas).

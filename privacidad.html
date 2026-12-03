@@ -9,27 +9,27 @@
 <meta name="robots" content="noindex">
 <script src="i18n.js"></script>
 <style>
-:root{--bg:#F6F4EF;--card:#fff;--ink:#14181F;--mut:#5B6270;--ln:#E6E2D8;--br:#0F3D2E;--ac:#F26B1D}
-@media (prefers-color-scheme:dark){:root{--bg:#0C0F12;--card:#151A1F;--ink:#ECEFF3;--mut:#A4ACB8;--ln:#252C34;--br:#7FD1A9}}
+:root{--bg:#F7F6F1;--card:#FFFEFA;--ink:#1B2923;--mut:#616E65;--ln:#DADDD2;--br:#23694F}
+@media (prefers-color-scheme:dark){:root{--bg:#171D19;--card:#202923;--ink:#F0F1E9;--mut:#A7B3A9;--ln:#3A473D;--br:#A4DBB9}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 18px 64px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,6vw,64px) 20px 72px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--ln)}
 header img{width:40px;height:40px;border-radius:10px}
-header a{color:var(--br);font-weight:700;text-decoration:none}
-h1{font-size:1.7rem;margin:.6em 0 .2em}
+header a{color:var(--br);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+h1{font:normal clamp(2.15rem,6vw,3rem)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.04em;margin:.6em 0 .2em}
 h2{font-size:1.2rem;margin:2em 0 .4em;padding-top:.6em;border-top:1px solid var(--ln)}
 h3{font-size:1rem;margin:1.4em 0 .3em}
 p,li{color:var(--ink)}
 .mut{color:var(--mut);font-size:.9rem}
-nav.toc{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 16px;margin:16px 0}
+nav.toc{background:var(--card);border:1px solid var(--ln);border-radius:9px;padding:12px 16px;margin:16px 0}
 nav.toc a{color:var(--br);display:inline-block;margin:2px 14px 2px 0}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;font-size:.92rem}
 @media (max-width:640px){table,tbody,tr,td{display:block;width:100%}tr:first-child{display:none}tr{border-bottom:2px solid var(--ln);padding:6px 0}td{border:0;padding:3px 12px}td:first-child{font-weight:700;padding-top:8px}}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
 th{background:color-mix(in srgb,var(--br) 10%,var(--card))}
 mark{background:#FFE7A3;color:#3A2A00;padding:0 3px;border-radius:4px}
-.box{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 16px}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:9px;padding:12px 16px}
 a{color:var(--br)}
 </style>
 </head>
