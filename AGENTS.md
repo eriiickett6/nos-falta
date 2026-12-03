@@ -235,6 +235,7 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 | Auditoría de la web | [Informe y propuesta de mejoras](memoria/auditoria-web.md), pendientes de revisión con Claude y Eric | Codex |
 | Ajustes visuales de productos | Centrar el signo «+» y ocultar la barra de las fichas sin impedir su desplazamiento | Codex |
 | Indicador de posición en las fichas | Mostrar tres puntos durante el desplazamiento vertical de productos y grupos | Codex |
+| Rediseño visual | Revisar jerarquía, estilos y movimiento en la rama de diseño | Codex |
 
 ## Idiomas (castellano, català, euskara, galego) — desde el 02/12/2026, rama `desarrollo`
 - La app se escribe en castellano. `i18n.js` (se carga en la cabecera de `index.html` y `privacidad.html`) traduce en pantalla: un observador cambia los textos al aparecer, así que **no hace falta tocar cada `h(...)`**.
