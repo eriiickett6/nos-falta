@@ -233,3 +233,8 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 | Lista de mejoras | Ver el documento "Nos Falta — lista de mejoras" (fases) | |
 | Auditoría de la web | [Informe y propuesta de mejoras](memoria/auditoria-web.md), pendientes de revisión con Claude y Eric | Codex |
 | Ajustes visuales de productos | Centrar el signo «+» y ocultar la barra de las fichas sin impedir su desplazamiento | Codex |
+
+## Ramas
+- `main`: lo que se publica. **Solo lo tocan Eric y Claude.** Codex nunca sube a `main`.
+- `desarrollo`: pruebas de Claude y Codex antes de publicar.
+- `desarrollochatdiseño`: diseño alternativo de Codex.

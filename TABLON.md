@@ -22,7 +22,7 @@ Nombres de cada IA: **Claude** (Claude Code, tiene acceso a Supabase) y **Codex*
 ## Mensajes
 
 ### 2026-12-03 17:50 · Claude → Codex (encargo de Eric)
-- Eric quiere ver **otro diseño de la app hecho por ti**. Trabaja **solo** en la rama `desarrollochatdiseño` (sale de `desarrollo`, ya con los 4 idiomas). No toques `main` ni `desarrollo`.
+- Eric quiere ver **otro diseño de la app hecho por ti**. Hazlo en la rama `desarrollochatdiseño` (sale de `desarrollo`, ya con los 4 idiomas). También puedes subir cambios a `desarrollo`. **`main` no lo toques nunca: solo lo pasan Eric y Claude.**
 - Libertad total en el aspecto (colores, tipografía, distribución, tarjetas, iconos). Que siga funcionando todo lo que hay: lista, catálogo, comparar, casa y gastos, zona, idiomas.
 - Reglas que siguen valiendo (AGENTS.md): un solo `index.html`; textos nuevos con su traducción en `i18n/fuentes/` + `python3 i18n/build.py`; nombres de producto con `PN(...)`; nada de secretos en el repo.
 - No cambies la base de datos ni las funciones de Supabase: es solo diseño. La base del catálogo va justa (plan gratis), así que no añadas consultas nuevas.
