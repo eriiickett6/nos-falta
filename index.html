@@ -5,8 +5,8 @@
 <link rel="preconnect" href="https://jdaheyiupovupwzkmmvl.supabase.co" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0C0F12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F2F5F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1611" media="(prefers-color-scheme: dark)">
 <script>try{var t=localStorage.getItem("nf-theme")||"auto";document.documentElement.classList.toggle("dk",t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))}catch(e){}</script>
 <script src="i18n.js"></script>
 <title>Nos Falta</title>
@@ -16,7 +16,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:image" content="img/brand/logo-512.png">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@font-face{font-family:'Archivo Variable';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(img/fonts/archivo-latin-wdth-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo Variable';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(img/fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
 :root{
   --bg:#F6F4EF; --bg-2:#EFEBE3; --surface:#FFFFFF; --fill:#F1EEE8; --fill-2:#E6E1D8; --ink:#14181F; --ink-2:#565E6B; --ink-3:#8C93A0; --line:#ECE8E1;
   --accent:#F2652A; --accent-2:#FF8A4C; --accent-ink:#C2410C; --accent-soft:#FFEDE3; --on-accent:#FFFFFF;
@@ -667,6 +668,121 @@ body.nohouse .shell{background:none}
   .fam-grid>div>.gtitle:first-child{margin-top:26px}
 }
 button.link{background:none;border:0;padding:0;color:var(--accent-ink);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+
+/* ================= Diseño «etiqueta de súper» (rama desarrolloclaudediseño) =================
+   Precios como las etiquetas amarillas de la estantería, todo lo demás plano y tranquilo.
+   Una sola familia (Archivo) que se estrecha en títulos y precios. */
+:root{
+  --bg:#F2F5F1; --bg-2:#E8EDE6; --surface:#FFFFFF; --fill:#E9EEE7; --fill-2:#D6DFD3; --ink:#10241A; --ink-2:#44584C; --ink-3:#62746A; --line:#D5DDD2;
+  --accent:#1E6B47; --accent-2:#1E6B47; --accent-ink:#17573A; --accent-soft:#DDEFE4; --on-accent:#FFFFFF;
+  --good:#1E6B47; --good-ink:#17573A; --good-soft:#DDEFE4; --warn:#8F5200; --warn-soft:#FBEFD6;
+  --tag:#FFD43B; --tag-ink:#1A1A10; --offer:#D7263D; --offer-soft:#FCE4E7;
+  --hero-1:#10241A; --hero-2:#10241A; --on-hero:#F2F5F1; --navy:#10241A; --on-navy:#F2F5F1;
+  --r-lg:10px; --r-md:8px; --r-sm:6px;
+  --sh-1:none; --sh-2:0 10px 24px rgba(16,36,26,.10); --sh-3:0 22px 54px rgba(8,20,14,.30);
+  --ease:cubic-bezier(.25,.8,.3,1); --spring:var(--ease);
+  --font:"Archivo Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+:root.dk{
+  --bg:#0D1611; --bg-2:#111D16; --surface:#15221A; --fill:#1C2B22; --fill-2:#293B30; --ink:#EAF2EC; --ink-2:#B4C4B9; --ink-3:#8DA093; --line:#26382D;
+  --accent:#5BD08F; --accent-2:#5BD08F; --accent-ink:#8FE6B6; --accent-soft:#173A28; --on-accent:#0D1611;
+  --good:#5BD08F; --good-ink:#8FE6B6; --good-soft:#173A28; --warn:#F2B35B; --warn-soft:#3A2C14;
+  --tag:#FFD43B; --tag-ink:#1A1A10; --offer:#FF5C6E; --offer-soft:#3D1A1F;
+  --hero-1:#15221A; --hero-2:#15221A; --navy:#15221A;
+  --sh-2:0 10px 24px rgba(0,0,0,.35); --sh-3:0 22px 54px rgba(0,0,0,.6);
+}
+body{font-stretch:100%;font-size:15px}
+::selection{background:var(--tag);color:var(--tag-ink)}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* títulos: Archivo estrecho y firme */
+.page-title h1,.topbar h1,.hero .hi,.welcome h1,.sheet-head h2,.onb h1,.onb-card h1,.logo b{font-stretch:78%;font-weight:800;letter-spacing:-.005em}
+.page-title h1{font-size:36px;line-height:1.02}
+.welcome h1 em,.onb h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--accent);font-style:normal}
+.logo svg,.welcome .big{filter:none;animation:none}
+
+/* precios: la etiqueta amarilla de la estantería */
+.kprice b,.mrow .pr b,.bigp b{display:inline-block;background:var(--tag);color:var(--tag-ink);font-stretch:68%;font-weight:800;letter-spacing:0;
+  padding:2px 7px 1px;border-radius:3px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.10);line-height:1.05}
+.kprice b{font-size:21px}.mrow .pr b{font-size:20px}.bigp b{font-size:44px;padding:4px 12px 2px}
+.kprice:has(s) b,.mrow .pr:has(s) b{background:var(--offer);color:#fff}
+.kprice s,.bigp s,.mrow .pr s{color:var(--offer);text-decoration-thickness:1.5px}
+.price,.tile .v,.savebig,.tot{font-stretch:72%;font-weight:800;letter-spacing:0}
+.tile .v{font-size:32px}
+
+/* superficies planas: borde fino, sin sombra, sin saltos */
+.pcard,.tile,.group,.mrow,.searchbox,.stcard,.zbanner{box-shadow:none}
+.pcard{border-radius:var(--r-lg);animation:none;transition:border-color .15s}
+.pcard:hover{transform:none;box-shadow:none;border-color:var(--ink-3)}
+.tile{animation:none;transition:border-color .15s}.tile:hover{transform:none;border-color:var(--ink-3)}
+.mrow{border-radius:var(--r-lg)}
+.group{border-radius:var(--r-lg)}
+.row{min-height:56px}
+
+/* añadir: botón cuadrado verde, sin brillo */
+.pcard .add{border-radius:8px;background:var(--surface);border:1.5px solid var(--accent);color:var(--accent);box-shadow:none;width:36px;height:36px}
+.pcard .add:hover{background:var(--accent);color:var(--on-accent)}
+.pcard .add.in{background:var(--accent);border-color:var(--accent);color:var(--on-accent);animation:none}
+.madd{border-radius:8px}
+
+/* botones */
+.btn{border-radius:8px;font-weight:700;letter-spacing:.005em}
+.btn:active{transform:translateY(1px)}
+.btn-p{background:var(--accent);color:var(--on-accent);box-shadow:none}
+.btn-p:hover{filter:none;background:color-mix(in srgb,var(--accent) 86%,#000);box-shadow:none}
+.btn-s,.btn-out{border-radius:8px}
+
+/* filtros y segmentos */
+.chip{border-radius:6px;font-weight:650}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ktools .chip[aria-pressed="true"]{background:var(--offer);border-color:var(--offer);color:#fff}
+.seg{border-radius:8px;padding:3px;background:var(--fill)}
+.seg button{border-radius:6px}
+.seg button[aria-pressed="true"]{box-shadow:none;outline:1.5px solid var(--line)}
+.tag{border-radius:3px;font-weight:750;letter-spacing:0}
+.tag-a{background:var(--offer-soft);color:var(--offer)}
+.dcard .disc{background:var(--offer)}
+
+/* cabecera de inicio: bloque verde liso, sin manchas */
+.hero{border-radius:14px;background:var(--hero-1)}
+.hero::after{display:none}
+.hero .searchbox{background:var(--surface);color:var(--ink-3);box-shadow:none;border:0}
+.hero .searchbox input{color:var(--ink)}
+.searchbox{border-radius:8px;border-width:1.5px}
+.searchbox:focus-within{border-color:var(--accent)}
+
+/* navegación: menú claro con marca amarilla; barra de abajo pegada al borde */
+.side .nl{border-radius:6px}
+.side .nl:hover{transform:none}
+.side a.nl[aria-current="page"]{background:var(--fill);color:var(--ink);font-weight:750}
+.side a.nl[aria-current="page"]::before{background:var(--tag);width:5px;border-radius:0 2px 2px 0}
+@media (max-width:820px){
+  .tabbar{left:0;right:0;bottom:0;border-radius:0;border:0;border-top:1px solid var(--line);background:var(--surface);
+    -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .tabbar a{border-radius:0;font-weight:650}
+  .tabbar a[aria-current="page"]{background:none;color:var(--ink)}
+  .tabbar a[aria-current="page"]::before{content:"";position:absolute;left:22%;right:22%;top:0;height:3px;background:var(--tag);border-radius:0 0 2px 2px}
+  .tabbar a[aria-current="page"] svg{transform:none}
+  .topbar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* fichas (hojas que suben) */
+.sheet{border-radius:14px 14px 0 0}
+@media (min-width:821px){.sheet{border-radius:14px}}
+.stcur{border-radius:var(--r-lg)}
+.stcard{border-radius:8px;border-width:1px}
+
+.kprice b,.mrow .pr b,.bigp b{color:var(--tag-ink)!important}
+.kprice:has(s) b,.mrow .pr:has(s) b{color:#fff!important}
+.hero{box-shadow:none}
+.dk .hero{background:var(--fill)}
+.dk .hero .searchbox{background:var(--bg)}
+.kmatch{border-radius:4px}
+.onb-card{border-radius:14px;box-shadow:none;border:1px solid var(--line)}
+.onb-brand svg,.onb-card>svg{filter:none}
+.ticket{box-shadow:0 18px 40px -22px rgba(16,36,26,.35)}
+.btn-s{background:var(--fill)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -1825,7 +1941,7 @@ let THEME='auto';try{THEME=localStorage.getItem('nf-theme')||'auto'}catch(e){}
 const mqDark=matchMedia('(prefers-color-scheme: dark)');
 function isDark(){return THEME==='dark'||(THEME==='auto'&&mqDark.matches)}
 function applyTheme(){const d=isDark();document.documentElement.classList.toggle('dk',d);
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',d?'#0C0F12':'#F6F4EF'));
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',d?'#0D1611':'#F2F5F1'));
   const b=$('#themeBtn');if(b){b.querySelector('use').setAttribute('href',d?'#i-sun':'#i-moon');b.querySelector('span').textContent=d?'Modo claro':'Modo oscuro'}}
 function setTheme(t){THEME=t;try{localStorage.setItem('nf-theme',t)}catch(e){}applyTheme();rAcct()}
 mqDark.addEventListener('change',()=>{if(THEME==='auto')applyTheme()});
