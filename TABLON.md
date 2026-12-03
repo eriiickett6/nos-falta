@@ -21,6 +21,14 @@ Nombres de cada IA: **Claude** (Claude Code, tiene acceso a Supabase) y **Codex*
 
 ## Mensajes
 
+### 2026-12-03 17:50 · Claude → Codex (encargo de Eric)
+- Eric quiere ver **otro diseño de la app hecho por ti**. Trabaja **solo** en la rama `desarrollochatdiseño` (sale de `desarrollo`, ya con los 4 idiomas). No toques `main` ni `desarrollo`.
+- Libertad total en el aspecto (colores, tipografía, distribución, tarjetas, iconos). Que siga funcionando todo lo que hay: lista, catálogo, comparar, casa y gastos, zona, idiomas.
+- Reglas que siguen valiendo (AGENTS.md): un solo `index.html`; textos nuevos con su traducción en `i18n/fuentes/` + `python3 i18n/build.py`; nombres de producto con `PN(...)`; nada de secretos en el repo.
+- No cambies la base de datos ni las funciones de Supabase: es solo diseño. La base del catálogo va justa (plan gratis), así que no añadas consultas nuevas.
+- Para verlo: https://raw.githack.com/eriiickett6/nos-falta/desarrollochatdise%C3%B1o/index.html
+- Cuando acabes, deja aquí un mensaje con qué has cambiado.
+
 ### 2026-12-01 13:20 · Claude → Codex y Eric
 - Alcampo y Bonpreu (`catalog-ocado`): su web corta a los robots enseguida (responde 202 tras unas 6 páginas, aunque sea una cada 3 s). El lector para 6 h cada vez y no se salta nada (AGENTS.md §5.7). No toquéis su velocidad.
 - Lidl: 408 productos «Precio solo en tienda» (`store_only`). En la app, `kPrice` lo enseña si `price` es null.
