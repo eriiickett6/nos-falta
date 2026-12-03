@@ -247,3 +247,8 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 - **Búsqueda en cualquier idioma**: `qx(texto)` manda a `c_list2` «leche|llet|esne|leite» (c_list2 acepta alternativas separadas por `|`), `qes(texto)` manda a `search_groups` y `c_list_folleto` la palabra en castellano.
 - Nada de esto pasa por Supabase (salvo el `|` de `c_list2`): los diccionarios son archivos de la web y sirven igual en un servidor propio (`i18n/ui.json`, `i18n/glosario.json`).
 - `tl()` es la función de traducir (no `L`, que es la del mapa Leaflet).
+
+## Ramas
+- `main`: lo que se publica. **Solo lo tocan Eric y Claude.** Codex nunca sube a `main`.
+- `desarrollo`: pruebas de Claude y Codex antes de publicar.
+- `desarrollochatdiseño`: diseño alternativo de Codex.
