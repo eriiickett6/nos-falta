@@ -729,6 +729,7 @@ html.sheet-open,html.sheet-open body{overscroll-behavior:none}
     <a class="nl" href="#zona"><svg class="i"><use href="#i-pin"/></svg>Mi zona</a>
     <a class="nl" href="#supers"><svg class="i"><use href="#i-store"/></svg>Supermercados</a>
     <a class="nl" href="#sobre"><svg class="i"><use href="#i-info"/></svg>Sobre Nos Falta</a>
+    <a class="nl" href="#admin" id="adminNav" hidden><svg class="i"><use href="#i-box"/></svg>Admin</a>
     <button class="nl" type="button" id="langBtn" translate="no"><svg class="i"><use href="#i-globe"/></svg><span></span></button>
     <button class="nl themebtn" type="button" id="themeBtn"><svg class="i"><use href="#i-moon"/></svg><span>Modo oscuro</span></button>
     <button class="nl outbtn" type="button" id="outBtn"><svg class="i"><use href="#i-out"/></svg><span>Cerrar sesión</span></button>
@@ -854,6 +855,7 @@ html.sheet-open,html.sheet-open body{overscroll-behavior:none}
         <div class="group" id="members"></div>
         <p class="gtitle">Esta semana va a comprar…</p>
         <div class="group" style="padding:14px"><div class="turn" id="turn"></div></div>
+        <a class="btn btn-s" href="#admin" id="adminBtn" hidden style="width:100%;justify-content:center;margin:14px 0 4px">Panel de admin</a>
         <p class="gtitle acct-t">Tu cuenta</p>
         <div class="group" id="acct"></div>
         </div><div>
@@ -879,6 +881,19 @@ html.sheet-open,html.sheet-open body{overscroll-behavior:none}
         <p class="sub" style="margin:0 6px 14px">Cuántos productos y precios reales tenemos de cada súper, y de dónde salen.</p>
         <div class="group" id="supersList"><div class="empty">Cargando…</div></div>
         <p class="foot-note">Productos, fotos y precios salen de la web de cada súper (solo lo que permite su robots.txt) y del catálogo abierto de Mercadona. Se actualizan solos varias veces por semana. Las fotos se enlazan desde la web de cada súper.</p>
+      </section>
+
+      <!-- ADMIN (solo cuentas de app_admins; la base de datos lo comprueba en cada llamada) -->
+      <section class="screen" id="s-admin" data-title="Admin">
+        <div class="page-title"><h1>Panel de admin</h1><button class="btn btn-s btn-sm" type="button" id="adminReload">Actualizar</button></div>
+        <div class="tiles" id="admTiles"></div>
+        <p class="gtitle">Avisos de «precio mal» <span class="seg" role="group" aria-label="Qué avisos ver" style="display:inline-flex;margin-left:8px"><button type="button" id="admOpen" aria-pressed="true">Pendientes</button><button type="button" id="admDone" aria-pressed="false">Revisados</button></span></p>
+        <div class="group" id="admReports"><div class="empty">Cargando…</div></div>
+        <p class="gtitle">Supermercados (catálogo)</p>
+        <div class="group" id="admStores"></div>
+        <p class="gtitle">Últimas altas</p>
+        <div class="group" id="admUsers"></div>
+        <p class="foot-note">Solo lo ven las cuentas de administración. Para añadir a alguien, hay que meter su cuenta en la tabla <code>app_admins</code> de Supabase.</p>
       </section>
 
       <!-- SOBRE -->
@@ -1759,7 +1774,7 @@ async function meLoad(){const c0=cGet('me');
   try{ME=await call('me_get');cSet('me',ME)}catch(e){const c=isNet(e)&&cGet('me');if(!c)throw e;ME=c;NETDOWN=true;syncUI()}return ME}
 function nextStep(){if(!ME)return 'hola';const p=ME.profile;if(!p)return 'nombre';if(!p.postcode)return 'cp';if(!ME.houses.length)return 'casa';return null}
 function go(step){O.step=step;O.err='';O.busy=false;if(location.hash!=='#bienvenida')history.replaceState(null,'',location.pathname+location.search+'#bienvenida');route()}
-async function afterAuth(){await meLoad();const s=nextStep();if(s){SES=null;go(s);return}await enterHouse()}
+async function afterAuth(){await meLoad();checkAdmin();const s=nextStep();if(s){SES=null;go(s);return}await enterHouse()}
 async function enterHouse(code){const hs=ME.houses;const pick=hs.find(x=>x.code===code)||hs.find(x=>x.code===lsGet(LKEY))||hs[0];
   SES={code:pick.code,member:pick.member_id,uid:true};saveSes();lsSet(LKEY,pick.code);O.active=false;
   history.replaceState(null,'',location.pathname+'#inicio');
@@ -2064,12 +2079,36 @@ async function rSupers(){const {data,error}=await sbC.rpc('c_store_stats');if(er
     attach()}
   new MutationObserver(sync).observe(root,{childList:true,subtree:true});addEventListener('resize',place)})();
 
+/* ---------- Panel de admin ---------- */
+let ADMIN=false,admDone=false;
+async function checkAdmin(){try{const {data}=await sb.rpc('is_app_admin');ADMIN=data===true}catch(e){ADMIN=false}
+  $('#adminNav').hidden=$('#adminBtn').hidden=!ADMIN;if(!ADMIN&&location.hash==='#admin')location.hash='#inicio'}
+async function rAdmin(){if(!ADMIN){await checkAdmin();if(!ADMIN)return}
+  sb.rpc('admin_overview').then(({data:d,error})=>{if(error||!d)return;const t=(k,v)=>h('div',{class:'tile'},h('span',{class:'k'},k),h('span',{class:'v num'},String(v)));
+    $('#admTiles').replaceChildren(t('Cuentas',d.users+' (+'+d.users_7d+' esta semana)'),t('Casas',d.households),t('Casas activas (7 días)',d.active_7d),t('Productos en listas',d.items),t('Gastos apuntados',d.expenses),t('Despensa',d.pantry),t('Vigilados',d.watch),t('Avisos pendientes',d.reports_open));
+    $('#admUsers').replaceChildren(...(d.signups||[]).map(u=>h('div',{class:'row'},av(u.name),h('div',{class:'grow'},h('span',{class:'t'},u.name+' #'+u.tag),h('span',{class:'s'},fdate(u.at))))))});
+  rAdmReports();
+  sbC.rpc('c_store_stats').then(({data})=>{const D=data||{};$('#admStores').replaceChildren(...KSTORES.map(([id,n])=>({id,n,...(D[id]||{n:0})})).sort((a,b)=>b.n-a.n).map(x=>{const old=x.updated&&Date.now()-new Date(x.updated)>3*86400000;
+    return h('div',{class:'row'},slogo(x.id),h('div',{class:'grow'},h('span',{class:'t'},kName(x.id)),h('span',{class:'s'+(old?' warn':'')},(x.updated?'Última lectura: '+fdate(x.updated):'Sin leer')+(old?' · lleva más de 3 días sin leerse':''))),h('div',{class:'rp'},h('span',{class:'t num'},pl(Number(x.n||0),'producto','productos')),h('span',{class:'s num'},pl(Number(x.offers||0),'oferta','ofertas'))))}))})}
+async function rAdmReports(){const box=$('#admReports');$('#admOpen').setAttribute('aria-pressed',String(!admDone));$('#admDone').setAttribute('aria-pressed',String(admDone));
+  const {data,error}=await sb.rpc('admin_reports',{p_done:admDone});if(error){box.replaceChildren(h('div',{class:'empty'},'No se han podido cargar los avisos.'));return}
+  if(!data.length){box.replaceChildren(h('div',{class:'empty'},admDone?'Aún no hay avisos revisados.':'No hay avisos pendientes.'));return}
+  const ids=[...new Set(data.map(r=>r.item_id).filter(Boolean))];const {data:its}=ids.length?await sbC.rpc('c_items_by_ids',{p_ids:ids}):{data:[]};const M=Object.fromEntries((its||[]).map(x=>[x.id,x]));
+  box.replaceChildren(...data.map(r=>{const it=M[r.item_id];return h('div',{class:'row'},it?pic(it.image_url):slogo(r.store),
+    h('div',{class:'grow',role:'button',tabindex:'0',onclick(){if(it)openItem(it.id)}},h('span',{class:'t'},it?PN(it.name,it.store):'Producto '+r.item_id),
+      h('span',{class:'s'},kName(r.store||(it&&it.store)||'')+' · avisado a '+(r.price!=null?fmt(r.price):'—')+(it&&it.price!=null&&it.price!==r.price?' · ahora '+fmt(it.price):'')+' · '+fdate(r.at)+(r.house?' · '+r.house:'')),
+      r.note?h('span',{class:'s',style:'color:var(--ink)'},'«'+r.note+'»'):null),
+    it&&it.url?h('a',{class:'btn btn-s btn-sm',href:it.url,target:'_blank',rel:'noopener'},'Ver en el súper'):null,
+    h('button',{class:'btn btn-sm '+(r.done?'btn-s':'btn-p'),type:'button',async onclick(){try{await sb.rpc('admin_report_set',{p_id:r.id,p_done:!r.done});toast(r.done?'Aviso reabierto':'Aviso marcado como revisado');rAdmReports()}catch(e){}}},r.done?'Reabrir':'Revisado'))}))}
+$('#admOpen').addEventListener('click',()=>{admDone=false;rAdmReports()});$('#admDone').addEventListener('click',()=>{admDone=true;rAdmReports()});
+$('#adminReload').addEventListener('click',()=>rAdmin());
+
 /* ---------- Red ---------- */
 function netError(e){console.error(e);if(isNet(e)){NETDOWN=true;syncUI()}}
 
 /* ---------- Render y rutas ---------- */
 function update(){rHome();rSaveMaybe();rList();rFamily();const n=pend().length;$$('[data-count]').forEach(e=>{e.textContent=n;e.hidden=!n});if(location.hash==='#comparar')rCompare()}
-const ROUTES=['inicio','lista','catalogo','productos','comparar','familia','zona','supers','sobre','bienvenida'];let loaded={};
+const ROUTES=['inicio','lista','catalogo','productos','comparar','familia','zona','supers','sobre','admin','bienvenida'];let loaded={};
 function route(){let r=location.hash.slice(1);if(!ROUTES.includes(r))r='inicio';
   const noHouse=inOnb();document.body.classList.toggle('nohouse',noHouse);
   if(noHouse&&r!=='sobre')r='bienvenida';if(!noHouse&&r==='bienvenida')r='inicio';
@@ -2082,11 +2121,13 @@ function route(){let r=location.hash.slice(1);if(!ROUTES.includes(r))r='inicio';
   if(r==='catalogo'&&!loaded.k){loaded.k=1;rCatalog()}
   if(r==='comparar')rCompare(true);
   if(r==='supers')rSupers();
+  if(r==='admin')rAdmin();
   if(r==='zona')rZona();else if(MAP){MAP.remove();MAP=null}
   if(r==='inicio')rOffers()}
 window.addEventListener('hashchange',route);
 (async()=>{
   try{await loadStatic()}catch(e){netError(e)}
+  checkAdmin();
   $('#pStore').append(...STORES.map(s=>h('option',{value:s.id},s.name)));
   rMode();rHomeStats();
   let session=null,serr=null;try{const g=await sb.auth.getSession();session=g.data.session;serr=g.error}catch(e){serr=e}

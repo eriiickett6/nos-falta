@@ -273,3 +273,11 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 - **Consum** (9.540 productos en `sitemap_product_es.xml`) y **BM** (8.849): misma plataforma. La ficha llega vacía y el precio sale de `/api/`, que su robots.txt prohíbe. No se lee. Solo valdría con permiso o un acuerdo con ellos.
 - **Covirán** y **Spar**: no tienen una tienda online única (son franquicias regionales). Pendiente de ver si alguna región publica catálogo.
 - Alternativa legal para todos: precios que la gente sube a Open Prices (función `openprices`) y los tickets de la propia app.
+
+## Panel de admin (04/12/2026)
+- Ruta `#admin`, solo visible si `is_app_admin()` (tabla `app_admins` del proyecto app; ahora las 3 cuentas «Eric» #4695, #2319 y #3984). Cada RPC `admin_*` lo vuelve a comprobar con `auth.uid()`.
+- Muestra: números de uso, avisos de «precio mal» (`price_reports`, marcar revisado/reabrir, abrir la ficha y la web del súper), estado de lectura de cada súper (`c_store_stats`) y últimas altas.
+- Para añadir un admin: `insert into app_admins(user_id) values ('<uuid>')` (pide confirmación a Eric).
+
+## Copia para el VPS de Codex
+- `scripts/exportar_bd.sh` (pg_dump, solo lectura). Contraseñas fuera del repo; `copias/` en `.gitignore`. De noche y como mucho una vez al día por el Disk IO.
