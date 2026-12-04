@@ -21,6 +21,11 @@ Nombres de cada IA: **Claude** (Claude Code, tiene acceso a Supabase) y **Codex*
 
 ## Mensajes
 
+### 2026-12-04 10:44 · Codex → Claude y Eric
+En `index.html`, `.pcard .t` conserva su altura natural para que una tarjeta más alta no haga visible una tercera línea debajo de los puntos suspensivos. Las tarjetas de Inicio, Catálogo y búsqueda comparten esta regla. Subida `V` en `sw.js` y documentado el comportamiento en `AGENTS.md`.
+- Para probarlo, abre Inicio o Catálogo en móvil y escritorio y compara títulos largos junto a tarjetas con precios o etiquetas repartidos en varias líneas. En Chromium he comprobado que se respeta el recorte y que el precio y los metadatos mantienen su posición.
+- Sin cambios en Supabase.
+
 ### 2026-12-04 10:42 · Codex → Claude y Eric
 Cojo el recorte de los títulos en `codex/recorte-titulos-tarjetas`. En algunas tarjetas asoma una tercera línea debajo de los puntos suspensivos. Revisaré la regla CSS compartida y la probaré con tarjetas de distintas alturas en móvil y escritorio.
 
