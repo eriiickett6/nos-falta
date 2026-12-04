@@ -3294,6 +3294,146 @@
 ", Froiz, Gadis, HiperDino eta ",
 ", Froiz, Gadis, HiperDino e "
 ],
+"Admin": [
+"Admin",
+"Admin",
+"Admin"
+],
+"Panel de admin": [
+"Tauler d'admin",
+"Admin panela",
+"Panel de admin"
+],
+"Actualizar": [
+"Actualitzar",
+"Eguneratu",
+"Actualizar"
+],
+"Avisos de «precio mal»": [
+"Avisos de «preu malament»",
+"«Prezio okerra» abisuak",
+"Avisos de «prezo mal»"
+],
+"Pendientes": [
+"Pendents",
+"Zain",
+"Pendentes"
+],
+"Revisados": [
+"Revisats",
+"Berrikusiak",
+"Revisados"
+],
+"Revisado": [
+"Revisat",
+"Berrikusia",
+"Revisado"
+],
+"Reabrir": [
+"Reobrir",
+"Berriz ireki",
+"Reabrir"
+],
+"Supermercados (catálogo)": [
+"Supermercats (catàleg)",
+"Supermerkatuak (katalogoa)",
+"Supermercados (catálogo)"
+],
+"Últimas altas": [
+"Darreres altes",
+"Azken altak",
+"Últimas altas"
+],
+"Cuentas": [
+"Comptes",
+"Kontuak",
+"Contas"
+],
+"Casas": [
+"Cases",
+"Etxeak",
+"Casas"
+],
+"Casas activas (7 días)": [
+"Cases actives (7 dies)",
+"Etxe aktiboak (7 egun)",
+"Casas activas (7 días)"
+],
+"Productos en listas": [
+"Productes a llistes",
+"Produktuak zerrendetan",
+"Produtos en listas"
+],
+"Gastos apuntados": [
+"Despeses apuntades",
+"Idatzitako gastuak",
+"Gastos apuntados"
+],
+"Vigilados": [
+"Vigilats",
+"Zainduak",
+"Vixiados"
+],
+"Avisos pendientes": [
+"Avisos pendents",
+"Zain dauden abisuak",
+"Avisos pendentes"
+],
+"Ver en el súper": [
+"Veure al súper",
+"Ikusi superrean",
+"Ver no súper"
+],
+"No hay avisos pendientes.": [
+"No hi ha avisos pendents.",
+"Ez dago zain dagoen abisurik.",
+"Non hai avisos pendentes."
+],
+"Aún no hay avisos revisados.": [
+"Encara no hi ha avisos revisats.",
+"Oraindik ez dago abisu berrikusirik.",
+"Aínda non hai avisos revisados."
+],
+"No se han podido cargar los avisos.": [
+"No s'han pogut carregar els avisos.",
+"Ezin izan dira abisuak kargatu.",
+"Non se puideron cargar os avisos."
+],
+"Aviso marcado como revisado": [
+"Avís marcat com a revisat",
+"Abisua berrikusitzat markatuta",
+"Aviso marcado como revisado"
+],
+"Aviso reabierto": [
+"Avís reobert",
+"Abisua berriz irekita",
+"Aviso reaberto"
+],
+"Última lectura: ": [
+"Darrera lectura: ",
+"Azken irakurketa: ",
+"Última lectura: "
+],
+"Sin leer": [
+"Sense llegir",
+"Irakurri gabe",
+"Sen ler"
+],
+" · lleva más de 3 días sin leerse": [
+" · fa més de 3 dies que no es llegeix",
+" · 3 egun baino gehiago irakurri gabe",
+" · leva máis de 3 días sen lerse"
+],
+" · avisado a ": [
+" · avisat a ",
+" · abisatutako prezioa: ",
+" · avisado a "
+],
+" · ahora ": [
+" · ara ",
+" · orain ",
+" · agora "
+],
 "Fruta y verdura": [
 "Fruita i verdura",
 "Fruta eta barazkiak",
