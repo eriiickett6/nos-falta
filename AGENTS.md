@@ -232,6 +232,9 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 | RGPD | Botón "Borrar mi cuenta" | |
 | Lista de mejoras | Ver el documento "Nos Falta — lista de mejoras" (fases) | |
 | Auditoría de la web | [Informe y propuesta de mejoras](memoria/auditoria-web.md), pendientes de revisión con Claude y Eric | Codex |
+| Folleto digital (idea 10 del estudio de competencia) | Guardada: NO hacer de momento, lo decide Eric | |
+| Más cadenas (Carrefour, Consum, Eroski, BM, Covirán, Spar) | Despacio, como Ocado/Bonpreu/Alcampo: robots.txt, sitemap, lectores lentos, sin saltarse bloqueos y vigilando el Disk IO | Claude |
+| Revisar avisos de «precio mal» | Tabla `price_reports` (proyecto app), columna `done` | |
 | Ajustes visuales de productos | Centrar el signo «+» y ocultar la barra de las fichas sin impedir su desplazamiento | Codex |
 
 ## Ramas
@@ -251,3 +254,15 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 - **Búsqueda en cualquier idioma**: `qx(texto)` manda a `c_list2` «leche|llet|esne|leite» (c_list2 acepta alternativas separadas por `|`), `qes(texto)` manda a `search_groups` y `c_list_folleto` la palabra en castellano.
 - Nada de esto pasa por Supabase (salvo el `|` de `c_list2`): los diccionarios son archivos de la web y sirven igual en un servidor propio (`i18n/ui.json`, `i18n/glosario.json`).
 - `tl()` es la función de traducir (no `L`, que es la del mapa Leaflet).
+
+## Novedades del 04/12/2026 (rama `mejoras-dic` → `desarrollo` y `main`)
+- **Cerca y barato**: en Comparar, minutos andando (4,5 km/h, hasta 2,5 km; si no, km) a la tienda más cercana de cada cadena, con `near_get` vía `nearData(cp)`. Si el más barato queda lejos, «Más cerca: X · N min andando · +Y €».
+- **Precio objetivo**: `hh_watch.target` + `hh_watch_target(code,item,target)`. En la ficha, si se vigila: «Avísame si baja de». `drawWatch` marca «Ya a tu precio» y avisa con un toast una vez.
+- **Lo de siempre, en oferta** (Inicio): habituales del catálogo (`habGet`, ref `t:'c'`) con rebaja hoy, vía `c_items_by_ids`.
+- **Frescos en oferta** (Inicio): `c_offers_fresh(stores,lim)` del catálogo.
+- **Marca blanca** (ficha): `c_own(id,stores)` del catálogo; regex de marcas propias en `c_is_own`.
+- **Gasto del mes** (Casa y gastos): `hh_spend(code,from,to)` por súper (tickets) y por categoría (lo marcado como comprado).
+- **Foto del ticket**: Tesseract.js (jsdelivr, se carga solo al usarlo); el OCR va en el móvil, la foto no se sube. `ticketParse` saca TOTAL y súper.
+- **«Este precio está mal»**: `report_price` → tabla `price_reports` (máx. 20 por hora y casa).
+- **Despensa** (Mi lista): tabla `pantry` + `hh_pantry_list/set/del`; hay / queda poco, congelado, caducidad; aviso en Inicio si caduca en ≤3 días.
+- Textos nuevos en `i18n/fuentes/ui4.py`. La IA solo como ayuda opcional, nunca obligatoria.

@@ -673,6 +673,15 @@ button.link{background:none;border:0;padding:0;color:var(--accent-ink);font:inhe
 .kprice b{font-size:21px}.mrow .pr b{font-size:20px}.bigp b{font-size:42px;padding:4px 12px 2px}
 .kprice:has(s) b,.mrow .pr:has(s) b,.bigp:has(s) b{background:var(--offer);color:#fff!important}
 .kprice s,.bigp s,.mrow .pr s{color:var(--offer);text-decoration-thickness:1.5px}
+/* novedades dic: despensa, objetivo de precio, gasto del mes */
+.chkl{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}.chkl input{width:20px;height:20px;accent-color:var(--accent)}
+.tgt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:var(--r-lg);background:var(--fill)}
+.tgt label{font-weight:700;font-size:14px;flex:1;min-width:140px}.tgt input{width:90px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:inherit;font-weight:700}
+.link.rep{display:block;margin:14px auto 0;background:none;border:0;color:var(--ink-2);font-size:13px;text-decoration:underline;cursor:pointer}
+.row.pan .chip{padding:6px 12px;font-size:12.5px}.row.pan .chip.on{background:var(--warn,#F59E0B);border-color:transparent;color:#fff}
+.row .s.warn{color:var(--bad,#DC2626);font-weight:700}
+.zbanner.warnb{background:#FEF3C7;color:#92400E;text-decoration:none}
+.sp-bar{height:8px;border-radius:8px;background:var(--fill);overflow:hidden;margin-top:5px}.sp-bar i{display:block;height:100%;background:var(--accent);border-radius:8px}
 </style>
 </head>
 <body>
@@ -751,12 +760,15 @@ button.link{background:none;border:0;padding:0;color:var(--accent-ink);font:inhe
           <a class="tile tsave" href="#inicio" id="tSaveT"><span class="k">Habéis ahorrado</span><span class="v num" id="tSave">0,00 €</span><span class="ts" id="tSaveS"></span></a>
           <a class="tile dark" href="#familia"><span class="k">Esta semana compra</span><span class="v" id="tTurn"></span></a>
         </div>
+        <div id="pantryAlert"></div>
+        <div id="habOffSec" hidden><p class="gtitle">Lo de siempre, en oferta</p><p class="dnote">Cosas que soléis comprar y que hoy están rebajadas en vuestros súpers.</p><div class="hscroll" id="habOff"></div></div>
         <div id="watchSec" hidden><p class="gtitle">Lo que vigiláis <span class="s" id="watchN"></span></p><p class="dnote">Pulsa la campana en cualquier producto y aquí os avisamos cuando baje de precio.</p><div class="hscroll" id="watch"></div></div>
         <p class="gtitle" id="dropsT">Bajadas de precio <button type="button" id="dropAll">Ver todas</button></p>
         <p class="dnote"><span class="live"></span>Bajadas reales, vigiladas cada día: estos productos cuestan hoy menos que la semana pasada en el mismo súper, y siguen así.</p>
         <div class="hscroll" id="drops"></div>
         <p class="gtitle">Ofertas cerca de ti <a href="#catalogo" id="offAll">Ver todas</a></p>
         <div class="hscroll" id="offers"></div>
+        <div id="freshSec" hidden><p class="gtitle">Frescos en oferta</p><p class="dnote">Fruta, verdura, carne y pescado rebajados en tus súpers. Debajo de cada precio, lo que sale por kilo.</p><div class="hscroll" id="fresh"></div></div>
         <p class="gtitle">Explora por categoría</p>
         <div class="cats" id="homeCats"></div>
       </section>
@@ -775,6 +787,9 @@ button.link{background:none;border:0;padding:0;color:var(--accent-ink);font:inhe
         <div class="lsum" id="lSum" hidden></div>
         <div id="listBox"></div>
         <div id="doneBox"></div>
+        <p class="gtitle">Despensa <button type="button" id="pantryAdd">+ Añadir</button></p>
+        <p class="dnote">Lo que tenéis en casa. Márcalo cuando quede poco, apunta lo congelado y cuándo caduca: os avisamos antes.</p>
+        <div class="group" id="pantry"></div>
       </section>
 
       <!-- PRODUCTOS -->
@@ -837,6 +852,8 @@ button.link{background:none;border:0;padding:0;color:var(--accent-ink);font:inhe
         </div><div>
         <p class="gtitle">Cuentas claras <button type="button" id="settle">Saldar cuentas</button></p>
         <div class="group" id="bal"></div>
+        <p class="gtitle">Gasto de este mes</p>
+        <div class="group" id="spend"></div>
         <p class="gtitle">Gastos <button type="button" id="addExpense">+ Añadir gasto</button></p>
         <div class="group" id="hist"></div>
         </div></div>
@@ -1076,6 +1093,11 @@ const visStores=()=>{const z=zStores();const l=z?STORES.filter(s=>z.includes(s.i
 const kmFmt=k=>k<1?Math.max(10,Math.round(k*100)*10)+' m':(Math.round(k*10)/10).toLocaleString(LOC)+' km';
 const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// distancia a la tienda más cercana de cada cadena (de los súpers que ya buscamos para la zona)
+let NEARD=null,nearCp='';
+async function nearLoad(){const cp=ST.household&&ST.household.postcode;if(!cp)return null;if(nearCp===cp)return NEARD;nearCp=cp;try{NEARD=await nearData(cp)}catch(e){NEARD=null}return NEARD}
+const kmOf=id=>{const d=NEARD;if(!d||!d.shops)return null;let m=null;for(const x of d.shops)if(x.store===id&&(m==null||x.km<m))m=x.km;return m};
+const walkTxt=k=>k==null?'':(k<=2.5?Math.max(1,Math.round(k/4.5*60))+' min andando':kmFmt(k));
 const dirUrl=x=>'https://www.google.com/maps/dir/?api=1&destination='+x.lat+','+x.lon;
 // las tiendas de cadenas sin catálogo (Carrefour, Bonpreu...) se guardan en la caché pero no se enseñan
 const onlyKnown=d=>{if(d&&d.shops)d.shops=d.shops.filter(x=>SM[x.store]);return d};
@@ -1171,10 +1193,18 @@ function rZChip(){const hh=ST.household;const c=$('#zChip');if(!c)return;
 let offKey='';
 async function rOffers(){const ids=kStores().map(([id])=>id);const key=ids.join(',');if(key===offKey)return;offKey=key;
   const box=$('#offers');box.replaceChildren(...Array.from({length:4},()=>h('div',{class:'skel',style:'height:250px'})));
-  rDrops(ids);sbC.rpc('home_stats',{p_stores:ids}).then(({data})=>{if(!data)return;$('#tDrops').textContent=nf0(data.drops)});
+  rDrops(ids);rFresh(ids).catch(()=>{});sbC.rpc('home_stats',{p_stores:ids}).then(({data})=>{if(!data)return;$('#tDrops').textContent=nf0(data.drops)});
   const {data,error}=await sbC.rpc('c_offers',{p_stores:ids,p_lim:14});
   if(error){netError(error);offKey='';box.replaceChildren(h('div',{class:'group',style:'grid-column:1/-1'},h('div',{class:'empty'},'Ahora mismo no podemos cargar las ofertas. ',h('button',{type:'button',class:'link',onclick:rOffers},'Reintentar'))));return}
   box.replaceChildren(...((data||[]).length?data.map(kcard):[h('div',{class:'group',style:'grid-column:1/-1'},h('div',{class:'empty'},'Hoy no hay ofertas en tus súpers.'))]))}
+let habOffAt=0;
+async function rHabOff(){const sec=$('#habOffSec');if(!sec||Date.now()-habOffAt<600000)return;habOffAt=Date.now();
+  const ids=Object.values(habGet()).filter(o=>o.ref&&o.ref.t==='c'&&o.ref.id).sort((a,b)=>b.n-a.n).slice(0,60).map(o=>o.ref.id);if(!ids.length){sec.hidden=true;return}
+  const {data}=await sbC.rpc('c_items_by_ids',{p_ids:ids});const vis=new Set(kStores().map(([id])=>id));
+  const on=(data||[]).filter(x=>x.active!==false&&x.price!=null&&vis.has(x.store)&&(x.deal_old&&x.deal_old>x.price||x.promo_text)).map(x=>Object.assign({},x,{old_price:x.deal_old}));
+  sec.hidden=!on.length;$('#habOff').replaceChildren(...on.map(kcard))}
+async function rFresh(ids){const sec=$('#freshSec');if(!sec)return;const {data}=await sbC.rpc('c_offers_fresh',{p_stores:ids,p_lim:12});
+  sec.hidden=!(data||[]).length;$('#fresh').replaceChildren(...(data||[]).map(kcard))}
 $('#offAll').addEventListener('click',()=>{K.off='rebaja';K.sort='offer';K.top=null;K.sub=null;loaded.k=0});
 /* ---------- Vigilar precios: la casa marca productos y aquí se ve cuándo bajan ---------- */
 let WATCH=[],watchAt=0;
@@ -1183,16 +1213,21 @@ async function loadWatch(force){if(!SES||(!force&&Date.now()-watchAt<60000))retu
   const {data,error}=await sb.rpc('hh_watch_list',{p_code:SES.code});if(error)return;WATCH=data||[];
   if(WATCH.length){const r=await sbC.rpc('c_items_by_ids',{p_ids:WATCH.map(w=>w.id)});const m=Object.fromEntries((r.data||[]).map(x=>[x.id,x]));
     WATCH=WATCH.map(w=>{const x=m[w.id];if(!x)return w;return Object.assign({},w,{price:x.price,unit_price:x.unit_price,unit:x.unit,loose:x.loose,old_price:x.deal_old,promo_text:x.promo_text,active:x.active,
-      image_url:x.image_url||w.image_url,drop:x.price!=null&&w.price0!=null&&x.price<w.price0*0.99})})}
+      image_url:x.image_url||w.image_url,drop:x.price!=null&&w.price0!=null&&x.price<w.price0*0.99,hit:x.price!=null&&w.target!=null&&x.price<=w.target})})}
   drawWatch();
   const dropped=WATCH.filter(w=>w.drop).map(w=>w.id+':'+w.price).sort().join(',');const k='nf-watchseen-'+SES.code;
+  const hits=WATCH.filter(w=>w.hit).map(w=>w.id+':'+w.price).sort().join(',');const kh='nf-watchhit-'+SES.code;
+  try{if(hits&&localStorage.getItem(kh)!==hits){const w=WATCH.find(x=>x.hit);toast('🔔 '+PN(w.name,w.store)+' ya está a '+fmt(w.price));localStorage.setItem(kh,hits)}}catch(e){}
   try{if(dropped&&localStorage.getItem(k)!==dropped){const n=WATCH.filter(w=>w.drop).length;toast('🔔 '+pl(n,'producto que vigiláis ha bajado','productos que vigiláis han bajado')+' de precio');localStorage.setItem(k,dropped)}}catch(e){}}
 function drawWatch(){const sec=$('#watchSec');if(!sec)return;sec.hidden=!WATCH.length;$('#watchN').textContent=WATCH.length?'('+WATCH.length+')':'';
-  $('#watch').replaceChildren(...WATCH.map(w=>{const c=kcard(w);if(w.drop){c.prepend(h('span',{class:'wdrop'},'Bajó de '+fmt(w.price0)))}return c}))}
+  $('#watch').replaceChildren(...WATCH.map(w=>{const c=kcard(w);if(w.hit){c.prepend(h('span',{class:'wdrop'},'Ya a tu precio ('+fmt(w.target)+')'))}else if(w.drop){c.prepend(h('span',{class:'wdrop'},'Bajó de '+fmt(w.price0)))}return c}))}
+function watchOf(id){return WATCH.find(w=>w.id===id)}
+async function setTarget(it,v){const t=v===''||v==null?null:Number(String(v).replace(',','.'));if(t!=null&&!(t>0)){toast(ERR.importe_no_valido);return}
+  try{await call('hh_watch_target',{p_code:SES.code,p_item:it.id,p_target:t});toast(t?'🔔 Os avisamos cuando baje de '+fmt(t):'Precio objetivo quitado');await loadWatch(true)}catch(e){}}
 async function toggleWatch(it){if(!SES)return;try{const on=await call('hh_watch_toggle',{p_code:SES.code,p_item:it.id,p_price:it.price??null,p_name:it.name,p_img:imgOf(it),p_store:it.store||null,p_size:it.size_label||null});
   if(on)sbC.rpc('c_mark_hot',{p_ids:[it.id]}).then(()=>{},()=>{});
   toast(on?'🔔 Os avisaremos si '+it.name+' baja de precio':'Ya no vigiláis '+it.name);await loadWatch(true)}catch(e){}}
-function rHome(){rZChip();loadWatch();const n=meName();$('#hello').textContent=n?'Hola, '+n:'¡Hola!';$('#tFaltan').textContent=pend().length;
+function rHome(){rZChip();loadWatch();rHabOff().catch(()=>{});loadPantry().catch(()=>{});const n=meName();$('#hello').textContent=n?'Hola, '+n:'¡Hola!';$('#tFaltan').textContent=pend().length;
   const t=ST.household?.turn;$('#tTurn').textContent=!t?'Sin decidir':(SES&&t===SES.member?'Te toca a ti':nameOf(t));
   $('#homeCats').replaceChildren(...CATS.filter(c=>!c.parent_id).map(c=>h('button',{class:'cat',type:'button',onclick(){P.cat=c.id;location.hash='productos';loadProducts(true)}},c.name)))}
 $('#homeQ').addEventListener('keydown',e=>{if(e.key==='Enter'){$('#pq').value=e.target.value;P.q=e.target.value.trim();location.hash='productos';loadProducts(true)}});
@@ -1446,6 +1481,7 @@ async function openItem(id,productoFolleto){const root=$('#sheetRoot');loadWatch
   const {data,error}=await sbC.rpc('c_item',{p_id:id});
   const it=data?.item||productoFolleto;if(!it){netError(error);close();return}
   const all=data?.matches||[];let added=false;let HI=null;sbC.rpc('c_hist',{p_id:id}).then(r=>{HI=r.data;if(sheet.isConnected)draw()});
+  let OWN=null;if(it.id)sbC.rpc('c_own',{p_id:it.id,p_stores:visStores().map(s=>s.id)}).then(r=>{OWN=r.data||[];if(sheet.isConnected)draw()},()=>{});
   const miss=visStores().map(s=>s.id).filter(id=>id!==it.store&&!all.some(m=>m.store===id));
   if(miss.length){const r=await sbC.rpc('c_like',{p_name:it.name,p_brand:null,p_qty:it.size_label||null,p_stores:miss,p_per:1});
     for(const g of (r.data||[]))for(const m of g.items)if(m.kind!=='parecido'||m.score>=0.5)all.push({...m,store:g.store,strict:m.kind==='igual'})}
@@ -1472,10 +1508,48 @@ async function openItem(id,productoFolleto){const root=$('#sheetRoot');loadWatch
           h('button',{class:'madd',type:'button','aria-label':'Añadir '+m.name+' de '+kName(m.store)+' a la lista',async onclick(e){e.stopPropagation();this.className='madd in ok';this.setAttribute('aria-label',m.name+' añadido a la lista');await addCItem(m)}},'+'))})):
         h('div',{class:'group'},h('div',{class:'empty'},KMODE==='strict'&&all.length?'No hay uno casi idéntico. Prueba «Parecido».':'Aún no lo hemos encontrado en otro súper.')),
       h('p',{class:'foot-note'},KMODE==='strict'?'Casi idéntico: mismo tipo, misma variedad y casi el mismo tamaño (±5%).':'Parecido: mismo tipo y variedad, tamaño parecido (±30%). Si el tamaño cambia, comparamos el precio por kilo o litro.'),
+      OWN&&OWN.length?[h('p',{class:'gtitle'},'Marca blanca en cada súper'),h('div',{class:'mlist'},...OWN.map(m=>h('div',{class:'mrow',role:'button',tabindex:'0','aria-label':m.name+' en '+kName(m.store),onclick(){openItem(m.id)},onkeydown(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openItem(m.id)}}},
+        pic(m.image_url),h('div',{class:'info'},h('span',{class:'st'},slogo(m.store),kName(m.store)),h('span',{class:'nm'},PN(m.name,m.store)),h('span',{class:'sz'},m.size_label||'')),
+        h('div',{class:'pr num'},h('b',null,m.loose&&m.unit_price!=null?fmt(m.unit_price)+kUnit(m.unit):fmt(m.price)),!m.loose&&m.unit_price!=null?h('small',null,fmt(m.unit_price)+kUnit(m.unit)):null),
+        kDiff(it,m)||h('span'),h('button',{class:'madd',type:'button','aria-label':'Añadir '+m.name+' de '+kName(m.store)+' a la lista',async onclick(e){e.stopPropagation();this.className='madd in ok';await addCItem(m)}},'+')))),
+        h('p',{class:'foot-note'},'La marca propia de cada súper más parecida a este producto, ordenada por precio por kilo o litro.')]:null,
       h('div',{style:'display:flex;gap:10px;margin-top:14px'},h('button',{class:'btn btn-p',type:'button',style:'flex:1',async onclick(){await addCItem(it);added=true;draw()}},added?'Añadido ✓ · añadir otro':'Añadir a mi lista'),
-        SES?h('button',{class:'btn btn-s'+(isWatched(it.id)?' on':''),type:'button','aria-pressed':String(isWatched(it.id)),title:'Avisarme si baja de precio',async onclick(){await toggleWatch(it);draw()}},ic('i-bell'),isWatched(it.id)?'Vigilando':'Avisar si baja'):null));
+        SES?h('button',{class:'btn btn-s'+(isWatched(it.id)?' on':''),type:'button','aria-pressed':String(isWatched(it.id)),title:'Avisarme si baja de precio',async onclick(){await toggleWatch(it);draw()}},ic('i-bell'),isWatched(it.id)?'Vigilando':'Avisar si baja'):null),
+      SES&&isWatched(it.id)?h('form',{class:'tgt',onsubmit(e){e.preventDefault();setTarget(it,this.elements.t.value).then(draw)}},h('label',{for:'tgtIn'},'Avísame si baja de'),
+        h('input',{id:'tgtIn',name:'t',type:'number',step:'0.01',min:'0.01',inputmode:'decimal',value:(watchOf(it.id)||{}).target??'',placeholder:it.price!=null?String(r2(it.price*0.9)).replace('.',','):''}),h('span',null,'€'),h('button',{class:'btn btn-s btn-sm',type:'submit'},'Guardar')):null,
+      it.id?h('button',{class:'link rep',type:'button',onclick(){reportPrice(it)}},'Este precio está mal'):null);
     sheet.querySelector('.x').focus()}
   draw()}
+
+function reportPrice(it){sheetForm('Este precio está mal',[h('p',{class:'s',style:'margin:-6px 0 0'},PN(it.name,it.store)+' · '+kName(it.store)+(it.price!=null?' · '+fmt(it.price):'')),
+  h('label',{class:'field'},'¿Qué está mal? (opcional)',h('input',{name:'n',maxlength:300,placeholder:'En la tienda cuesta 1,29 €, ya no lo venden…'}))],'Enviar aviso',async fd=>{
+  await call('report_price',{p_code:SES?SES.code:'',p_item:it.id,p_store:it.store||null,p_price:it.price??null,p_note:String(fd.get('n')||'')});toast('Gracias, lo revisamos')})}
+
+/* ---------- Despensa: lo que hay en casa, lo que queda poco y lo que caduca ---------- */
+let PANTRY=[],pantryAt=0;
+const daysTo=d=>d?Math.round((new Date(d+'T00:00:00')-new Date(new Date().toDateString()))/86400000):null;
+async function loadPantry(force){if(!SES)return;if(!force&&Date.now()-pantryAt<60000){rPantry();return}pantryAt=Date.now();
+  const {data,error}=await sb.rpc('hh_pantry_list',{p_code:SES.code});if(!error)PANTRY=data||[];rPantry()}
+function rPantry(){const box=$('#pantry');if(box)box.replaceChildren(...(PANTRY.length?PANTRY.map(x=>{const dd=daysTo(x.expires);
+    return h('div',{class:'row pan'},h('div',{class:'grow',role:'button',tabindex:'0',onclick(){pantryForm(x)},onkeydown(e){if(e.key==='Enter')pantryForm(x)}},
+      h('span',{class:'t'},PN(x.name),x.frozen?' ❄️':''),
+      h('span',{class:'s'+(dd!=null&&dd<=3?' warn':'')},dd==null?(x.frozen?'Congelado':'Sin fecha'):dd<0?'Caducado':dd===0?'Caduca hoy':dd===1?'Caduca mañana':'Caduca el '+new Date(x.expires+'T00:00:00').toLocaleDateString(LOC,{day:'numeric',month:'short'}))),
+      h('button',{class:'chip'+(x.status==='poco'?' on':''),type:'button','aria-pressed':String(x.status==='poco'),onclick(){setPantry(x,{status:x.status==='poco'?'hay':'poco'})}},x.status==='poco'?'Queda poco':'Hay'),
+      x.status==='poco'?h('button',{class:'btn btn-s btn-sm',type:'button',onclick(){addCustom(x.name);toast(PN(x.name)+' añadido a la lista')}},'+ Lista'):null,
+      h('button',{class:'x',type:'button','aria-label':'Quitar '+x.name,onclick(){PANTRY=PANTRY.filter(y=>y!==x);rPantry();call('hh_pantry_del',{p_code:SES.code,p_id:x.id}).catch(()=>loadPantry(true))}},ic('i-x')))}):
+    [h('div',{class:'empty'},'Apunta lo que tenéis en casa (arroz, aceite, lo del congelador…) y os avisamos cuando caduque o quede poco.')]));
+  const al=$('#pantryAlert');if(al){const soon=PANTRY.filter(x=>{const d=daysTo(x.expires);return d!=null&&d<=3});
+    al.replaceChildren(...(soon.length?[h('a',{class:'zbanner warnb',href:'#lista'},h('span',{class:'grow'},'Caduca pronto: '+soon.slice(0,4).map(x=>PN(x.name)).join(', '),h('small',null,'Miradlo en la despensa (Mi lista)')))]:[]))}}
+async function setPantry(x,ch){Object.assign(x,ch);rPantry();try{await call('hh_pantry_set',{p_code:SES.code,p_id:x.id,p_name:x.name,p_status:x.status,p_frozen:!!x.frozen,p_expires:x.expires||null})}catch(e){loadPantry(true)}}
+function pantryForm(x){sheetForm(x?'Editar':'Añadir a la despensa',[
+  h('label',{class:'field'},'Qué es',h('input',{name:'n',required:true,maxlength:80,value:x?x.name:'',placeholder:'Arroz, pechugas, tomate frito…'})),
+  h('label',{class:'field'},'Caduca el (opcional)',h('input',{name:'d',type:'date',value:x&&x.expires||''})),
+  h('label',{class:'chkl'},h('input',{name:'f',type:'checkbox',checked:!!(x&&x.frozen)}),'Está congelado'),
+  h('label',{class:'chkl'},h('input',{name:'p',type:'checkbox',checked:!!(x&&x.status==='poco')}),'Queda poco')],x?'Guardar':'Añadir',async fd=>{
+    const v={name:String(fd.get('n')).trim(),expires:fd.get('d')||null,frozen:!!fd.get('f'),status:fd.get('p')?'poco':'hay'};
+    const id=await call('hh_pantry_set',{p_code:SES.code,p_id:x?x.id:null,p_name:v.name,p_status:v.status,p_frozen:v.frozen,p_expires:v.expires});
+    if(x)Object.assign(x,v);else PANTRY.push(Object.assign({id},v));rPantry();loadPantry(true)})}
+$('#pantryAdd').addEventListener('click',()=>{if(SES)pantryForm(null)});
 
 /* ---------- Lista ---------- */
 const q=$('#q'),sg=$('#sugg');let hl=0,sT,sSeq=0;const SCACHE=new Map(); // búsquedas recientes: al repetir una palabra sale al momento
@@ -1532,10 +1606,10 @@ function setQty(i,n){if(n<1)ST.items=ST.items.filter(x=>x!==i);else i.qty=n;
   if(n<1&&i.id<0){unqueue(i.id);saveST();update();return}
   mut('hh_set_qty',{p_code:SES.code,p_item:i.id,p_qty:n})}
 function shareList(){const p=pend();if(!p.length){toast('La lista está vacía');return}
-  const text='🛒 Nos falta en '+(ST.household?ST.household.name:'casa')+':\n'+p.map(i=>'• '+i.name+(i.qty>1?' ×'+i.qty:'')+(i.urgent?' (¡urgente!)':'')+(i.note?' — '+i.note:'')).join('\n');
+  const text='🛒 Nos falta en '+(ST.household?ST.household.name:'casa')+':\n'+p.map(i=>'• '+PN(i.name,i.store)+(i.qty>1?' ×'+i.qty:'')+(i.urgent?' (¡urgente!)':'')+(i.note?' — '+i.note:'')).join('\n');
   if(navigator.share){navigator.share({title:'Nos Falta',text}).catch(()=>{});return}
   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}
-function rList(){const p=pend().slice().sort((a,b)=>(b.urgent?1:0)-(a.urgent?1:0)),d=ST.items.filter(i=>i.done);const box=$('#listBox');box.replaceChildren();
+function rList(){loadPantry().catch(()=>{});const p=pend().slice().sort((a,b)=>(b.urgent?1:0)-(a.urgent?1:0)),d=ST.items.filter(i=>i.done);const box=$('#listBox');box.replaceChildren();
   rHab();const sum=$('#lSum');sum.hidden=!p.length;
   if(p.length){let t=0,known=0;for(const i of p)if(i.best!=null&&!(i.loose&&i.unit)){t+=i.best*i.qty;known++}const urg=p.filter(i=>i.urgent).length;
     sum.replaceChildren(h('div',{class:'grow'},h('span',{class:'s'},pl(p.length,'cosa','cosas')+' por comprar'+(urg?' · '+urg+' urgente'+(urg>1?'s':''):'')),h('span',{class:'big num'},known?'≈ '+fmt(r2(t)):'—'),h('span',{class:'s'},known<p.length?'Estimado con '+known+' de '+p.length+' precios':'Estimado al mejor precio de cada cosa')),
@@ -1562,6 +1636,7 @@ async function rCompare(force){const its=pend().filter(i=>i.pid||i.generic||i.ci
   if(!its.length){W.replaceChildren();$('#cmpPlan').replaceChildren();R.replaceChildren(h('div',{class:'empty'},'Añade cosas a tu lista y aquí verás dónde te sale más barata.'));T.replaceChildren();return}
   const pids=its.filter(i=>!i.generic&&i.pid).map(i=>i.pid),gids=its.filter(i=>i.generic).map(i=>i.gid),cids=its.filter(i=>i.cid&&!i.pid).map(i=>i.cid);
   const seq=++cmpSeq;const [a,b,c]=await Promise.all([pids.length?sb.rpc('compare_prices',{pids}):{data:[]},gids.length?sbC.rpc('compare_groups',{gids}):{data:[]},cids.length?sbC.rpc('compare_citems',{cids}):{data:[]}]);if(seq!==cmpSeq)return;if(a.error||b.error||c.error){netError(a.error||b.error||c.error);return}
+  await nearLoad();if(seq!==cmpSeq)return;
   const M={};for(const r of a.data){(M['p:'+r.product_id]=M['p:'+r.product_id]||{})[r.store_id]=r}for(const r of b.data){(M['g:'+r.group_id]=M['g:'+r.group_id]||{})[r.store_id]=r}for(const r of c.data){(M['c:'+r.c_item_id]=M['c:'+r.c_item_id]||{})[r.store_id]=r}
   const KS=new Set(KSTORES.map(x=>x[0]));const cmpStores=()=>visStores().filter(s=>KS.has(s.id));
   const vis=new Set(cmpStores().map(s=>s.id));
@@ -1571,11 +1646,14 @@ async function rCompare(force){const its=pend().filter(i=>i.pid||i.generic||i.ci
   const tots=VS.map(s=>{let t=0,miss=0;for(const i of its){const r=(M[ik(i)]||{})[s.id];if(r)t+=r.price*i.qty;else miss++}return{s,t:r2(t),miss}}).sort((a,b)=>a.miss-b.miss||a.t-b.t);
   let mix=0,mixMiss=0;for(const i of its){if(best[i.id])mix+=best[i.id].price*i.qty;else mixMiss++}mix=r2(mix);
   const top=tots[0];const max=Math.max(...tots.map(t=>t.t),1);
+  // si el más barato queda lejos, decimos cuál es el más cercano que lo tiene todo y cuánto cuesta de más
+  const comp=tots.filter(t=>!t.miss&&kmOf(t.s.id)!=null).sort((a,b)=>kmOf(a.s.id)-kmOf(b.s.id));const near=comp[0];
+  const farNote=near&&!top.miss&&near.s.id!==top.s.id&&kmOf(top.s.id)!=null&&kmOf(top.s.id)-kmOf(near.s.id)>0.5?h('div',{class:'k',style:'margin-top:8px'},'Más cerca: '+near.s.name+' · '+walkTxt(kmOf(near.s.id))+' · +'+fmt(r2(near.t-top.t))):null;
   W.replaceChildren(h('div',{class:'winner'},
-    h('div',null,h('div',{class:'k'},top.miss?'Más completo: '+top.s.name+' (faltan '+top.miss+')':'Tu compra sale más barata en'),h('div',{class:'v'},top.s.name+' · '+fmt(top.t))),
+    h('div',null,h('div',{class:'k'},top.miss?'Más completo: '+top.s.name+' (faltan '+top.miss+')':'Tu compra sale más barata en'),h('div',{class:'v'},top.s.name+' · '+fmt(top.t)),kmOf(top.s.id)!=null?h('div',{class:'k',style:'margin-top:2px'},walkTxt(kmOf(top.s.id))):null,farNote),
     h('div',null,h('div',{class:'k'},'Si compras cada cosa en su súper más barato'+(mixMiss?' (sin '+mixMiss+')':'')),h('div',{class:'v num'},fmt(mix)))));
   R.replaceChildren(...tots.map((t,k)=>h('div',{class:'row'+(k===0&&!t.miss?' win':'')},slogo(t.s.id),
-    h('div',{class:'grow'},h('span',{class:'t'},t.s.name),h('span',{class:'s'},t.miss===its.length?'Sin precios de tu lista':(t.miss?'Faltan '+t.miss+' de '+its.length+' precios':'Todos los precios')),h('div',{class:'bar'},h('i',{style:'width:'+(t.t/max*100)+'%'}))),
+    h('div',{class:'grow'},h('span',{class:'t'},t.s.name),h('span',{class:'s'},t.miss===its.length?'Sin precios de tu lista':(t.miss?'Faltan '+t.miss+' de '+its.length+' precios':'Todos los precios'),kmOf(t.s.id)!=null?' · '+walkTxt(kmOf(t.s.id)):''),h('div',{class:'bar'},h('i',{style:'width:'+(t.t/max*100)+'%'}))),
     h('span',{class:'price num'},t.miss===its.length?'—':fmt(t.t)))));
   // mejor combinación de 2 súpers que lo tenga todo
   let pair=null;
@@ -1606,12 +1684,36 @@ function rFamily(){if(!ST.household||!SES)return;const me=SES.member,turn=ST.hou
   $('#hhName').textContent=ST.household.name;$('#hhCode').textContent=prettyCode(ST.household.code);
   $('#members').replaceChildren(...rows.map(r=>h('div',{class:'row'},av(r.m.name),h('div',{class:'grow'},h('span',{class:'t'},r.m.name,r.m.tag?h('span',{class:'tagn',style:'font-size:13px;margin-left:5px'},'#'+r.m.tag):null,r.m.id===me?' (tú)':''),h('span',{class:'s'},(r.m.app===false?'Sin la app · ':'')+'Ha pagado '+fmt(r.paid)+' desde el último ajuste')),turn===r.m.id?h('span',{class:'tag tag-a'},'Compra esta semana'):null)));
   $('#turn').replaceChildren(...ST.members.map(m=>h('button',{type:'button','aria-pressed':String(turn===m.id),onclick(){ST.household.turn=m.id;mut('hh_set_turn',{p_code:SES.code,p_member:m.id})}},av(m.name),m.name)));
-  rAcct();
+  rAcct();rSpend().catch(()=>{});
   $('#bal').replaceChildren(...(totC?[h('div',{class:'row'},h('div',{class:'grow'},h('span',{class:'t'},'Gastado desde el último ajuste'),h('span',{class:'s'},'Toca a cada uno '+fmt(sh/100))),h('span',{class:'price num'},fmt(totC/100))),
     ...rows.map(r=>h('div',{class:'row'},av(r.m.name),h('div',{class:'grow t'},r.m.name),Math.abs(r.diff)<0.01?h('span',{class:'tag tag-n'},'En paz'):r.diff>0?h('span',{class:'tag tag-g num'},'Le deben '+fmt(r.diff)):h('span',{class:'tag tag-a num'},'Debe '+fmt(-r.diff))))]:[h('div',{class:'empty'},'Cuentas al día: no hay nada pendiente.')]));
   $('#hist').replaceChildren(...(ST.expenses.length?ST.expenses.slice(0,40).map(x=>h('div',{class:'row'},pic(x.img),h('div',{class:'grow'},h('span',{class:'t'},x.note||'Compra'),h('span',{class:'s'},(SES&&x.who===SES.member?'Pagaste tú':'Pagó '+nameOf(x.who))+(x.store?' · '+sName(x.store):'')+' · '+new Date(x.at).toLocaleDateString(LOC)+(new Date(x.at).getTime()<=since?' · saldado':''))),
       h('span',{class:'price num'},fmt(x.total)),h('button',{class:'x',type:'button','aria-label':'Borrar gasto '+(x.note||''),onclick(){ST.expenses=ST.expenses.filter(y=>y!==x);toast('Gasto borrado');if(typeof x.id==='string'&&x.id.startsWith('tmp')){unqueue(x.id);saveST();update();return}mut('hh_delete_expense',{p_code:SES.code,p_expense:x.id})}},ic('i-x')))):[h('div',{class:'empty'},'Aún no hay gastos. Se apuntan solos al marcar cosas como compradas, o con «Añadir gasto».')]));
 }
+const CATN={'fruta-verdura':'Fruta y verdura',carne:'Carne',pescado:'Pescado y marisco',charcuteria:'Charcutería',quesos:'Quesos',lacteos:'Lácteos y huevos',panaderia:'Panadería y bollería',despensa:'Despensa',desayuno:'Desayuno y café',snacks:'Snacks y dulces',preparados:'Platos preparados',congelados:'Congelados',bebidas:'Bebidas',alcohol:'Bebidas alcohólicas',limpieza:'Limpieza y hogar',higiene:'Higiene y cuidado personal',bebe:'Bebé',mascotas:'Mascotas'};
+let spendAt=0;
+async function rSpend(){const box=$('#spend');if(!box||!SES||Date.now()-spendAt<30000)return;spendAt=Date.now();
+  const d=new Date(),from=new Date(d.getFullYear(),d.getMonth(),1),iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+  const {data,error}=await sb.rpc('hh_spend',{p_code:SES.code,p_from:iso(from),p_to:iso(d)});if(error||!data){box.replaceChildren(h('div',{class:'empty'},'No se ha podido cargar el gasto del mes.'));return}
+  const st=data.stores||[],ct=(data.cats||[]).filter(c=>c.total>0),mx=Math.max(...st.map(x=>x.total),1),mc=Math.max(...ct.map(x=>x.total),1);
+  if(!data.total){box.replaceChildren(h('div',{class:'empty'},'Este mes aún no hay gastos apuntados.'));return}
+  const bar=(lbl,v,m)=>h('div',{class:'row',style:'display:block'},h('div',{style:'display:flex;justify-content:space-between;gap:8px'},h('span',{class:'t'},lbl),h('span',{class:'num',style:'font-weight:700'},fmt(v))),h('div',{class:'sp-bar'},h('i',{style:'width:'+Math.max(3,Math.round(v/m*100))+'%'})));
+  box.replaceChildren(h('div',{class:'row'},h('div',{class:'grow'},h('span',{class:'t'},'Total de '+d.toLocaleDateString(LOC,{month:'long'})),h('span',{class:'s'},data.n+' '+(data.n===1?'gasto':'gastos'))),h('span',{class:'price num'},fmt(data.total))),
+    ...st.map(x=>bar(x.store?sName(x.store):'Otros',x.total,mx)),
+    ...(ct.length?[h('p',{class:'s',style:'padding:10px 16px 0;margin:0;font-weight:700'},'Por tipo de producto (lo marcado como comprado)'),...ct.slice(0,8).map(x=>bar(CATN[x.cat]||'Otros',x.total,mc))]:[]))}
+/* foto del ticket: leemos el total en el propio móvil (no se sube la foto a ningún sitio) */
+let TESS=null;
+function loadTess(){if(TESS)return TESS;TESS=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=()=>ok(window.Tesseract);sc.onerror=()=>{TESS=null;ko(new Error('ocr'))};document.head.appendChild(sc)});return TESS}
+function ticketParse(txt){const T=txt.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/O(?=\d)/g,'0').replace(/(\d[.,]\d)O/g,'$10');let total=null;
+  const lines=T.split(/\n/);for(const l of lines){if(/TOTAL|A PAGAR|IMPORTE/.test(l)&&!/SUBTOTAL|IVA|BASE/.test(l)){const m=l.match(/(\d{1,4})[.,](\d{2})(?!\d)/g);if(m){const v=Number(m[m.length-1].replace(',','.'));if(v>0&&(total==null||v>total))total=v}}}
+  const B=[['mercadona',/MERCADONA/],['dia',/\bDIA\b|DIA RETAIL/],['lidl',/LIDL/],['aldi',/ALDI/],['alcampo',/ALCAMPO|AUCHAN/],['carrefour',/CARREFOUR/],['condis',/CONDIS/],['bonpreu',/BONPREU|ESCLAT/],['bonarea',/BONAREA|BON ?AREA/],['ametller',/AMETLLER/],['eroski',/EROSKI/],['consum',/CONSUM/],['caprabo',/CAPRABO/],['ahorramas',/AHORRAMAS/],['gadis',/GADIS/],['froiz',/FROIZ/],['hiperdino',/HIPERDINO/]];
+  let store=null;for(const [id,re] of B)if(re.test(T)){store=id;break}return{total,store}}
+async function readTicket(file,form){const st=form.querySelector('.tk-st');st.textContent='Leyendo el ticket…';
+  try{const T=await loadTess();const r=await T.recognize(file,'spa');const {total,store}=ticketParse(r.data.text||'');
+    if(total)form.elements.t.value=String(total);if(store&&[...form.elements.s.options].some(o=>o.value===store))form.elements.s.value=store;
+    if(!form.elements.n.value)form.elements.n.value='Ticket del súper';
+    st.textContent=total?'Total leído: '+fmt(total)+'. Revísalo antes de apuntarlo.':'No hemos encontrado el total. Escríbelo tú.'}
+  catch(e){st.textContent='No se ha podido leer la foto. Escribe el importe.'}}
 function sheetForm(title,fields,submitLabel,onsubmit){const root=$('#sheetRoot');const close=()=>root.replaceChildren();
   const f=h('form',{class:'sheet',onclick(e){e.stopPropagation()},async onsubmit(e){e.preventDefault();const b=f.querySelector('[type=submit]');b.disabled=true;try{await onsubmit(new FormData(f));close()}catch(err){b.disabled=false}}},
     h('div',{class:'grab'}),h('h2',{style:'font-size:20px;margin-bottom:12px'},title),h('div',{style:'display:grid;gap:12px'},...fields),h('button',{class:'btn btn-p',type:'submit',style:'width:100%;margin-top:14px'},submitLabel));
@@ -1619,6 +1721,7 @@ function sheetForm(title,fields,submitLabel,onsubmit){const root=$('#sheetRoot')
 $('#settle').addEventListener('click',()=>{if(!ST.household)return;ST.household.settled_at=new Date().toISOString();mut('hh_settle',{p_code:SES.code});toast('Cuentas saldadas')});
 $('#addMember').addEventListener('click',()=>sheetForm('Añadir a alguien sin la app',[h('p',{class:'s',style:'margin:-6px 0 0'},'Para un peque o alguien que no usa el móvil: aparecerá en la casa y en las cuentas. Si tiene la app, mejor invítale.'),h('label',{class:'field'},'Nombre',h('input',{name:'n',required:true,maxlength:30}))],'Añadir',async fd=>{const v=String(fd.get('n')).trim();await call('hh_add_member',{p_code:SES.code,p_name:v});toast(v+' añadido a la casa');refresh()}));
 $('#addExpense').addEventListener('click',()=>sheetForm('Añadir gasto',[
+  h('div',{style:'display:grid;gap:6px'},h('label',{class:'btn btn-s',style:'width:100%;justify-content:center;cursor:pointer'},'📷 Leer foto del ticket',h('input',{type:'file',accept:'image/*',capture:'environment',hidden:true,onchange(){if(this.files[0])readTicket(this.files[0],this.closest('form'))}})),h('span',{class:'s tk-st',style:'font-size:13px'},'Opcional: sacamos el total y el súper de la foto. La foto no sale de tu móvil.')),
   h('label',{class:'field'},'Importe (€)',h('input',{name:'t',required:true,type:'number',step:'0.01',min:'0.01',inputmode:'decimal',placeholder:'23,40'})),
   h('label',{class:'field'},'Qué es',h('input',{name:'n',maxlength:80,placeholder:'Ticket del súper, bombonas…'})),
   h('label',{class:'field'},'Supermercado',h('select',{name:'s'},h('option',{value:''},'Otro'),...visStores().map(s=>h('option',{value:s.id},s.name)))),
@@ -1626,7 +1729,7 @@ $('#addExpense').addEventListener('click',()=>sheetForm('Añadir gasto',[
     const total=Number(String(fd.get('t')).replace(',','.'));if(!(total>0)){toast(ERR.importe_no_valido);throw 0}
     const t='tmp'+tmpId(),note=String(fd.get('n')||'').trim();
     ST.expenses=[{id:t,total:r2(total),who:fd.get('w'),store:fd.get('s')||null,note:note||null,at:new Date().toISOString(),img:null},...ST.expenses];
-    mut('hh_add_expense',{p_code:SES.code,p_member:fd.get('w'),p_total:total,p_store:fd.get('s')||null,p_note:note},t);toast('Gasto apuntado')}));
+    mut('hh_add_expense',{p_code:SES.code,p_member:fd.get('w'),p_total:total,p_store:fd.get('s')||null,p_note:note},t);spendAt=0;setTimeout(()=>rSpend().catch(()=>{}),1500);toast('Gasto apuntado')}));
 $('#invite').addEventListener('click',()=>{O.sent=[];O.err='';openInvite()});
 
 /* ---------- Cuenta y bienvenida ---------- */

@@ -118,3 +118,5 @@ Hola. Lee `AGENTS.md` antes de tocar nada, sobre todo las normas (§2) y cómo t
 - La base de datos es **la de producción** (no hay entorno de pruebas). Si no tienes acceso a Supabase, deja aquí el SQL o el cambio de la función y lo aplico yo.
 - `index.html` es un solo archivo grande: haz `git pull --rebase` antes de empezar y antes de subir, y cambia solo las funciones de tu tarea.
 - Últimos cambios míos: lector de Lidl (promo de 2ª unidad), folletos de Lidl en PDF y variedades en los nombres de Mercadona (havarti).
+
+**04/12 · Claude → Codex**: subidas a `main` y `desarrollo` las novedades del estudio de competencia (ver AGENTS.md «Novedades del 04/12»): despensa, precio objetivo, marca blanca, frescos, gasto del mes con foto del ticket, «precio mal» y minutos andando. Si tocas `desarrollochatdiseño`, haz merge de `main` antes; no cambies los nombres de los ids `#pantry`, `#spend`, `#fresh`, `#habOff`, `#pantryAlert`.

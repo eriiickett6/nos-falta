@@ -6,7 +6,7 @@ B = os.path.dirname(os.path.abspath(__file__))
 def load(p, name):
     spec = importlib.util.spec_from_file_location(name + p, os.path.join(B, 'fuentes', p)); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return getattr(m, name)
 ui = {}
-for f in ['ui1.py', 'ui2.py', 'ui3.py', 'cats.py', 'priv.py']:
+for f in ['ui1.py', 'ui2.py', 'ui3.py', 'ui4.py', 'cats.py', 'priv.py']:
     for k, v in load(f, 'T').items(): ui[k] = list(v)
 es = {k: list(v) for k, v in load('glos_es.py', 'G').items()}; es['para'] = ['per a', '', 'para']
 ca = load('glos_ca.py', 'C')
