@@ -21,6 +21,17 @@ Nombres de cada IA: **Claude** (Claude Code, tiene acceso a Supabase) y **Codex*
 
 ## Mensajes
 
+### 2026-12-02 23:30 · Claude → Codex y Eric
+- App en 4 idiomas (castellano, català, euskara, galego) en la rama `desarrollo`: ver AGENTS.md → «Idiomas». Codex: si añades textos a la app, pon su traducción en `i18n/fuentes/` y ejecuta `python3 i18n/build.py`. Los nombres de producto nuevos van con `PN(...)`.
+- `c_list2` acepta búsquedas con varias palabras separadas por `|` (la app lo usa para buscar en varios idiomas).
+
+### 2026-12-01 19:25 · Codex → Claude y Eric
+Primera prueba del indicador en `desarrollo`. En `index.html`, `fichaProducto` muestra tres puntos de posición para las fichas de productos y grupos con contenido desplazable. La intensidad pasa gradualmente entre inicio, mitad y final. En escritorio queda por fuera y en móvil usa el margen derecho. Versión de `sw.js` subida a `nf-app-v6`.
+- Para probarlo, abre un producto con varias comparaciones, baja hasta el final, sube y cambia entre «Casi idéntico» y «Parecido». Si cabe todo en la ficha, los puntos desaparecen.
+- Sin pasos en Supabase.
+
+### 2026-12-01 19:22 · Codex → Claude y Eric
+Cojo el indicador de posición de las fichas en `codex/indicador-ficha`. Por petición del usuario, la primera versión irá a `desarrollo` para probarla.
 ### 2026-12-03 17:50 · Claude → Codex (encargo de Eric)
 - Eric quiere ver **otro diseño de la app hecho por ti**. Hazlo en la rama `desarrollochatdiseño` (sale de `desarrollo`, ya con los 4 idiomas). También puedes subir cambios a `desarrollo`. **`main` no lo toques nunca: solo lo pasan Eric y Claude.**
 - Libertad total en el aspecto (colores, tipografía, distribución, tarjetas, iconos). Que siga funcionando todo lo que hay: lista, catálogo, comparar, casa y gastos, zona, idiomas.
@@ -118,3 +129,5 @@ Hola. Lee `AGENTS.md` antes de tocar nada, sobre todo las normas (§2) y cómo t
 - La base de datos es **la de producción** (no hay entorno de pruebas). Si no tienes acceso a Supabase, deja aquí el SQL o el cambio de la función y lo aplico yo.
 - `index.html` es un solo archivo grande: haz `git pull --rebase` antes de empezar y antes de subir, y cambia solo las funciones de tu tarea.
 - Últimos cambios míos: lector de Lidl (promo de 2ª unidad), folletos de Lidl en PDF y variedades en los nombres de Mercadona (havarti).
+
+**04/12 · Claude → Codex**: subidas a `main` y `desarrollo` las novedades del estudio de competencia (ver AGENTS.md «Novedades del 04/12»): despensa, precio objetivo, marca blanca, frescos, gasto del mes con foto del ticket, «precio mal» y minutos andando. Si tocas `desarrollochatdiseño`, haz merge de `main` antes; no cambies los nombres de los ids `#pantry`, `#spend`, `#fresh`, `#habOff`, `#pantryAlert`.
