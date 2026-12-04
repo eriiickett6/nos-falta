@@ -3,9 +3,10 @@
 # Supabase NO se toca: pg_dump solo lee. Hazlo de noche (03:00-06:00) para no gastar el Disk IO del plan gratis.
 #
 # Las URLs de conexión NO van en el repo. Eric te las pasa en privado y las pones como variables:
-#   export SB_APP_URL='postgresql://postgres.jdaheyiupovupwzkmmvl:CONTRASEÑA@aws-...pooler.supabase.com:5432/postgres'
-#   export SB_CAT_URL='postgresql://postgres.xmkwfrfxyvwhpbupmrpp:CONTRASEÑA@aws-...pooler.supabase.com:5432/postgres'
-#   (Supabase → Project Settings → Database → Connection string → "Session pooler", puerto 5432)
+#   Usuario de SOLO LECTURA creado para ti: codex_lectura (no puede escribir nada; máx. 2 conexiones).
+#   export SB_APP_URL='postgresql://codex_lectura.jdaheyiupovupwzkmmvl:CONTRASEÑA_APP@aws-0-eu-west-3.pooler.supabase.com:5432/postgres?sslmode=require'
+#   export SB_CAT_URL='postgresql://codex_lectura.xmkwfrfxyvwhpbupmrpp:CONTRASEÑA_CAT@aws-0-eu-west-3.pooler.supabase.com:5432/postgres?sslmode=require'
+#   (si el host no conecta, el bueno sale en Supabase → Connect → "Session pooler"; a veces es aws-1-eu-west-3)
 # Y la base de datos de destino en el VPS:
 #   export DEST_URL='postgresql://nosfalta:CONTRASEÑA@127.0.0.1:5432/nosfalta'
 #
