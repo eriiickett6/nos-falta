@@ -65,3 +65,22 @@ T = {
 'gasto': ('despesa', 'gastu', 'gasto'),
 'gastos': ('despeses', 'gastu', 'gastos'),
 }
+T.update({
+'↑ Arriba': ('↑ Amunt', '↑ Gora', '↑ Arriba'),
+'oferta': ('oferta', 'eskaintza', 'oferta'),
+'ofertas': ('ofertes', 'eskaintza', 'ofertas'),
+'producto': ('producte', 'produktu', 'produto'),
+'Catálogo abierto (datania)': ('Catàleg obert (datania)', 'Katalogo irekia (datania)', 'Catálogo aberto (datania)'),
+'Precios de su web, como permite su robots.txt': ('Preus de la seva web, com permet el seu robots.txt', 'Bere webguneko prezioak, bere robots.txt-ak baimentzen duen bezala', 'Prezos da súa web, como permite o seu robots.txt'),
+' · Solo en Canarias': (' · Només a Canàries', ' · Kanarietan bakarrik', ' · Só en Canarias'),
+' · Solo en Madrid y Castilla-La Mancha': (' · Només a Madrid i Castella-la Manxa', ' · Madrilen eta Gaztela-Mantxan bakarrik', ' · Só en Madrid e Castela-A Mancha'),
+' · Solo en Galicia y Castilla y León': (' · Només a Galícia i Castella i Lleó', ' · Galizian eta Gaztela eta Leonen bakarrik', ' · Só en Galicia e Castela e León'),
+' · Solo en Galicia, Castilla y León y Madrid': (' · Només a Galícia, Castella i Lleó i Madrid', ' · Galizian, Gaztela eta Leonen eta Madrilen bakarrik', ' · Só en Galicia, Castela e León e Madrid'),
+' · Solo en Cataluña': (' · Només a Catalunya', ' · Katalunian bakarrik', ' · Só en Cataluña'),
+' · Solo en Cataluña, Aragón y Navarra': (' · Només a Catalunya, Aragó i Navarra', ' · Katalunian, Aragoin eta Nafarroan bakarrik', ' · Só en Cataluña, Aragón e Navarra'),
+'Productos, fotos y precios salen de la web de cada súper (solo lo que permite su robots.txt) y del catálogo abierto de Mercadona. Se actualizan solos varias veces por semana. Las fotos se enlazan desde la web de cada súper.': ("Productes, fotos i preus surten de la web de cada súper (només el que permet el seu robots.txt) i del catàleg obert de Mercadona. S'actualitzen sols diverses vegades per setmana. Les fotos s'enllacen des de la web de cada súper.", 'Produktuak, argazkiak eta prezioak super bakoitzaren webgunetik ateratzen dira (bere robots.txt-ak baimentzen duena bakarrik) eta Mercadonaren katalogo irekitik. Astean hainbat aldiz eguneratzen dira berez. Argazkiak super bakoitzaren webgunetik estekatzen dira.', 'Produtos, fotos e prezos saen da web de cada súper (só o que permite o seu robots.txt) e do catálogo aberto de Mercadona. Actualízanse sós varias veces por semana. As fotos lígase desde a web de cada súper.'),
+'Catálogo por súper: fichas públicas de producto de las webs de Aldi,': ("Catàleg per súper: fitxes públiques de producte de les webs d'Aldi,", 'Katalogoa superka: Aldi,', 'Catálogo por súper: fichas públicas de produto das webs de Aldi,'),
+', Ametller Origen, Ahorramas,': (', Ametller Origen, Ahorramas,', ', Ametller Origen, Ahorramas,', ', Ametller Origen, Ahorramas,'),
+', bonÀrea,': (', bonÀrea,', ', bonÀrea,', ', bonÀrea,'),
+', Froiz, Gadis, HiperDino y ': (', Froiz, Gadis, HiperDino i ', ', Froiz, Gadis, HiperDino eta ', ', Froiz, Gadis, HiperDino e '),
+})

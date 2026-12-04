@@ -678,6 +678,13 @@ button.link{background:none;border:0;padding:0;color:var(--accent-ink);font:inhe
 .kprice b{font-size:19px}.mrow .pr b{font-size:18px}.bigp b{font-size:36px;padding:3px 10px 1px;border-radius:10px}
 .kprice:has(s) b,.mrow .pr:has(s) b,.bigp:has(s) b{background:var(--offer-bg);color:var(--offer)!important;box-shadow:inset 0 0 0 1px var(--offer-line)}
 .kprice s,.bigp s,.mrow .pr s{color:var(--ink-3);text-decoration-thickness:1px}
+/* fichas: indicador de dónde estás y fondo bloqueado */
+.sthumb{position:fixed;width:4px;border-radius:4px;background:var(--ink-3);opacity:0;transition:opacity .3s;z-index:41;pointer-events:none}
+.sthumb.on{opacity:.55}
+.stop{position:fixed;z-index:41;border:0;border-radius:999px;padding:8px 14px;background:var(--ink);color:var(--surface);font:inherit;font-weight:700;font-size:13px;box-shadow:var(--sh-3);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none;cursor:pointer}
+.stop.on{opacity:.92;transform:none;pointer-events:auto}
+html.sheet-open,html.sheet-open body{overscroll-behavior:none}
+@media (prefers-reduced-motion:reduce){.sthumb,.stop{transition:none}}
 /* novedades dic: despensa, objetivo de precio, gasto del mes */
 .chkl{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}.chkl input{width:20px;height:20px;accent-color:var(--accent)}
 .tgt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:var(--r-lg);background:var(--fill)}
@@ -876,21 +883,21 @@ button.link{background:none;border:0;padding:0;color:var(--accent-ink);font:inhe
         <div class="page-title"><h1>Supermercados</h1></div>
         <p class="sub" style="margin:0 6px 14px">Cuántos productos y precios reales tenemos de cada súper, y de dónde salen.</p>
         <div class="group" id="supersList"><div class="empty">Cargando…</div></div>
-        <p class="foot-note">Los productos y las fotos vienen de Open Food Facts. Los precios vienen de Open Prices (tickets subidos por usuarios), de la web del súper cuando lo permite, o apuntados a mano. Se actualizan solos cada noche.</p>
+        <p class="foot-note">Productos, fotos y precios salen de la web de cada súper (solo lo que permite su robots.txt) y del catálogo abierto de Mercadona. Se actualizan solos varias veces por semana. Las fotos se enlazan desde la web de cada súper.</p>
       </section>
 
       <!-- SOBRE -->
       <section class="screen" id="s-sobre" data-title="Sobre Nos Falta">
         <div class="page-title"><h1>Sobre Nos Falta</h1></div>
         <div class="prose">
-          <p><b>Nos Falta</b> es la lista de la compra compartida de tu casa. Cuando algo se acaba, lo apuntas y toda la casa lo ve al momento. La app compara tu lista en nueve supermercados y reparte el gasto entre los que vivís juntos.</p>
+          <p><b>Nos Falta</b> es la lista de la compra compartida de tu casa. Cuando algo se acaba, lo apuntas y toda la casa lo ve al momento. La app compara tu lista en trece supermercados y reparte el gasto entre los que vivís juntos.</p>
           <p>Proyecto de emprendeduría para iFest y FP Empren.</p>
         </div>
         <p class="gtitle">Fuentes de datos</p>
         <div class="prose">
           <p>Productos y fotos: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, base de datos abierta (ODbL). Fotos con licencia CC BY-SA.</p>
           <p>Precios: <a href="https://prices.openfoodfacts.org" target="_blank" rel="noopener">Open Prices</a>, precios reales que la gente sube desde sus tickets (ODbL). Fruta y verdura: web de Bonpreu y Alcampo, consultada el 13/11/2026.</p>
-          <p>Catálogo por súper: fichas públicas de producto de las webs de Aldi, Ametller Origen, Ahorramas, bonÀrea, <a href="https://compraonline.condis.es" target="_blank" rel="noopener">Condis</a>, <a href="https://www.dia.es" target="_blank" rel="noopener">Dia</a>, Gadis y <a href="https://www.lidl.es" target="_blank" rel="noopener">Lidl</a> (permitido en su robots.txt), y el catálogo abierto de Mercadona de datania. Solo comida, bebida, higiene, limpieza, bebé y mascotas. Las fotos se enlazan desde la web de cada súper.</p>
+          <p>Catálogo por súper: fichas públicas de producto de las webs de Aldi, <a href="https://www.compraonline.alcampo.es" target="_blank" rel="noopener">Alcampo</a>, Ametller Origen, Ahorramas, <a href="https://www.compraonline.bonpreuesclat.cat" target="_blank" rel="noopener">Bonpreu i Esclat</a>, bonÀrea, <a href="https://compraonline.condis.es" target="_blank" rel="noopener">Condis</a>, <a href="https://www.dia.es" target="_blank" rel="noopener">Dia</a>, Froiz, Gadis, HiperDino y <a href="https://www.lidl.es" target="_blank" rel="noopener">Lidl</a> (permitido en su robots.txt), y el catálogo abierto de Mercadona de datania. Solo comida, bebida, higiene, limpieza, bebé y mascotas. Las fotos se enlazan desde la web de cada súper.</p>
           <p>Los logotipos son marcas de sus propietarios y se cargan desde la web de cada supermercado; solo sirven para identificarlos.</p>
           <p>Fotos de fruta y verdura: <a href="https://github.com/fruits-360/fruits-360-100x100" target="_blank" rel="noopener">Fruits-360</a> de Mihai Oltean (CC BY-SA 4.0).</p>
         </div>
@@ -937,6 +944,8 @@ const fdate=d=>d?new Date(d).toLocaleDateString(LOC,{day:'numeric',month:'short'
 function h(tag,a,...kids){const n=document.createElement(tag);if(a)for(const k in a){const v=a[k];if(v==null||v===false)continue;
   if(k==='class')n.className=v;else if(k==='text')n.textContent=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}
   for(const c of kids.flat()){if(c==null||c===false)continue;n.append(c.nodeType?c:document.createTextNode(c))}return n}
+// replaceChildren del navegador escribe «null» como texto: lo filtramos igual que h()
+{const rc=Element.prototype.replaceChildren;Element.prototype.replaceChildren=function(...k){return rc.apply(this,k.flat(2).filter(c=>c!=null&&c!==false))}}
 function ic(id,cls){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class',cls||'i');s.setAttribute('aria-hidden','true');const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+id);s.append(u);return s}
 // animación al añadir desde cualquier tarjeta de producto (escucha en captura: sale al momento, sin esperar a la red)
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -1544,12 +1553,12 @@ async function openItem(id,productoFolleto){loadWatch();
         pic(m.image_url),h('div',{class:'info'},h('span',{class:'st'},slogo(m.store),kName(m.store)),h('span',{class:'nm'},PN(m.name,m.store)),h('span',{class:'sz'},m.size_label||'')),
         h('div',{class:'pr num'},h('b',null,m.loose&&m.unit_price!=null?fmt(m.unit_price)+kUnit(m.unit):fmt(m.price)),!m.loose&&m.unit_price!=null?h('small',null,fmt(m.unit_price)+kUnit(m.unit)):null),
         kDiff(it,m)||h('span'),h('button',{class:'madd',type:'button','aria-label':'Añadir '+m.name+' de '+kName(m.store)+' a la lista',async onclick(e){e.stopPropagation();this.className='madd in ok';await addCItem(m)}},'+')))),
-        h('p',{class:'foot-note'},'La marca propia de cada súper más parecida a este producto, ordenada por precio por kilo o litro.')]:null,
+        h('p',{class:'foot-note'},'La marca propia de cada súper más parecida a este producto, ordenada por precio por kilo o litro.')]:'',
       h('div',{style:'display:flex;gap:10px;margin-top:14px'},h('button',{class:'btn btn-p',type:'button',style:'flex:1',async onclick(){await addCItem(it);added=true;draw()}},added?'Añadido ✓ · añadir otro':'Añadir a mi lista'),
         SES?h('button',{class:'btn btn-s'+(isWatched(it.id)?' on':''),type:'button','aria-pressed':String(isWatched(it.id)),title:'Avisarme si baja de precio',async onclick(){await toggleWatch(it);draw()}},ic('i-bell'),isWatched(it.id)?'Vigilando':'Avisar si baja'):null),
       SES&&isWatched(it.id)?h('form',{class:'tgt',onsubmit(e){e.preventDefault();setTarget(it,this.elements.t.value).then(draw)}},h('label',{for:'tgtIn'},'Avísame si baja de'),
-        h('input',{id:'tgtIn',name:'t',type:'number',step:'0.01',min:'0.01',inputmode:'decimal',value:(watchOf(it.id)||{}).target??'',placeholder:it.price!=null?String(r2(it.price*0.9)).replace('.',','):''}),h('span',null,'€'),h('button',{class:'btn btn-s btn-sm',type:'submit'},'Guardar')):null,
-      it.id?h('button',{class:'link rep',type:'button',onclick(){reportPrice(it)}},'Este precio está mal'):null);
+        h('input',{id:'tgtIn',name:'t',type:'number',step:'0.01',min:'0.01',inputmode:'decimal',value:(watchOf(it.id)||{}).target??'',placeholder:it.price!=null?String(r2(it.price*0.9)).replace('.',','):''}),h('span',null,'€'),h('button',{class:'btn btn-s btn-sm',type:'submit'},'Guardar')):'',
+      it.id?h('button',{class:'link rep',type:'button',onclick(){reportPrice(it)}},'Este precio está mal'):'');
     sheet.querySelector('.x').focus({preventScroll:true})}
   draw()}
 
@@ -2061,10 +2070,31 @@ function openSave(){const root=$('#sheetRoot');const close=()=>root.replaceChild
 $('#tSaveT').addEventListener('click',e=>{e.preventDefault();openSave()});
 
 /* ---------- Supermercados ---------- */
-async function rSupers(){const {data,error}=await sb.rpc('catalog_stats');if(error){netError(error);return}
-  const why={web:'Precios desde su web',manual:'Su web no lo permite: precios a mano y de tickets',open_prices:'Precios de tickets (Open Prices)',blocked:'Su web no lo permite: precios de tickets (Open Prices)'};
-  $('#supersList').replaceChildren(...data.map(s=>h('div',{class:'row'},slogo(s.store_id),h('div',{class:'grow'},h('span',{class:'t'},s.store_name),h('span',{class:'s'},why[s.price_source]||'')),
-    h('div',{class:'rp'},h('span',{class:'t num'},pl(Number(s.products),'producto','productos')),h('span',{class:'s num'},pl(Number(s.priced),'precio real','precios reales')+(s.last_price?' · '+fdate(s.last_price):''))))))}
+const RNAME={hiperdino:'Solo en Canarias',ahorramas:'Solo en Madrid y Castilla-La Mancha',gadis:'Solo en Galicia y Castilla y León',froiz:'Solo en Galicia, Castilla y León y Madrid',ametller:'Solo en Cataluña',bonpreu:'Solo en Cataluña',condis:'Solo en Cataluña',bonarea:'Solo en Cataluña, Aragón y Navarra'};
+async function rSupers(){const {data,error}=await sbC.rpc('c_store_stats');if(error){netError(error);return}const D=data||{};
+  const rows=KSTORES.map(([id,name])=>({id,name,...(D[id]||{n:0,offers:0})})).sort((a,b)=>b.n-a.n);
+  $('#supersList').replaceChildren(...rows.map(s=>h('div',{class:'row'},slogo(s.id),h('div',{class:'grow'},h('span',{class:'t'},s.name),
+      h('span',{class:'s'},(s.id==='mercadona'?'Catálogo abierto (datania)':'Precios de su web, como permite su robots.txt')+(RNAME[s.id]?' · '+RNAME[s.id]:''))),
+    h('div',{class:'rp'},h('span',{class:'t num'},pl(Number(s.n),'producto','productos')),h('span',{class:'s num'},(s.offers?pl(Number(s.offers),'oferta','ofertas')+' · ':'')+(s.updated?fdate(s.updated):''))))))}
+
+/* ---------- Fichas: fondo quieto y referencia al bajar ---------- */
+(function(){const root=$('#sheetRoot');let lock=null,cur=null,thumb=null,up=null,tmr=0;
+  function place(){const sh=cur;if(!sh||!sh.isConnected){return}const r=sh.getBoundingClientRect(),H=sh.scrollHeight,C=sh.clientHeight;
+    if(H<=C+4){thumb.classList.remove('on');up.classList.remove('on');return}
+    const th=Math.max(36,C*C/H),y=r.top+8+(C-16-th)*(sh.scrollTop/(H-C));
+    Object.assign(thumb.style,{top:y+'px',height:th+'px',left:(r.right-9)+'px'});thumb.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>thumb.classList.remove('on'),1200);
+    up.classList.toggle('on',sh.scrollTop>C*0.8);Object.assign(up.style,{left:(r.left+r.width/2-up.offsetWidth/2)+'px',top:(r.top+12)+'px'})}
+  function attach(){const sh=root.querySelector('.sheet');if(sh===cur)return;if(cur)cur.removeEventListener('scroll',place);cur=sh;
+    if(!sh){thumb&&thumb.remove();up&&up.remove();thumb=up=null;return}
+    if(!thumb){thumb=h('div',{class:'sthumb','aria-hidden':'true'});up=h('button',{class:'stop',type:'button',onclick(){cur&&cur.scrollTo({top:0,behavior:RM.matches?'auto':'smooth'})}},'↑ Arriba');document.body.append(thumb,up)}
+    sh.addEventListener('scroll',place,{passive:true});requestAnimationFrame(place)}
+  function sync(){const open=!!root.children.length;
+    if(open&&!lock){lock={y:window.scrollY,hash:location.hash};document.documentElement.classList.add('sheet-open');
+      Object.assign(document.body.style,{position:'fixed',top:(-lock.y)+'px',left:'0',right:'0',width:'100%'})}
+    else if(!open&&lock){const l=lock;lock=null;document.documentElement.classList.remove('sheet-open');
+      Object.assign(document.body.style,{position:'',top:'',left:'',right:'',width:''});window.scrollTo(0,location.hash===l.hash?l.y:0)}
+    attach()}
+  new MutationObserver(sync).observe(root,{childList:true,subtree:true});addEventListener('resize',place)})();
 
 /* ---------- Red ---------- */
 function netError(e){console.error(e);if(isNet(e)){NETDOWN=true;syncUI()}}
