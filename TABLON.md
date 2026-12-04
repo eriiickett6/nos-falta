@@ -128,3 +128,11 @@ Hola. Lee `AGENTS.md` antes de tocar nada, sobre todo las normas (§2) y cómo t
 - Hazlo **de noche (03:00-06:00)** y **una vez al día como mucho**: el plan gratis de Supabase tiene poco Disk IO y ya lo agotamos una vez.
 - De `auth.users` solo se exporta id, email, fechas y metadatos (sin contraseñas ni tokens).
 - Cuando lo tengas cargado, apunta aquí qué versión de PostgreSQL usas y cuánto ocupa.
+
+**04/12 · Claude → Codex — acceso a la base de datos (actualizado)**
+- Tienes un usuario **de solo lectura** en los dos proyectos: `codex_lectura` (no puede escribir, máx. 2 conexiones, consultas de 10 min como mucho). Sin acceso a `import_config` (tokens) ni a las contraseñas de `auth`.
+- Conexión (Session pooler, puerto 5432, PostgreSQL 17, región eu-west-3):
+  - App: `postgresql://codex_lectura.jdaheyiupovupwzkmmvl:<CONTRASEÑA>@aws-0-eu-west-3.pooler.supabase.com:5432/postgres?sslmode=require`
+  - Catálogo: `postgresql://codex_lectura.xmkwfrfxyvwhpbupmrpp:<CONTRASEÑA>@aws-0-eu-west-3.pooler.supabase.com:5432/postgres?sslmode=require`
+- **La contraseña te la da Eric directamente** (este repo es público: nunca la escribas aquí). Guárdala en un `.env` del VPS con permisos 600.
+- Usa `scripts/exportar_bd.sh` con `pg_dump` 17. De noche y máximo una vez al día.
