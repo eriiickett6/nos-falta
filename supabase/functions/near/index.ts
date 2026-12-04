@@ -9,7 +9,8 @@ const R = 10000; // metros
 const OP = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 const BRANDS: [string, RegExp][] = [
   ['mercadona', /mercadona/i], ['lidl', /\blidl\b/i], ['aldi', /\baldi\b/i], ['bonarea', /bon\s*[àa]rea/i],
-  ['condis', /condis/i], ['carrefour', /carrefour/i], ['dia', /^(dia|dia\s*%|dia market|dia maxi|la plaza de dia|cl[aà]rel)\b/i],
+  ['clarel', /cl[aà]rel/i], ['veritas', /veritas/i], ['lasirena', /la sirena/i], ['spargc', /\bspar\b/i],
+  ['condis', /condis/i], ['carrefour', /carrefour/i], ['dia', /^(dia|dia\s*%|dia market|dia maxi|la plaza de dia)\b/i],
   ['alcampo', /alcampo|simply|sabeco/i], ['bonpreu', /bonpreu|esclat/i],
   ['ahorramas', /ahorramas/i], ['gadis', /\bgadis\b/i], ['ametller', /ametller/i], ['froiz', /froiz/i], ['hiperdino', /hiper\s*dino/i],
 ];
@@ -69,7 +70,9 @@ Deno.serve(async (req) => {
   if (!/^\d{5}$/.test(cp)) return J({ error: 'cp_no_valido' }, 400);
 
   const { data: hit } = await sb.from('near_cache').select('*').eq('postcode', cp).maybeSingle();
-  if (hit && Date.now() - new Date(hit.updated_at).getTime() < 30 * 864e5 && hit.lat) return J(out(hit));
+  // 04/12/2026: se añadieron Clarel, Veritas, La Sirena y SPAR Gran Canaria: lo guardado antes se vuelve a pedir una vez
+  const NUEVOS = Date.parse('2026-12-04T10:30:00Z');
+  if (hit && Date.now() - new Date(hit.updated_at).getTime() < 30 * 864e5 && new Date(hit.updated_at).getTime() > NUEVOS && hit.lat) return J(out(hit));
 
   // 1) código postal -> punto (tabla de GeoNames)
   const { data: pc } = await sb.from('pc_geo').select('*').eq('postcode', cp).maybeSingle();
@@ -77,7 +80,7 @@ Deno.serve(async (req) => {
   const lat = +pc.lat, lon = +pc.lon, place = pc.place;
 
   // 2) supermercados alrededor
-  const q = `[out:json][timeout:25];nwr["shop"~"^(supermarket|convenience|department_store)$"](around:${R},${lat},${lon});out center tags 1500;`;
+  const q = `[out:json][timeout:25];nwr["shop"~"^(supermarket|convenience|department_store|chemist|frozen_food)$"](around:${R},${lat},${lon});out center tags 1500;`;
   let el: any[] = [];
   for (const ep of OP) {
     try {
@@ -85,11 +88,12 @@ Deno.serve(async (req) => {
       if (r.ok) { el = (await r.json()).elements || []; break; }
     } catch { /* probamos el siguiente */ }
   }
-  if (!el.length) return J({ error: 'mapa_no_disponible', cp, place, lat, lon }, 503);
+  if (!el.length) { if (hit && hit.lat) return J(out(hit)); return J({ error: 'mapa_no_disponible', cp, place, lat, lon }, 503); }
   const shops: any[] = [];
   for (const e of el) {
     const t = e.tags || {}; const id = storeOf(t); if (!id) continue;
     const la = e.lat ?? e.center?.lat, lo = e.lon ?? e.center?.lon; if (la == null) continue;
+    if (id === 'spargc' && !(la > 27.6 && la < 28.25 && lo > -15.9 && lo < -15.3)) continue; // solo leemos la tienda online de SPAR Gran Canaria
     const addr = [[t['addr:street'], t['addr:housenumber']].filter(Boolean).join(', '), t['addr:city']].filter(Boolean).join(' · ');
     shops.push({ store: id, name: t.name || t.brand || id, lat: +la.toFixed(6), lon: +lo.toFixed(6), addr: addr || null, hours: t.opening_hours || null, km: +km(lat, lon, la, lo).toFixed(2) });
   }
