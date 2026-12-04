@@ -236,6 +236,7 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 | Más cadenas (Carrefour, Consum, Eroski, BM, Covirán, Spar) | Despacio, como Ocado/Bonpreu/Alcampo: robots.txt, sitemap, lectores lentos, sin saltarse bloqueos y vigilando el Disk IO | Claude |
 | Revisar avisos de «precio mal» | Tabla `price_reports` (proyecto app), columna `done` | |
 | Ajustes visuales de productos | Centrar el signo «+» y ocultar la barra de las fichas sin impedir su desplazamiento | Codex |
+| Recorte de títulos en tarjetas | Evitar que asome texto de una tercera línea tras los puntos suspensivos | Codex |
 
 ## Ramas
 - `main`: lo que se publica. **Solo lo tocan Eric y Claude.** Codex nunca sube a `main`.
