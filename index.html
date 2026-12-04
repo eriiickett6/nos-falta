@@ -215,6 +215,7 @@ a.row:hover,button.row:hover{background:var(--fill)}
 .slogo[data-s="dia"]{background:#FEE2E2;color:#DC2626}
 .slogo[data-s="alcampo"]{background:#FCE7F3;color:#BE185D}
 .slogo[data-s="bonpreu"]{background:#FFEDD5;color:#C2410C}
+.slogo[data-s="veritas"]{background:#ECFCCB;color:#3F6212}.slogo[data-s="clarel"]{background:#FCE7F3;color:#9D174D}.slogo[data-s="lasirena"]{background:#DBEAFE;color:#1D4ED8}.slogo[data-s="spargc"]{background:#DCFCE7;color:#15803D}
 .slogo[data-s="consum"]{background:#FFEDD5;color:#EA580C}
 .dk .slogo[data-s]{background:var(--fill);filter:saturate(1.2) brightness(1.4)}
 
@@ -900,14 +901,14 @@ html.sheet-open,html.sheet-open body{overscroll-behavior:none}
       <section class="screen" id="s-sobre" data-title="Sobre Nos Falta">
         <div class="page-title"><h1>Sobre Nos Falta</h1></div>
         <div class="prose">
-          <p><b>Nos Falta</b> es la lista de la compra compartida de tu casa. Cuando algo se acaba, lo apuntas y toda la casa lo ve al momento. La app compara tu lista en trece supermercados y reparte el gasto entre los que vivís juntos.</p>
+          <p><b>Nos Falta</b> es la lista de la compra compartida de tu casa. Cuando algo se acaba, lo apuntas y toda la casa lo ve al momento. La app compara tu lista en diecisiete supermercados y reparte el gasto entre los que vivís juntos.</p>
           <p>Proyecto de emprendeduría para iFest y FP Empren.</p>
         </div>
         <p class="gtitle">Fuentes de datos</p>
         <div class="prose">
           <p>Productos y fotos: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, base de datos abierta (ODbL). Fotos con licencia CC BY-SA.</p>
           <p>Precios: <a href="https://prices.openfoodfacts.org" target="_blank" rel="noopener">Open Prices</a>, precios reales que la gente sube desde sus tickets (ODbL). Fruta y verdura: web de Bonpreu y Alcampo, consultada el 13/11/2026.</p>
-          <p>Catálogo por súper: fichas públicas de producto de las webs de Aldi, <a href="https://www.compraonline.alcampo.es" target="_blank" rel="noopener">Alcampo</a>, Ametller Origen, Ahorramas, <a href="https://www.compraonline.bonpreuesclat.cat" target="_blank" rel="noopener">Bonpreu i Esclat</a>, bonÀrea, <a href="https://compraonline.condis.es" target="_blank" rel="noopener">Condis</a>, <a href="https://www.dia.es" target="_blank" rel="noopener">Dia</a>, Froiz, Gadis, HiperDino y <a href="https://www.lidl.es" target="_blank" rel="noopener">Lidl</a> (permitido en su robots.txt), y el catálogo abierto de Mercadona de datania. Solo comida, bebida, higiene, limpieza, bebé y mascotas. Las fotos se enlazan desde la web de cada súper.</p>
+          <p>Catálogo por súper: fichas públicas de producto de las webs de Aldi, <a href="https://www.compraonline.alcampo.es" target="_blank" rel="noopener">Alcampo</a>, Ametller Origen, Ahorramas, <a href="https://www.compraonline.bonpreuesclat.cat" target="_blank" rel="noopener">Bonpreu i Esclat</a>, bonÀrea, <a href="https://compraonline.condis.es" target="_blank" rel="noopener">Condis</a>, <a href="https://www.dia.es" target="_blank" rel="noopener">Dia</a>, Froiz, Gadis, HiperDino, <a href="https://www.lidl.es" target="_blank" rel="noopener">Lidl</a>, Veritas, Clarel, La Sirena y SPAR Gran Canaria (permitido en su robots.txt), y el catálogo abierto de Mercadona de datania. Solo comida, bebida, higiene, limpieza, bebé y mascotas. Las fotos se enlazan desde la web de cada súper.</p>
           <p>Los logotipos son marcas de sus propietarios y se cargan desde la web de cada supermercado; solo sirven para identificarlos.</p>
           <p>Fotos de fruta y verdura: <a href="https://github.com/fruits-360/fruits-360-100x100" target="_blank" rel="noopener">Fruits-360</a> de Mihai Oltean (CC BY-SA 4.0).</p>
         </div>
@@ -986,7 +987,7 @@ const qx=t=>{if(!t||!window.NF_LANG)return t;const a=NF_LANG.ALTS(t);return a.le
 const sName=id=>SM[id]?.name||id;
 const abbr=id=>sName(id).slice(0,2);
 // icono oficial de cada súper, cargado desde su propia web (vía el servicio de iconos de Google, 128 px)
-const SDOM={aldi:'aldi.es',lidl:'lidl.es',mercadona:'mercadona.es',bonarea:'bonarea.com',condis:'condis.es',carrefour:'carrefour.es',dia:'dia.es',alcampo:'alcampo.es',bonpreu:'bonpreuesclat.cat',ahorramas:'ahorramas.com',gadis:'gadis.es',ametller:'ametllerorigen.com',froiz:'froiz.com',hiperdino:'hiperdino.es',consum:'consum.es'};
+const SDOM={aldi:'aldi.es',lidl:'lidl.es',mercadona:'mercadona.es',bonarea:'bonarea.com',condis:'condis.es',carrefour:'carrefour.es',dia:'dia.es',alcampo:'alcampo.es',bonpreu:'bonpreuesclat.cat',ahorramas:'ahorramas.com',gadis:'gadis.es',ametller:'ametllerorigen.com',froiz:'froiz.com',hiperdino:'hiperdino.es',consum:'consum.es',veritas:'veritas.es',clarel:'clarel.es',lasirena:'lasirena.es',spargc:'spargrancanaria.es'};
 const logoUrl=id=>SDOM[id]?'https://www.google.com/s2/favicons?domain='+SDOM[id]+'&sz=128':null;
 function slogo(id,style){const sp=h('span',{class:'slogo','data-s':id,style});const u=logoUrl(id);const txt=()=>(SM[id]?SM[id].name:id).slice(0,2);
   if(!u){sp.textContent=txt();return sp}
@@ -1096,12 +1097,12 @@ function rHab(){const box=$('#hab');const pendN=new Set(pend().map(i=>nrm(i.name
     if(r.t==='c')addCItem({id:r.id,name:o.name});else if(r.t==='p')addProduct({id:r.id,name:o.name});else if(r.t==='g')addGroup({id:r.id,name:o.name});else addCustom(o.name)}},h('b',null,'+'),o.name)))}
 
 /* ---------- Zona: código postal, súpers cercanos y mapa ---------- */
-const CHAIN={mercadona:'Mercadona',lidl:'Lidl',aldi:'Aldi',bonarea:'bonÀrea',condis:'Condis',carrefour:'Carrefour',dia:'Dia',alcampo:'Alcampo',bonpreu:'Bonpreu i Esclat',ahorramas:'Ahorramas',gadis:'Gadis',ametller:'Ametller Origen',froiz:'Froiz',hiperdino:'HiperDino'};
-const CCOL={aldi:'#2563EB',bonarea:'#DC2626',mercadona:'#059669',condis:'#E11D48',lidl:'#EAB308',carrefour:'#4F46E5',dia:'#EF4444',alcampo:'#DB2777',bonpreu:'#EA580C',ahorramas:'#16A34A',gadis:'#F59E0B',ametller:'#65A30D',froiz:'#C62D2D',hiperdino:'#0EA5E9'};
-const BRANDRE=[['mercadona',/mercadona/i],['lidl',/\blidl\b/i],['aldi',/\baldi\b/i],['bonarea',/bon\s*[àa]rea/i],['condis',/condis/i],['carrefour',/carrefour/i],['dia',/^(dia|dia\s*%|dia market|dia maxi|la plaza de dia|cl[aà]rel)\b/i],['alcampo',/alcampo|simply|sabeco/i],['bonpreu',/bonpreu|esclat/i],['ahorramas',/ahorramas/i],['gadis',/\bgadis\b/i],['ametller',/ametller/i],['froiz',/froiz/i],['hiperdino',/hiper\s*dino/i]];
+const CHAIN={mercadona:'Mercadona',lidl:'Lidl',aldi:'Aldi',bonarea:'bonÀrea',condis:'Condis',carrefour:'Carrefour',dia:'Dia',alcampo:'Alcampo',bonpreu:'Bonpreu i Esclat',ahorramas:'Ahorramas',gadis:'Gadis',ametller:'Ametller Origen',froiz:'Froiz',hiperdino:'HiperDino',veritas:'Veritas',clarel:'Clarel',lasirena:'La Sirena',spargc:'SPAR Gran Canaria'};
+const CCOL={aldi:'#2563EB',bonarea:'#DC2626',mercadona:'#059669',condis:'#E11D48',lidl:'#EAB308',carrefour:'#4F46E5',dia:'#EF4444',alcampo:'#DB2777',bonpreu:'#EA580C',ahorramas:'#16A34A',gadis:'#F59E0B',ametller:'#65A30D',froiz:'#C62D2D',hiperdino:'#0EA5E9',veritas:'#65A30D',clarel:'#DB2777',lasirena:'#2563EB',spargc:'#16A34A'};
+const BRANDRE=[['mercadona',/mercadona/i],['lidl',/\blidl\b/i],['aldi',/\baldi\b/i],['bonarea',/bon\s*[àa]rea/i],['condis',/condis/i],['carrefour',/carrefour/i],['clarel',/cl[aà]rel/i],['veritas',/veritas/i],['lasirena',/la sirena/i],['spargc',/\bspar\b/i],['dia',/^(dia|dia\s*%|dia market|dia maxi|la plaza de dia)\b/i],['alcampo',/alcampo|simply|sabeco/i],['bonpreu',/bonpreu|esclat/i],['ahorramas',/ahorramas/i],['gadis',/\bgadis\b/i],['ametller',/ametller/i],['froiz',/froiz/i],['hiperdino',/hiper\s*dino/i]];
 const ADMIN_CP='00000';
 // cadenas regionales: solo en estas provincias (2 primeras cifras del código postal). Sirve de red si el mapa no responde.
-const REGION={hiperdino:['35','38'],ahorramas:['28','45','19','16','13','02'],gadis:['15','27','32','36','24','49','47','37','34','05','09','40'],
+const REGION={spargc:['35'],hiperdino:['35','38'],ahorramas:['28','45','19','16','13','02'],gadis:['15','27','32','36','24','49','47','37','34','05','09','40'],
   froiz:['15','27','32','36','24','49','47','37','34','09','28'],ametller:['08','17','25','43'],bonpreu:['08','17','25','43'],condis:['08','17','25','43'],bonarea:['08','17','25','43','22','50','44','31']};
 const inRegion=(id,cp)=>!REGION[id]||!cp||REGION[id].includes(String(cp).slice(0,2));
 const zStores=()=>{const hh=ST.household;if(!hh||hh.admin)return null;if(hh.stores&&hh.stores.length)return hh.stores;
@@ -1113,6 +1114,12 @@ async function ensureZone(){const hh=ST.household;if(!SES||!hh||hh.admin||!hh.po
   zBusy=true;try{const d=await nearData(hh.postcode);if(!d)return;const ids=chainsIn(d,hh.radius||5).map(c=>c.id);ZAUTO={cp:hh.postcode,ids};
     if(!d.failed&&ids.length)call('hh_set_zone',{p_code:SES.code,p_cp:d.cp,p_place:d.place,p_lat:d.lat,p_lon:d.lon,p_radius:hh.radius||5,p_stores:ids,p_admin:false}).catch(()=>{});
     cmpKey='';offKey='';loaded.k=0;update()}catch(e){}finally{zBusy=false}}
+const NEWCH=['veritas','clarel','lasirena','spargc'];
+async function addNewChains(){const hh=ST.household;if(!SES||!hh||hh.admin||!hh.postcode||!(hh.stores&&hh.stores.length))return;
+  const k='nf-newch-'+SES.code;let done=[];try{done=JSON.parse(lsGet(k)||'[]')}catch(e){}const todo=NEWCH.filter(id=>!done.includes(id)&&!hh.stores.includes(id)&&inRegion(id,hh.postcode));if(!todo.length)return;
+  const d=await nearLoad();if(!d||d.failed)return;const near=chainsIn(d,hh.radius||5).map(c=>c.id);const add=todo.filter(id=>near.includes(id));lsSet(k,JSON.stringify([...done,...todo]));if(!add.length)return;
+  hh.stores=[...hh.stores,...add];call('hh_set_zone',{p_code:SES.code,p_cp:hh.postcode,p_place:hh.place||d.place,p_lat:d.lat,p_lon:d.lon,p_radius:hh.radius||5,p_stores:hh.stores,p_admin:false}).catch(()=>{});
+  toast('Nuevo cerca: '+add.map(kName).join(', '));cmpKey='';offKey='';loaded.k=0;update()}
 const visStores=()=>{const z=zStores();const l=z?STORES.filter(s=>z.includes(s.id)):STORES;return l.length?l:STORES};
 const kmFmt=k=>k<1?Math.max(10,Math.round(k*100)*10)+' m':(Math.round(k*10)/10).toLocaleString(LOC)+' km';
 const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
@@ -1132,7 +1139,7 @@ async function nearData(cp){
 async function fetchShops(data,cp){
   // primera vez con este código postal: lo pregunta el navegador a OpenStreetMap y lo guardamos para los demás
   // solo las cadenas que nos interesan (por marca o por nombre): la consulta es pequeña y rápida
-  const A='(around:10000,'+data.lat+','+data.lon+')',RE='mercadona|lidl|aldi|bon ?[àa]rea|condis|carrefour|^dia|dia %|cl[aà]rel|alcampo|simply|sabeco|bonpreu|esclat|ahorramas|gadis|ametller|froiz|hiperdino|hiper dino';
+  const A='(around:10000,'+data.lat+','+data.lon+')',RE='mercadona|lidl|aldi|bon ?[àa]rea|condis|carrefour|^dia|dia %|cl[aà]rel|veritas|la sirena|spar|alcampo|simply|sabeco|bonpreu|esclat|ahorramas|gadis|ametller|froiz|hiperdino|hiper dino';
   const q='[out:json][timeout:20];(nwr["shop"]["brand"~"'+RE+'",i]'+A+';nwr["shop"~"^(supermarket|convenience|department_store)$"]["name"~"'+RE+'",i]'+A+';);out center tags 600;';
   // preguntamos a varios servidores a la vez y nos quedamos con el primero que conteste bien
   const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),20000);
@@ -1251,7 +1258,7 @@ async function setTarget(it,v){const t=v===''||v==null?null:Number(String(v).rep
 async function toggleWatch(it){if(!SES)return;try{const on=await call('hh_watch_toggle',{p_code:SES.code,p_item:it.id,p_price:it.price??null,p_name:it.name,p_img:imgOf(it),p_store:it.store||null,p_size:it.size_label||null});
   if(on)sbC.rpc('c_mark_hot',{p_ids:[it.id]}).then(()=>{},()=>{});
   toast(on?'🔔 Os avisaremos si '+it.name+' baja de precio':'Ya no vigiláis '+it.name);await loadWatch(true)}catch(e){}}
-function rHome(){rZChip();loadWatch();rHabOff().catch(()=>{});loadPantry().catch(()=>{});const n=meName();$('#hello').textContent=n?'Hola, '+n:'¡Hola!';$('#tFaltan').textContent=pend().length;
+function rHome(){rZChip();loadWatch();addNewChains().catch(()=>{});rHabOff().catch(()=>{});loadPantry().catch(()=>{});const n=meName();$('#hello').textContent=n?'Hola, '+n:'¡Hola!';$('#tFaltan').textContent=pend().length;
   const t=ST.household?.turn;$('#tTurn').textContent=!t?'Sin decidir':(SES&&t===SES.member?'Te toca a ti':nameOf(t));
   $('#homeCats').replaceChildren(...CATS.filter(c=>!c.parent_id).map(c=>h('button',{class:'cat',type:'button',onclick(){P.cat=c.id;location.hash='productos';loadProducts(true)}},c.name)))}
 $('#homeQ').addEventListener('keydown',e=>{if(e.key==='Enter'){$('#pq').value=e.target.value;P.q=e.target.value.trim();location.hash='productos';loadProducts(true)}});
@@ -1374,7 +1381,7 @@ async function openProduct(pid){const root=$('#sheetRoot');
 
 
 /* ---------- Catálogo por súper ---------- */
-const KSTORES=[['mercadona','Mercadona'],['aldi','Aldi'],['dia','Dia'],['condis','Condis'],['bonarea','bonÀrea'],['ametller','Ametller Origen'],['ahorramas','Ahorramas'],['gadis','Gadis'],['froiz','Froiz'],['hiperdino','HiperDino'],['alcampo','Alcampo'],['bonpreu','Bonpreu i Esclat'],['lidl','Lidl']];
+const KSTORES=[['mercadona','Mercadona'],['aldi','Aldi'],['dia','Dia'],['condis','Condis'],['bonarea','bonÀrea'],['ametller','Ametller Origen'],['ahorramas','Ahorramas'],['gadis','Gadis'],['froiz','Froiz'],['hiperdino','HiperDino'],['alcampo','Alcampo'],['bonpreu','Bonpreu i Esclat'],['veritas','Veritas'],['clarel','Clarel'],['lasirena','La Sirena'],['spargc','SPAR Gran Canaria'],['lidl','Lidl']];
 const kName=id=>(KSTORES.find(x=>x[0]===id)||[id,id])[1];
 let K={store:'aldi',top:null,sub:null,q:'',off:false,sort:'rel',pos:0,tree:{},seq:0};
 const kStores=()=>{const z=zStores();const l=z?KSTORES.filter(([id])=>z.includes(id)):KSTORES;return l.length?l:KSTORES};
@@ -1413,7 +1420,7 @@ function kcard(it,filtro){
 // número de productos de cada súper (si falla, no se guarda el fallo: se vuelve a pedir la próxima vez)
 let KST=null;async function kStats(){if(KST)return KST;const {data,error}=await sbC.rpc('c_store_stats');if(error||!data)return {};KST=data;return KST}
 const nf0=n=>Number(n).toLocaleString(LOC,{useGrouping:'always'});
-const SURL={aldi:'https://www.aldi.es',lidl:'https://www.lidl.es',mercadona:'https://tienda.mercadona.es',bonarea:'https://www.bonarea-online.com',condis:'https://compraonline.condis.es',dia:'https://www.dia.es',alcampo:'https://www.compraonline.alcampo.es',bonpreu:'https://www.compraonline.bonpreuesclat.cat',ahorramas:'https://www.ahorramas.com',gadis:'https://www.gadisline.com',ametller:'https://www.ametllerorigen.com',froiz:'https://supermercado.froiz.com',hiperdino:'https://www.hiperdino.es'};
+const SURL={aldi:'https://www.aldi.es',lidl:'https://www.lidl.es',mercadona:'https://tienda.mercadona.es',bonarea:'https://www.bonarea-online.com',condis:'https://compraonline.condis.es',dia:'https://www.dia.es',alcampo:'https://www.compraonline.alcampo.es',bonpreu:'https://www.compraonline.bonpreuesclat.cat',ahorramas:'https://www.ahorramas.com',gadis:'https://www.gadisline.com',ametller:'https://www.ametllerorigen.com',froiz:'https://supermercado.froiz.com',hiperdino:'https://www.hiperdino.es',veritas:'https://www.veritas.es',clarel:'https://www.clarel.es',lasirena:'https://www.lasirena.es',spargc:'https://www.spargrancanariaonline.es'};
 async function kTree(store){if(K.tree[store])return K.tree[store];
   const {data,error}=await sbC.rpc('c_tree',{p_store:store});if(error){netError(error);return[]}K.tree[store]=data||[];return K.tree[store]}
 function kChips(){
@@ -2053,7 +2060,7 @@ function openSave(){const root=$('#sheetRoot');const close=()=>root.replaceChild
 $('#tSaveT').addEventListener('click',e=>{e.preventDefault();openSave()});
 
 /* ---------- Supermercados ---------- */
-const RNAME={hiperdino:'Solo en Canarias',ahorramas:'Solo en Madrid y Castilla-La Mancha',gadis:'Solo en Galicia y Castilla y León',froiz:'Solo en Galicia, Castilla y León y Madrid',ametller:'Solo en Cataluña',bonpreu:'Solo en Cataluña',condis:'Solo en Cataluña',bonarea:'Solo en Cataluña, Aragón y Navarra'};
+const RNAME={spargc:'Solo en Gran Canaria',lasirena:'Sobre todo en Cataluña, Valencia, Aragón y Baleares',clarel:'Droguería: higiene, limpieza y bebé',veritas:'Supermercado ecológico',hiperdino:'Solo en Canarias',ahorramas:'Solo en Madrid y Castilla-La Mancha',gadis:'Solo en Galicia y Castilla y León',froiz:'Solo en Galicia, Castilla y León y Madrid',ametller:'Solo en Cataluña',bonpreu:'Solo en Cataluña',condis:'Solo en Cataluña',bonarea:'Solo en Cataluña, Aragón y Navarra'};
 async function rSupers(){const {data,error}=await sbC.rpc('c_store_stats');if(error){netError(error);return}const D=data||{};
   const rows=KSTORES.map(([id,name])=>({id,name,...(D[id]||{n:0,offers:0})})).sort((a,b)=>b.n-a.n);
   $('#supersList').replaceChildren(...rows.map(s=>h('div',{class:'row'},slogo(s.id),h('div',{class:'grow'},h('span',{class:'t'},s.name),

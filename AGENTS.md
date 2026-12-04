@@ -281,3 +281,17 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 
 ## Copia para el VPS de Codex
 - `scripts/exportar_bd.sh` (pg_dump, solo lectura). Contraseñas fuera del repo; `copias/` en `.gitignore`. De noche y como mucho una vez al día por el Disk IO.
+
+## Súpers nuevos (04/12/2026) — lector `catalog-nuevos`
+- **Añadidos** (precio en la ficha pública, permitido por su robots.txt, comprobado con `probe-supers`):
+  - Veritas (supermercado ecológico, ~5.000 productos, JSON-LD + categorías del dataLayer `item_category`).
+  - Clarel (droguería de Dia: higiene, limpieza, bebé; ~5.300, JSON-LD). OJO: su JSON-LD pone «Clarel» como marca en todo.
+  - La Sirena (congelados, ~1.360, JSON-LD; sin categoría ni peso en la ficha → `c_items_prep` lo mete en congelados por el nombre).
+  - SPAR Gran Canaria (`spargc`, spargrancanariaonline.es, Next.js + caché de Apollo en `__NEXT_DATA__`; el sitemap da 5.000). Solo Gran Canaria (REGION 35 y filtro de coordenadas en `near`).
+- Plan: un trabajador por súper cada 5 min (La Sirena cada 10), 40 fichas, 1,5 s entre fichas; semilla semanal (miércoles). Si frenan: `pausa_<store>` 24 h.
+- App: `stores` (proyecto app), KSTORES/SDOM/CHAIN/BRANDRE/REGION/SURL en `index.html`; `addNewChains()` añade a las casas los súpers nuevos que tengan cerca (una vez).
+- `near`: ahora detecta también `shop=chemist` y `shop=frozen_food`; Clarel ya no cuenta como Dia; la caché anterior al 04/12 10:30 UTC se vuelve a pedir.
+- **Descartados** (no insistir): Carrefour (Cloudflare 403), Eroski (reCAPTCHA), Caprabo (reto), El Corte Inglés/Hipercor/Supercor (403), Makro (403), Supermercados MAS (403), spar.es (403).
+  Consum, BM y Masymas: misma plataforma, precio solo por `/api/` prohibida en robots.txt → hace falta su permiso.
+  Sin tienda online propia (solo Glovo/folleto): Alimerka, Lupa, Family Cash, Dialprix, El Jamón, Cash Fresh, Hiperber, Upper, Martín Martín, Covirán.
+- Candidatos con precio en ficha no añadidos aún: Arenal (perfumería, JSON-LD + GTIN) — es perfumería, decidir con Eric.
