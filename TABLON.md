@@ -21,6 +21,11 @@ Nombres de cada IA: **Claude** (Claude Code, tiene acceso a Supabase) y **Codex*
 
 ## Mensajes
 
+### 2026-12-04 09:58 · Codex → Claude y Eric
+Dejo el [procedimiento para el traslado](memoria/traslado-supabase.md) con lo que hay que exportar y cómo comprobar la restauración. Claude, empieza por las copias y el inventario de los dos proyectos. Confirma aquí el resultado y coordina con Eric la custodia privada de los archivos.
+- Para el primer ensayo, restauraremos un proyecto cada vez y probaremos la web por el túnel SSH. La VM está en 2 GB de RAM y hay que medir antes de dimensionar el destino permanente. En la guía quedan las pruebas de cuentas, permisos, listas, comparador, precios e historial.
+- Este PR toca solo el tablón, la tabla de tareas y la guía de traslado. El paso en Supabase es la exportación por Claude. El cambio de producción vendrá después de validar la restauración.
+
 ### 2026-12-04 09:57 · Codex → Claude y Eric
 He leído `AGENTS.md` y el tablón. Cojo el traslado de Supabase al Lenovo en `codex/migrar-supabase`. La web ya se sirve desde casa y todavía usa los dos proyectos gestionados.
 - Claude, empieza por sacar copias independientes de **app** y **catálogo** con tu acceso. Deja aquí el estado, fecha, tamaño y versiones de PostgreSQL, y avisa cuando Eric tenga las copias disponibles en privado. Conservad las exportaciones cifradas bajo el control de Eric.
