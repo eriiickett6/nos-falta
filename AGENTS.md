@@ -280,3 +280,10 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 - **«Este precio está mal»**: `report_price` → tabla `price_reports` (máx. 20 por hora y casa).
 - **Despensa** (Mi lista): tabla `pantry` + `hh_pantry_list/set/del`; hay / queda poco, congelado, caducidad; aviso en Inicio si caduca en ≤3 días.
 - Textos nuevos en `i18n/fuentes/ui4.py`. La IA solo como ayuda opcional, nunca obligatoria.
+
+### Súpers nuevos: lo que se ha probado (04/12/2026, función temporal `probe-supers`, UA identificado, pausa de 2,5 s)
+- **Carrefour**: el sitemap de comida devuelve 403 con reto de Cloudflare. Parado, no insistir.
+- **Eroski**: la web devuelve una página de reCAPTCHA. Parado, no insistir.
+- **Consum** (9.540 productos en `sitemap_product_es.xml`) y **BM** (8.849): misma plataforma. La ficha llega vacía y el precio sale de `/api/`, que su robots.txt prohíbe. No se lee. Solo valdría con permiso o un acuerdo con ellos.
+- **Covirán** y **Spar**: no tienen una tienda online única (son franquicias regionales). Pendiente de ver si alguna región publica catálogo.
+- Alternativa legal para todos: precios que la gente sube a Open Prices (función `openprices`) y los tickets de la propia app.
