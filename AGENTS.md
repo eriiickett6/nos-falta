@@ -56,6 +56,7 @@ Supabase catálogo
 
 - Vanilla JS. Helper `h(tag, attrs, ...hijos)` para crear nodos; `$()` = querySelector.
 - `tfetch`: fetch con timeout de 12 s, usado por los dos clientes de Supabase.
+- En las tarjetas de producto y grupo, el título se recorta a dos líneas. `.pcard .t` conserva su altura natural dentro de la cuadrícula para que una tarjeta vecina más alta no deje ver una tercera línea.
 - Cola offline: los cambios de la casa se guardan en el móvil y se envían al volver la conexión.
 - Búsqueda: caché `SCACHE` (60 entradas por término + súpers), debounce 180 ms, texto "Añadir «…»" al instante.
 - Llamadas al catálogo (`sbC.rpc`): `search_groups`, `c_list2`, `c_list_folleto`, `c_item`, `c_like`, `c_tree`, `c_store_stats`, `c_offers`, `c_drops`, `c_hist`, `compare_groups`, `group_detail`, `compare_citems`, `c_items_by_ids`, `c_mark_hot`, `c_saving_ref`, `home_stats`.
@@ -236,6 +237,7 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 | Más cadenas (Carrefour, Consum, Eroski, BM, Covirán, Spar) | Despacio, como Ocado/Bonpreu/Alcampo: robots.txt, sitemap, lectores lentos, sin saltarse bloqueos y vigilando el Disk IO | Claude |
 | Revisar avisos de «precio mal» | Tabla `price_reports` (proyecto app), columna `done` | |
 | Ajustes visuales de productos | Centrar el signo «+» y ocultar la barra de las fichas sin impedir su desplazamiento | Codex |
+| Recorte de títulos en tarjetas | Evitar que asome texto de una tercera línea tras los puntos suspensivos | Codex |
 
 ## Ramas
 - `main`: lo que se publica. **Solo lo tocan Eric y Claude.** Codex nunca sube a `main`.
