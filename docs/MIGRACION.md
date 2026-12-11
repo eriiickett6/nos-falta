@@ -1,0 +1,60 @@
+# Pasar NOS FALTA a nuestro propio servidor
+
+Qué hay que tocar cuando la base de datos y todo lo demás esté en nuestro servidor, en vez de en Supabase gratis.
+**Norma:** cada cambio de base de datos, funciones, lectores, mapas o de cómo se conecta la app se apunta abajo, en «Registro de cambios», el mismo día. Así, al migrar no se olvida nada y no salen fallos.
+
+---
+
+## 1. Pendiente para cuando migremos (lista de comprobación)
+
+### Mapa de tiendas (Mi zona)
+- [ ] **Overpass:** overpass-api.de tiene bloqueadas para siempre las IPs de Supabase. En nuestro servidor (IP propia) se podría volver a usar, pero lo bueno es **no depender de Overpass**.
+- [ ] **Tabla `shops_osm`** (ahora en el proyecto app): rellenarla una vez al mes con `scripts/tiendas_osm.py` desde el extracto de Geofabrik (España + Canarias). En el servidor, ponerlo en un cron mensual.
+- [ ] `near_get(cp)` ya usa `shops_osm` si no hay caché. Al migrar: copiar `shops_osm`, `near_cache` y `pc_geo` (códigos postales de GeoNames).
+- [ ] Función `near` (edge function): con IP propia puede volver a preguntar a Overpass. Si no, quitarla.
+- [ ] En `index.html`, `fetchShops()` pregunta a Overpass desde el navegador. Cuando `shops_osm` esté llena, se puede quitar esa consulta.
+- [ ] Atribución obligatoria: «© colaboradores de OpenStreetMap (ODbL)» en el mapa y en «Sobre Nos Falta».
+
+### Base de datos
+- [ ] Dos proyectos ahora: **app** (`jdaheyiupovupwzkmmvl`: casas, listas, gastos, despensa, cuentas) y **catálogo** (`xmkwfrfxyvwhpbupmrpp`: productos, precios, emparejados). En nuestro servidor pueden ser una sola base de datos con dos esquemas (`app` y `catalogo`). OJO: `c_items` existe en los dos (en app son tablas viejas: no copiar sus datos).
+- [ ] Copia: `scripts/exportar_bd.sh` (pg_dump, PostgreSQL 17). Usuario de solo lectura `codex_lectura` en los dos proyectos.
+- [ ] Extensiones que usamos: `pg_trgm` (búsqueda), `pg_cron` (lectores cada minuto), `pg_net` (llamar a las funciones desde SQL), `unaccent`/`norm_name` (nombres normalizados).
+- [ ] **Quitar los parches del plan gratis (Disk IO)** cuando tengamos disco propio:
+  - `c_list_cache` + `c_list_cache_refresh()` (primera página precalculada cada hora).
+  - Disparadores `c_items_zz_noop` y `c_price_hist_same` (evitan escribir si nada cambia; se pueden dejar, no molestan).
+  - Ritmo lento de lectores (`ops.crawl_plan`): en el servidor se puede leer más a menudo, **pero siempre respetando robots.txt y las pausas** (norma 2 de AGENTS.md).
+- [ ] **Tiempos máximos** de Supabase: `anon` 3 s, `authenticated` 8 s. En nuestro servidor poner algo parecido (5–8 s) para que una consulta lenta no bloquee todo.
+- [ ] Índices importantes: `c_items_trgm` (gin trigram de `nname`), `c_matches_pkey (a,b)` + `c_matches_b (b)`, `c_items_toks`, `c_queue_pick`.
+
+### Cuentas y seguridad
+- [ ] Login: ahora Supabase Auth (email). Al migrar: o seguimos con Supabase solo para el login, o pasamos a otro (Keycloak, Authentik, GoTrue propio). Hay que migrar `auth.users` y que los `uid` sigan siendo los mismos (`profiles`, `members`, `app_admins` dependen de ellos).
+- [ ] Las funciones `hh_*` comprueban la casa con el código de invitación (`hh_id(p_code)`); las `admin_*` con `auth.uid()` en `app_admins`. Mantener `security definer` y los `grant` a anon/authenticated.
+- [ ] `import_token` (tabla `import_config` del catálogo): token de las funciones de lectura. Al migrar, pasarlo a una variable de entorno del servidor. **Nunca al repo** (es público).
+- [ ] Panel de admin (`#admin`): cuentas en `app_admins` (ahora las 3 de Eric: #4695, #2319, #3984; falta que Eric diga cuál es la buena).
+
+### Lectores de los súpers (edge functions de Deno)
+- [ ] Están en `supabase/functions/*` (copia del código desplegado). En el servidor: Deno o Node con cron, mismas normas (robots.txt, UA identificado, pausas, parar si bloquean).
+- [ ] Funciones: `catalog` (Aldi, bonÀrea), `catalog-dia`, `catalog-condis`, `catalog-lidl`, `catalog-mercadona` (datania), `catalog-ocado` (Alcampo, Bonpreu), `catalog-web` (Ahorramas, Gadis, Ametller, Froiz, HiperDino), `catalog-nuevos` (Veritas, Clarel, La Sirena, SPAR Gran Canaria), `catalog-folleto`, `catalog-scan`, `openprices`.
+- [ ] Temporales que se pueden borrar: `probe-supers`, `lidl-debug` (catálogo); `probe`, `probe2`, `probe-shops` (app).
+- [ ] Programación: tabla `ops.crawl_plan` + `ops.tick()` cada minuto (pg_cron `catalogo-tick`). Otros cron: `estadisticas-supers` (:47 cada hora), `catalogo-emparejar`, `catalogo-emparejar-diario`, `bajadas-de-precio`.
+
+### App (index.html)
+- [ ] Las dos URLs y claves públicas de Supabase (`sb`, `sbC`) están en `index.html`. Al migrar, cambiarlas por las de nuestro servidor (PostgREST o API propia).
+- [ ] Las llamadas `rpc` (lista en AGENTS.md §3) deben existir igual en el servidor, con los mismos nombres y parámetros, o cambiar la app a la vez.
+- [ ] Traducciones de nombres de productos: ahora en `i18n.js` (glosario en el navegador). Plan: guardarlas en la base de datos cuando no haya límite de disco.
+
+---
+
+## 2. Registro de cambios (lo más nuevo arriba)
+
+| Fecha | Dónde | Cambio | Qué tener en cuenta al migrar |
+|---|---|---|---|
+| 11/12/2026 | App DB + index.html | Mapa: overpass-api.de bloquea Supabase; espejos rotos. Consulta del navegador más ligera (tipos de tienda, filtro en el navegador, 35 s, ignora páginas de error). Nueva tabla `shops_osm` y `near_get` la usa. Script `scripts/tiendas_osm.py` para Codex. | Copiar `shops_osm`; cron mensual del script; con IP propia se puede volver a Overpass. |
+| 11/12/2026 | Catálogo | `c_list2`: búsqueda con `like 'x%' / '% x%'` antes de la expresión regular (2,6 s → 0,09 s). Lectores nuevos a cada 30 min. | Copiar la función tal cual (está en la BD; `pg_get_functiondef('c_list2'::regproc)`). |
+| 11/12/2026 | Catálogo + index.html | Marcas: `c_own_of`, `c_own_flags`, `c_is_own` ampliada; `c_best_alt` devuelve misma marca y marca blanca. Ficha en 3 bloques. `c_items_prep` limpia marcas basura («LocaleField», `&apos;`). | Funciones nuevas a copiar: `c_own_of`, `c_own_flags`, `c_best_alt`. |
+| 11/12/2026 | Catálogo | `c_best_alt(ids, stores)` + índice `c_matches_b` para las etiquetas de las tarjetas. | Índice `c_matches_b (b)`. |
+| 04/12/2026 | Catálogo + App DB | Súpers nuevos: Veritas, Clarel, La Sirena, SPAR Gran Canaria (lector `catalog-nuevos`, planes en `ops.crawl_plan`, filas en `stores`). `near` detecta chemist y frozen_food. | Lector nuevo; `c_items_prep` incluye esas tiendas. |
+| 04/12/2026 | App DB | Usuario `codex_lectura` (solo lectura) en los dos proyectos. Script `scripts/exportar_bd.sh`. | Borrarlo de Supabase cuando ya no haga falta. |
+| 04/12/2026 | App DB + index.html | Panel de admin: `app_admins`, `is_app_admin`, `admin_overview`, `admin_reports`, `admin_report_set`. | Depende de `auth.uid()`. |
+| 04/12/2026 | App DB + Catálogo | Despensa (`pantry`, `hh_pantry_*`), precio objetivo (`hh_watch.target`, `hh_watch_target`), gasto del mes (`hh_spend`), «precio mal» (`price_reports`, `report_price`), frescos (`c_offers_fresh`), marca blanca (`c_own`, `c_is_own`). | Tablas y funciones nuevas. |
+| 03/12/2026 | Catálogo | Disk IO agotado: `c_list_cache`, disparadores que evitan escrituras inútiles, lectores en modo ligero. | Quitar o relajar con disco propio (ver arriba). |

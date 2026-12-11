@@ -26,6 +26,7 @@ Proyecto de emprendeduría (iFest · FP Empren) de Aleix, Marc y Eric.
 7. El catálogo solo guarda: **comida, bebida, higiene, limpieza, bebé y mascotas**. El resto (electrónica, ropa, bricolaje, juguetes, deporte, muebles…) se marca `excluded = true`.
 8. **SQL destructivo** (`drop`, `delete`, `truncate`, `update` masivo): pensarlo dos veces y avisar al usuario. Supabase le pide confirmación; si no contesta, no se aplica nada.
 9. No guardar datos personales de usuarios fuera de Supabase.
+10. **Cada cambio de base de datos, funciones, lectores, mapas o conexión se apunta el mismo día en `docs/MIGRACION.md`** (registro de cambios + lista para cuando pasemos a nuestro servidor). Si no está apuntado, al migrar fallará.
 
 ## 3. Arquitectura
 
