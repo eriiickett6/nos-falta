@@ -187,8 +187,17 @@ a.row:hover,button.row:hover{background:var(--fill)}
 .kprice .pu{font-size:12px;color:var(--ink-3);font-weight:600}
 .kprice s{font-size:12.5px;color:var(--ink-3)}
 .kprice:has(s) b{color:var(--accent-ink)}
-.kmatch.up{color:#92400E;background:#FEF3C7}
+.kalt{display:grid;gap:2px;justify-self:stretch;min-width:0;margin-top:8px;padding:6px 9px 7px;border-radius:9px;font-size:11.5px;line-height:1.25;background:var(--good-soft);color:var(--good-ink)}
 .kalt:empty{display:none}
+.kalt .kl{font-weight:700;font-size:11px;letter-spacing:.01em}
+.kalt .kv{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;font-weight:800;color:var(--ink)}
+.kalt .kv span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kalt .kv b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.kalt.up{background:#FFF6DB;color:#8A4B08;box-shadow:inset 3px 0 0 #F2A60C}
+.kalt.best{display:flex;align-items:center;gap:6px;font-weight:800}
+.kalt.best::before{content:"";flex:none;width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.dk .kalt.up{background:#33260B;color:#FBBF24;box-shadow:inset 3px 0 0 #D97706}
+.dk .kalt .kv{color:var(--ink)}
 .kmatch{font-size:11.5px;color:var(--good-ink);background:var(--good-soft);font-weight:800;margin-top:6px;padding:3px 8px;border-radius:999px;justify-self:start}
 .bigp{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
 .bigp b{font-size:38px;line-height:1;font-weight:800;letter-spacing:-.04em}
@@ -260,7 +269,8 @@ a.row:hover,button.row:hover{background:var(--fill)}
 .pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 10px 12px;position:relative;display:grid;box-shadow:var(--sh-1);transition:transform .3s var(--ease),box-shadow .3s;animation:rise .5s var(--ease) both}
 .pcard:hover{transform:translateY(-4px);box-shadow:var(--sh-2)}
 .pgrid>.pcard:nth-child(2){animation-delay:.03s}.pgrid>.pcard:nth-child(3){animation-delay:.06s}.pgrid>.pcard:nth-child(4){animation-delay:.09s}.pgrid>.pcard:nth-child(5){animation-delay:.12s}.pgrid>.pcard:nth-child(6){animation-delay:.15s}.pgrid>.pcard:nth-child(7){animation-delay:.18s}.pgrid>.pcard:nth-child(8){animation-delay:.21s}.pgrid>.pcard:nth-child(n+9){animation-delay:.24s}
-.pcard-open{display:grid;gap:3px;text-align:left;width:100%}
+.pcard-open{display:grid;gap:3px;text-align:left;width:100%;align-content:start;grid-template-rows:auto auto auto auto 1fr}
+.pcard-open>.kalt{align-self:end}
 .pcard .art{aspect-ratio:1;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;margin-bottom:8px;position:relative}
 .pcard .art img{position:absolute;inset:8%;width:84%;height:84%;max-width:none;object-fit:contain;display:block;transition:transform .45s var(--ease)}
 .pcard:hover .art img{transform:scale(1.06)}
@@ -672,8 +682,8 @@ button.link{background:none;border:0;padding:0;color:var(--accent-ink);font:inhe
 :root{--tag:#FFD43B;--tag-ink:#1A1A10;--offer:#DC2626}
 :root.dk{--offer:#EF4444}
 .kprice b,.mrow .pr b,.bigp b{display:inline-block;background:var(--tag);color:var(--tag-ink)!important;font-family:'Archivo Precio',var(--font);font-stretch:68%;font-weight:800;letter-spacing:0;
-  padding:2px 7px 1px;border-radius:4px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.10);line-height:1.05}
-.kprice b{font-size:21px}.mrow .pr b{font-size:20px}.bigp b{font-size:42px;padding:4px 12px 2px}
+  padding:3px 8px 6px;border-radius:5px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.10);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kprice b{font-size:21px}.mrow .pr b{font-size:20px}.bigp b{font-size:42px;padding:5px 13px 9px}
 .kprice:has(s) b,.mrow .pr:has(s) b,.bigp:has(s) b{background:var(--offer);color:#fff!important}
 .kprice s,.bigp s,.mrow .pr s{color:var(--offer);text-decoration-thickness:1.5px}
 /* fichas: indicador de dónde estás y fondo bloqueado */
@@ -1417,9 +1427,10 @@ function altFill(){const st=visStores().map(s=>s.id),k=st.join(',');if(k!==altKe
   const paint=()=>{for(const e of document.querySelectorAll('.kalt:not([data-done])')){const a=ALT.get(e.dataset.id);if(a===undefined)continue;e.dataset.done='1';
     if(!a){e.textContent='';continue}const b=a.best,sm=a.same,p0=Number(e.dataset.p)||0;
     const pr=x=>x.price>=p0&&x.unit_price?fmt(x.unit_price)+kUnit(x.unit):fmt(x.price);
-    if(sm&&sm.ratio<0.97){e.classList.add('up');e.textContent='Igual, más barato en '+kName(sm.store)+': '+fmt(sm.price)}
-    else if(b&&b.ratio<0.97){e.classList.add('up');e.textContent='Parecido más barato en '+kName(b.store)+': '+pr(b)}
-    else e.textContent='El más barato de tus súpers'}};
+    const two=(l,st,v)=>{e.classList.add('up');e.replaceChildren(h('span',{class:'kl'},l),h('span',{class:'kv'},h('span',null,kName(st)),h('b',null,v)));e.title=l+': '+kName(st)+' '+v};
+    if(sm&&sm.ratio<0.97)two('Igual, más barato en',sm.store,fmt(sm.price));
+    else if(b&&b.ratio<0.97)two('Parecido, más barato en',b.store,pr(b));
+    else{e.classList.add('best');e.textContent='El más barato de tus súpers'}}};
   if(!need.length){paint();return}
   sbC.rpc('c_best_alt',{p_ids:need.map(Number),p_stores:st}).then(({data,error})=>{if(error)return;for(const id of need)ALT.set(id,(data||{})[id]||null);paint();if(document.querySelector('.kalt:not([data-done])'))altQ()},()=>{})}
 function altQ(){clearTimeout(altT);altT=setTimeout(altFill,150)}
@@ -1430,7 +1441,7 @@ function kcard(it,filtro){
   return h('div',{class:'pcard'},
     h('button',{class:'pcard-open',type:'button',onclick(){openItem(it.id,folleto?it:null)}},pic(it.image_url,'art'),h('span',{class:'t'},PN(it.name,it.store)),
       h('span',{class:'s'},[it.brand,it.size_label].filter(Boolean).join(' · ')||' '),kPrice(it),
-      it.nm>0?h('span',{class:'kmatch kalt','data-id':String(it.id),'data-p':String(it.price??'')}):null,
+      it.nm>0?h('span',{class:'kalt','data-id':String(it.id),'data-p':String(it.price??'')}):null,
       fl&&(folleto||it.price==null||it.fl_from>hoy||Math.abs(it.fl_price-it.price)>=0.01)?h('span',{class:'kmatch'},fl):null),
     precio!=null&&antes>precio?h('span',{class:'disc'},'−'+Math.round((1-precio/antes)*100)+'%'):(folleto?(it.fl_promo?h('span',{class:'disc promo'},it.fl_promo):null):it.promo_text?h('span',{class:'disc promo'},it.promo_text):null),
     h('button',{class:'add',type:'button','aria-label':'Añadir '+it.name+' a la lista',async onclick(){this.className='add in ok';this.setAttribute('aria-label',it.name+' añadido a la lista');await addCItem(it)}},'+'))}
