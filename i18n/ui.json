@@ -3499,6 +3499,66 @@
 "Antzekoa, merkeago hemen",
 "Parecido, máis barato en"
 ],
+"Comparando marcas…": [
+"Comparant marques…",
+"Markak alderatzen…",
+"Comparando marcas…"
+],
+"La misma marca en otros súpers": [
+"La mateixa marca en altres súpers",
+"Marka bera beste superretan",
+"A mesma marca noutros súpers"
+],
+"Marcas de fabricante parecidas": [
+"Marques de fabricant semblants",
+"Fabrikatzaile-marka antzekoak",
+"Marcas de fabricante parecidas"
+],
+"Otras marcas parecidas": [
+"Altres marques semblants",
+"Beste marka antzekoak",
+"Outras marcas parecidas"
+],
+"No la hemos encontrado en tus otros súpers.": [
+"No l'hem trobada als teus altres súpers.",
+"Ez dugu aurkitu zure beste superretan.",
+"Non a atopamos nos teus outros súpers."
+],
+"Aún no hemos encontrado la marca blanca de tus otros súpers.": [
+"Encara no hem trobat la marca blanca dels teus altres súpers.",
+"Oraindik ez dugu aurkitu zure beste superretako marka zuria.",
+"Aínda non atopamos a marca branca dos teus outros súpers."
+],
+"No hay uno casi idéntico de otra marca. Prueba «Parecido».": [
+"No n'hi ha cap de gairebé idèntic d'una altra marca. Prova «Semblant».",
+"Ez dago beste marka bateko ia berdinik. Probatu «Antzekoa».",
+"Non hai un case idéntico doutra marca. Proba «Parecido»."
+],
+"No hemos encontrado otras marcas parecidas.": [
+"No hem trobat altres marques semblants.",
+"Ez dugu beste marka antzekorik aurkitu.",
+"Non atopamos outras marcas parecidas."
+],
+"Casi idéntico: mismo tipo, variedad y casi el mismo tamaño (±5%). Parecido: tamaño parecido (±30%). Si el tamaño cambia, comparamos el precio por kilo o litro.": [
+"Gairebé idèntic: mateix tipus, varietat i gairebé la mateixa mida (±5%). Semblant: mida semblant (±30%). Si la mida canvia, comparem el preu per quilo o litre.",
+"Ia berdina: mota, barietate eta ia tamaina bera (±5%). Antzekoa: tamaina antzekoa (±30%). Tamaina aldatzen bada, kilo edo litroko prezioa alderatzen dugu.",
+"Case idéntico: mesmo tipo, variedade e case o mesmo tamaño (±5%). Parecido: tamaño parecido (±30%). Se o tamaño cambia, comparamos o prezo por quilo ou litro."
+],
+"Misma marca, más barata en": [
+"Mateixa marca, més barata a",
+"Marka bera, merkeago hemen",
+"Mesma marca, máis barata en"
+],
+"Marca blanca más barata en": [
+"Marca blanca més barata a",
+"Marka zuri merkeagoa hemen",
+"Marca branca máis barata en"
+],
+"Otra marca blanca más barata en": [
+"Una altra marca blanca més barata a",
+"Beste marka zuri merkeago bat hemen",
+"Outra marca branca máis barata en"
+],
 "Fruta y verdura": [
 "Fruita i verdura",
 "Fruta eta barazkiak",

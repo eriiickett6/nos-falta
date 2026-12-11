@@ -318,3 +318,11 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
   - «El más barato de tus súpers» → nada más barato en sus súpers.
   - Sin emparejados en sus súpers → sin etiqueta.
 - OJO: `c_matches.strict` NO significa misma marca (empareja Cune con un crianza de Aldi). Para «igual» hace falta marca.
+
+## Marcas en la ficha y en las tarjetas (11/12/2026)
+- Ficha: «Y en otros supermercados» en 3 bloques: **La misma marca en otros súpers** → **Marca blanca de cada súper** → **Otras marcas parecidas** (con las pestañas Casi idéntico / Parecido; por defecto Casi idéntico, `nf-cmp2`).
+  Si el producto ya es marca blanca: **Marca blanca de cada súper** → **Marcas de fabricante parecidas**.
+- `c_own_flags(ids)` (catálogo): `{id: {own, b}}`; `own` = `c_own_of(store, brand, name)` (Clarel: solo el nombre, porque su JSON-LD pone «Clarel» de marca en todo); `b` = `nbrands` (palabras de marca del diccionario `c_brand`). Misma marca = comparten alguna palabra de `nbrands` y no es marca blanca.
+- `c_is_own` ampliada: Aldi (le gusto, belbake, casa morando…), Veritas, La Sirena, SPAR, Clarel.
+- Tarjetas: `c_best_alt` ahora devuelve `same` (misma marca) y `own` (marca blanca) → «Misma marca, más barata en X» / «Marca blanca más barata en X» / «El más barato de tus súpers».
+- `c_items_prep` limpia marcas basura («LocaleField» de SPAR y `&apos;`).

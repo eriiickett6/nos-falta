@@ -187,6 +187,8 @@ a.row:hover,button.row:hover{background:var(--fill)}
 .kprice .pu{font-size:12px;color:var(--ink-3);font-weight:600}
 .kprice s{font-size:12.5px;color:var(--ink-3)}
 .kprice:has(s) b{color:var(--accent-ink)}
+.cmp-t{margin:16px 2px 8px;font-size:13px;font-weight:800;color:var(--ink-2)}
+.cmp-empty{margin:0 2px;padding:10px 12px;border-radius:12px;background:var(--fill);color:var(--ink-3);font-size:13px}
 .kalt{display:grid;gap:2px;justify-self:stretch;min-width:0;margin-top:8px;padding:6px 9px 7px;border-radius:9px;font-size:11.5px;line-height:1.25;background:var(--good-soft);color:var(--good-ink)}
 .kalt:empty{display:none}
 .kalt .kl{font-weight:700;font-size:11px;letter-spacing:.01em}
@@ -1431,7 +1433,7 @@ const KSTORES=[['mercadona','Mercadona'],['aldi','Aldi'],['dia','Dia'],['condis'
 const kName=id=>(KSTORES.find(x=>x[0]===id)||[id,id])[1];
 let K={store:'aldi',top:null,sub:null,q:'',off:false,sort:'rel',pos:0,tree:{},seq:0};
 const kStores=()=>{const z=zStores();const l=z?KSTORES.filter(([id])=>z.includes(id)):KSTORES;return l.length?l:KSTORES};
-let KMODE=(()=>{try{return localStorage.getItem('nf-cmp')||'rec'}catch(e){return 'rec'}})();
+let KMODE=(()=>{try{return localStorage.getItem('nf-cmp2')||'strict'}catch(e){return 'strict'}})();
 const kUnit=u=>u==='kg'?'/kg':u==='l'?'/l':'';
 function kPrice(it,big){
   // Lidl: productos a la venta sin precio en su web («En tienda»)
@@ -1459,11 +1461,12 @@ function altFill(){const st=visStores().map(s=>s.id),k=st.join(',');if(k!==altKe
   const els=[...document.querySelectorAll('.kalt:not([data-done])')];if(!els.length)return;
   const need=[...new Set(els.map(e=>e.dataset.id).filter(id=>!ALT.has(id)))].slice(0,80);
   const paint=()=>{for(const e of document.querySelectorAll('.kalt:not([data-done])')){const a=ALT.get(e.dataset.id);if(a===undefined)continue;e.dataset.done='1';
-    if(!a){e.textContent='';continue}const b=a.best,sm=a.same,p0=Number(e.dataset.p)||0;
+    if(!a){e.textContent='';continue}const sm=a.same,p0=Number(e.dataset.p)||0;
     const pr=x=>x.price>=p0&&x.unit_price?fmt(x.unit_price)+kUnit(x.unit):fmt(x.price);
     const two=(l,st,v)=>{e.classList.add('up');e.replaceChildren(h('span',{class:'kl'},l),h('span',{class:'kv'},h('span',null,kName(st)),h('b',null,v)));e.title=l+': '+kName(st)+' '+v};
-    if(sm&&sm.ratio<0.97)two('Igual, más barato en',sm.store,fmt(sm.price));
-    else if(b&&b.ratio<0.97)two('Parecido, más barato en',b.store,pr(b));
+    const ow=a.own;
+    if(sm&&sm.ratio<0.97)two('Misma marca, más barata en',sm.store,pr(sm));
+    else if(ow&&ow.ratio<0.97)two(a.iown?'Otra marca blanca más barata en':'Marca blanca más barata en',ow.store,pr(ow));
     else{e.classList.add('best');e.textContent='El más barato de tus súpers'}}};
   if(!need.length){paint();return}
   sbC.rpc('c_best_alt',{p_ids:need.map(Number),p_stores:st}).then(({data,error})=>{if(error)return;for(const id of need)ALT.set(id,(data||{})[id]||null);paint();if(document.querySelector('.kalt:not([data-done])'))altQ()},()=>{})}
@@ -1576,7 +1579,37 @@ async function openItem(id,productoFolleto){loadWatch();
   const miss=visStores().map(s=>s.id).filter(id=>id!==it.store&&!all.some(m=>m.store===id));
   if(miss.length){const r=await sbC.rpc('c_like',{p_name:it.name,p_brand:null,p_qty:it.size_label||null,p_stores:miss,p_per:1});
     for(const g of (r.data||[]))for(const m of g.items)if(m.kind!=='parecido'||m.score>=0.5)all.push({...m,store:g.store,strict:m.kind==='igual'})}
-  function draw(){const ms=KMODE==='strict'?all.filter(m=>m.strict):all;
+  // misma marca / marca blanca / otras marcas (c_own_flags dice qué es marca blanca y qué marcas lleva cada producto)
+  let FL=null;sbC.rpc('c_own_flags',{p_ids:[it.id,...all.map(m=>m.id)].filter(Boolean)}).then(r=>{FL=r.data||{};if(sheet.isConnected)draw()},()=>{FL={};if(sheet.isConnected)draw()});
+  const mrowEl=(m,best)=>{const open=()=>openItem(m.id);
+    return h('div',{class:'mrow'+(best?' best':''),role:'button',tabindex:'0','aria-label':m.name+' en '+kName(m.store),onclick:open,onkeydown(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}},
+      pic(m.image_url),
+      h('div',{class:'info'},h('span',{class:'st'},slogo(m.store),kName(m.store),best?h('span',{class:'best-tag'},'Más barato'):null),
+        h('span',{class:'nm'},PN(m.name,m.store)),h('span',{class:'sz'},[m.size_label,m.strict===false?'parecido':null].filter(Boolean).join(' · '))),
+      h('div',{class:'pr num'},h('b',null,m.loose&&m.unit_price!=null?fmt(m.unit_price)+kUnit(m.unit):fmt(m.price)),!m.loose&&m.unit_price!=null?h('small',null,fmt(m.unit_price)+kUnit(m.unit)):null),
+      kDiff(it,m)||h('span'),
+      h('button',{class:'madd',type:'button','aria-label':'Añadir '+m.name+' de '+kName(m.store)+' a la lista',async onclick(e){e.stopPropagation();this.className='madd in ok';this.setAttribute('aria-label',m.name+' añadido a la lista');await addCItem(m)}},'+'))};
+  const block=(title,list,note,extra)=>{const l=mSort(it,list);
+    return [h('p',{class:'cmp-t'},title),extra||'',l.length?h('div',{class:'mlist'},...l.map((m,i,arr)=>mrowEl(m,i===0&&arr.length>1&&mVal(it,m).v<mVal(it,arr[arr.length-1]).v))):h('div',{class:'cmp-empty'},note)]};
+  function cmpBlocks(){
+    if(!FL)return[h('div',{class:'empty'},'Comparando marcas…')];
+    const fo=id=>(FL[id]||{}),itOwn=!!fo(it.id).own,ib=fo(it.id).b||[];
+    const isOwn=m=>!!fo(m.id).own,isSame=m=>!itOwn&&ib.length>0&&!isOwn(m)&&(fo(m.id).b||[]).some(w=>ib.includes(w));
+    const sameL=all.filter(isSame);
+    const byStore=new Map();for(const m of [...(OWN||[]),...all.filter(isOwn)]){if(itOwn&&m.store===it.store)continue;const o=byStore.get(m.store);if(!o||mVal(it,m).v<mVal(it,o).v)byStore.set(m.store,m)}
+    const ownL=[...byStore.values()];
+    const others=all.filter(m=>!isSame(m)&&!isOwn(m)),otherL=KMODE==='strict'?others.filter(m=>m.strict):others;
+    const tabs=h('div',{class:'seg',role:'group','aria-label':'Cómo de parecido',style:'margin:2px 0 10px'},...[['strict','Casi idéntico'],['rec','Parecido']].map(([m,l])=>h('button',{type:'button','aria-pressed':String(KMODE===m),onclick(){KMODE=m;try{localStorage.setItem('nf-cmp2',m)}catch(e){}draw()}},l)));
+    const otherNote=KMODE==='strict'&&others.length?'No hay uno casi idéntico de otra marca. Prueba «Parecido».':'No hemos encontrado otras marcas parecidas.';
+    const out=itOwn?[
+      ...block('Marca blanca de cada súper',ownL,'Aún no hemos encontrado la marca blanca de tus otros súpers.'),
+      ...block('Marcas de fabricante parecidas',otherL,otherNote,tabs)]:[
+      ...block('La misma marca en otros súpers',sameL,'No la hemos encontrado en tus otros súpers.'),
+      ...block('Marca blanca de cada súper',ownL,'Aún no hemos encontrado la marca blanca de tus otros súpers.'),
+      ...block('Otras marcas parecidas',otherL,otherNote,tabs)];
+    out.push(h('p',{class:'foot-note'},'Casi idéntico: mismo tipo, variedad y casi el mismo tamaño (±5%). Parecido: tamaño parecido (±30%). Si el tamaño cambia, comparamos el precio por kilo o litro.'));
+    return out}
+  function draw(){
     contenido.replaceChildren(h('div',{class:'grab'}),
       h('div',{class:'sheet-head'},pic(it.image_url),h('div',{style:'min-width:0'},h('h2',null,PN(it.name,it.store)),h('div',{class:'sub'},[kName(it.store),it.brand,it.size_label].filter(Boolean).join(' · ')),h('div',{class:'sub'},[it.top_name,it.cat_name].filter(Boolean).join(' › '))),h('button',{class:'x',type:'button','aria-label':'Cerrar',onclick:close},ic('i-x'))),
       kPrice(it,true),
@@ -1585,25 +1618,7 @@ async function openItem(id,productoFolleto){loadWatch();
       histBox(HI),
       h('p',{class:'s',style:'margin:6px 0 0'},'Precio en '+kName(it.store)+(it.store==='mercadona'?' (catálogo semanal)':'')+' · '+fdate(it.updated_at)+' · ',h('a',{href:it.url,target:'_blank',rel:'noopener',style:'color:var(--accent-ink)'},'Ver en su web')),
       h('p',{class:'gtitle'},'Y en otros supermercados…'),
-      h('div',{class:'seg',role:'group','aria-label':'Cómo de parecido',style:'margin-bottom:10px'},...[['strict','Casi idéntico'],['rec','Parecido']].map(([m,l])=>h('button',{type:'button','aria-pressed':String(KMODE===m),onclick(){KMODE=m;try{localStorage.setItem('nf-cmp',m)}catch(e){}draw()}},l))),
-      ms.length?h('p',{class:'mcount'},pl(new Set(ms.map(m=>m.store)).size,'súper','súpers')+' · de más barato a más caro'):null,
-      ms.length?h('div',{class:'mlist'},...mSort(it,ms).map((m,i,arr)=>{const best=i===0&&arr.length>1&&mVal(it,m).v<mVal(it,arr[arr.length-1]).v;
-        const open=()=>openItem(m.id);
-        return h('div',{class:'mrow'+(best?' best':''),role:'button',tabindex:'0','aria-label':m.name+' en '+kName(m.store),onclick:open,onkeydown(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}},
-          pic(m.image_url),
-          h('div',{class:'info'},h('span',{class:'st'},slogo(m.store),kName(m.store),best?h('span',{class:'best-tag'},'Más barato'):null),
-            h('span',{class:'nm'},m.name),h('span',{class:'sz'},[m.size_label,!m.strict?'parecido':null].filter(Boolean).join(' · '))),
-          h('div',{class:'pr num'},h('b',null,m.loose&&m.unit_price!=null?fmt(m.unit_price)+kUnit(m.unit):fmt(m.price)),
-            !m.loose&&m.unit_price!=null?h('small',null,fmt(m.unit_price)+kUnit(m.unit)):null),
-          kDiff(it,m)||h('span'),
-          h('button',{class:'madd',type:'button','aria-label':'Añadir '+m.name+' de '+kName(m.store)+' a la lista',async onclick(e){e.stopPropagation();this.className='madd in ok';this.setAttribute('aria-label',m.name+' añadido a la lista');await addCItem(m)}},'+'))})):
-        h('div',{class:'group'},h('div',{class:'empty'},KMODE==='strict'&&all.length?'No hay uno casi idéntico. Prueba «Parecido».':'Aún no lo hemos encontrado en otro súper.')),
-      h('p',{class:'foot-note'},KMODE==='strict'?'Casi idéntico: mismo tipo, misma variedad y casi el mismo tamaño (±5%).':'Parecido: mismo tipo y variedad, tamaño parecido (±30%). Si el tamaño cambia, comparamos el precio por kilo o litro.'),
-      OWN&&OWN.length?[h('p',{class:'gtitle'},'Marca blanca en cada súper'),h('div',{class:'mlist'},...OWN.map(m=>h('div',{class:'mrow',role:'button',tabindex:'0','aria-label':m.name+' en '+kName(m.store),onclick(){openItem(m.id)},onkeydown(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openItem(m.id)}}},
-        pic(m.image_url),h('div',{class:'info'},h('span',{class:'st'},slogo(m.store),kName(m.store)),h('span',{class:'nm'},PN(m.name,m.store)),h('span',{class:'sz'},m.size_label||'')),
-        h('div',{class:'pr num'},h('b',null,m.loose&&m.unit_price!=null?fmt(m.unit_price)+kUnit(m.unit):fmt(m.price)),!m.loose&&m.unit_price!=null?h('small',null,fmt(m.unit_price)+kUnit(m.unit)):null),
-        kDiff(it,m)||h('span'),h('button',{class:'madd',type:'button','aria-label':'Añadir '+m.name+' de '+kName(m.store)+' a la lista',async onclick(e){e.stopPropagation();this.className='madd in ok';await addCItem(m)}},'+')))),
-        h('p',{class:'foot-note'},'La marca propia de cada súper más parecida a este producto, ordenada por precio por kilo o litro.')]:'',
+      ...cmpBlocks(),
       h('div',{style:'display:flex;gap:10px;margin-top:14px'},h('button',{class:'btn btn-p',type:'button',style:'flex:1',async onclick(){await addCItem(it);added=true;draw()}},added?'Añadido ✓ · añadir otro':'Añadir a mi lista'),
         SES?h('button',{class:'btn btn-s'+(isWatched(it.id)?' on':''),type:'button','aria-pressed':String(isWatched(it.id)),title:'Avisarme si baja de precio',async onclick(){await toggleWatch(it);draw()}},ic('i-bell'),isWatched(it.id)?'Vigilando':'Avisar si baja'):null),
       SES&&isWatched(it.id)?h('form',{class:'tgt',onsubmit(e){e.preventDefault();setTarget(it,this.elements.t.value).then(draw)}},h('label',{for:'tgtIn'},'Avísame si baja de'),
