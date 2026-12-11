@@ -312,3 +312,8 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 - `c_is_own` ampliada: Aldi (le gusto, belbake, casa morando…), Veritas, La Sirena, SPAR, Clarel.
 - Tarjetas: `c_best_alt` ahora devuelve `same` (misma marca) y `own` (marca blanca) → «Misma marca, más barata en X» / «Marca blanca más barata en X» / «El más barato de tus súpers».
 - `c_items_prep` limpia marcas basura («LocaleField» de SPAR y `&apos;`).
+
+## Rendimiento (11/12/2026)
+- Con los 4 súpers nuevos (~150.000 productos en total) la búsqueda en todos los súpers tardaba 2,6 s y anon corta a 3 s → timeouts en c_list2, search_groups y c_best_alt.
+- Causa: el filtro `nname ~ '\m(leche|llet…)'` se evaluaba en ~6.000 filas por búsqueda. Ahora c_list2 mira antes `nname like 'x%' or like '% x%'` (índice trigram) y la expresión regular solo para palabras pegadas a un signo («(leche»). Mismos resultados; 87 ms en vez de 2.600 ms.
+- Lectores de Veritas, Clarel, La Sirena y SPAR GC a cada 30 min (ya terminaron la primera vuelta).
