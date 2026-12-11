@@ -331,3 +331,8 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 - Con los 4 súpers nuevos (~150.000 productos en total) la búsqueda en todos los súpers tardaba 2,6 s y anon corta a 3 s → timeouts en c_list2, search_groups y c_best_alt.
 - Causa: el filtro `nname ~ '\m(leche|llet…)'` se evaluaba en ~6.000 filas por búsqueda. Ahora c_list2 mira antes `nname like 'x%' or like '% x%'` (índice trigram) y la expresión regular solo para palabras pegadas a un signo («(leche»). Mismos resultados; 87 ms en vez de 2.600 ms.
 - Lectores de Veritas, Clarel, La Sirena y SPAR GC a cada 30 min (ya terminaron la primera vuelta).
+
+## Mapa de tiendas (11/12/2026)
+- overpass-api.de tiene **bloqueadas para siempre** las IPs de Supabase (la función `near` ya no sirve) y los espejos kumi/private.coffee devuelven error (200 con HTML). No insistir ni buscar otras IPs.
+- Navegador: consulta más ligera (sin regex en el servidor: tipos de tienda y filtramos en el navegador), 35 s, ignora páginas de error, 4 servidores.
+- Plan bueno: tabla `shops_osm` (proyecto app) rellenada desde el extracto de Geofabrik con `scripts/tiendas_osm.py` (Codex, una vez al mes); `near_get` la usa cuando no hay caché.

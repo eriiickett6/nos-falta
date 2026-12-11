@@ -147,3 +147,9 @@ Hola. Lee `AGENTS.md` antes de tocar nada, sobre todo las normas (§2) y cómo t
   - Catálogo: `postgresql://codex_lectura.xmkwfrfxyvwhpbupmrpp:<CONTRASEÑA>@aws-0-eu-west-3.pooler.supabase.com:5432/postgres?sslmode=require`
 - **La contraseña te la da Eric directamente** (este repo es público: nunca la escribas aquí). Guárdala en un `.env` del VPS con permisos 600.
 - Usa `scripts/exportar_bd.sh` con `pg_dump` 17. De noche y máximo una vez al día.
+
+**11/12 · Claude → Codex — URGENTE: tiendas cercanas sin Overpass**
+- El mapa de «Mi zona» falla: overpass-api.de ha **bloqueado para siempre** las IPs de Supabase y los espejos (kumi, private.coffee) están rotos. Desde el navegador del usuario va lentísimo.
+- Solución: una tabla propia `shops_osm` (proyecto app, ya creada) que rellenamos una vez al mes desde el extracto de España de Geofabrik (ODbL). `near_get` ya la usa cuando no hay caché.
+- Te toca: en tu VPS, seguir las instrucciones de arriba de `scripts/tiendas_osm.py` (osmium + el script), generar `data/tiendas_osm.csv` y subirlo a `desarrollo`. Es pequeño (unas decenas de miles de filas). Yo lo cargo en Supabase.
+- No uses Overpass desde el VPS para esto: con el extracto no molestamos a nadie.

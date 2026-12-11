@@ -1159,17 +1159,20 @@ async function fetchShops(data,cp){
   // primera vez con este código postal: lo pregunta el navegador a OpenStreetMap y lo guardamos para los demás
   // solo las cadenas que nos interesan (por marca o por nombre): la consulta es pequeña y rápida
   const A='(around:10000,'+data.lat+','+data.lon+')',RE='mercadona|lidl|aldi|bon ?[àa]rea|condis|carrefour|^dia|dia %|cl[aà]rel|veritas|la sirena|spar|alcampo|simply|sabeco|bonpreu|esclat|ahorramas|gadis|ametller|froiz|hiperdino|hiper dino';
-  const q='[out:json][timeout:20];(nwr["shop"]["brand"~"'+RE+'",i]'+A+';nwr["shop"~"^(supermarket|convenience|department_store)$"]["name"~"'+RE+'",i]'+A+';);out center tags 600;';
+  // sin expresiones regulares en el servidor (son lo que más tarda): pedimos los tipos de tienda y filtramos aquí por marca o nombre
+  const q='[out:json][timeout:25];nwr["shop"~"^(supermarket|convenience|department_store|chemist|frozen_food)$"]'+A+';out center tags 2000;';
   // preguntamos a varios servidores a la vez y nos quedamos con el primero que conteste bien
-  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),20000);
-  const ask=ep=>fetch(ep,{method:'POST',signal:ctl.signal,body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>j.elements||[]);
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),35000);
+  // si un servidor contesta con una página de error (pasa a veces con 200), no cuenta: seguimos esperando a los demás
+  const ask=ep=>fetch(ep,{method:'POST',signal:ctl.signal,body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{const j=JSON.parse(t);if(!Array.isArray(j.elements))throw new Error('sin datos');return j.elements});
   let el=null;
-  try{el=await Promise.any(['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'].map(ask))}catch(e){}
+  try{el=await Promise.any(['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'].map(ask))}catch(e){}
   clearTimeout(tm);ctl.abort();
   if(!el){data.shops=[];data.failed=true;return data}
   const shops=[];
   for(const e of el){const t=e.tags||{};const txt=[t.brand,t.name,t.operator].filter(Boolean).join(' | ');const m=BRANDRE.find(([,re])=>re.test(txt));if(!m)continue;
     const la=e.lat??(e.center&&e.center.lat),lo=e.lon??(e.center&&e.center.lon);if(la==null)continue;
+    if(m[0]==='spargc'&&!(la>27.6&&la<28.25&&lo>-15.9&&lo<-15.3))continue; // solo leemos la tienda online de SPAR Gran Canaria
     shops.push({store:m[0],name:t.name||t.brand||CHAIN[m[0]],lat:+la.toFixed(6),lon:+lo.toFixed(6),addr:[[t['addr:street'],t['addr:housenumber']].filter(Boolean).join(', '),t['addr:city']].filter(Boolean).join(' · ')||null,hours:t.opening_hours||null,km:+hav(data.lat,data.lon,la,lo).toFixed(2)})}
   shops.sort((a,b)=>a.km-b.km);const per={};data.shops=shops.filter(x=>(per[x.store]=(per[x.store]||0)+1)<=12);
   if(data.shops.length)try{await sb.rpc('near_save',{p_cp:cp,p_shops:data.shops})}catch(e){}
