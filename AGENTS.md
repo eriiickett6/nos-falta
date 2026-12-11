@@ -309,3 +309,12 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
   Consum, BM y Masymas: misma plataforma, precio solo por `/api/` prohibida en robots.txt → hace falta su permiso.
   Sin tienda online propia (solo Glovo/folleto): Alimerka, Lupa, Family Cash, Dialprix, El Jamón, Cash Fresh, Hiperber, Upper, Martín Martín, Covirán.
 - Candidatos con precio en ficha no añadidos aún: Arenal (perfumería, JSON-LD + GTIN) — es perfumería, decidir con Eric.
+
+## Etiqueta de las tarjetas (11/12/2026)
+- Antes ponía «Igual/Parecido en otro súper» solo porque había emparejados (`c_mcount.nms`), sin mirar precios ni marca: salía en casi todas y no decía la verdad.
+- Ahora la rellena `altFill()` en lote con `c_best_alt(ids, súpers de la casa)` (catálogo, ~40 ms):
+  - «Igual, más barato en X: p» → casi idéntico **y de la misma marca** y más barato.
+  - «Parecido más barato en X: p» → mismo tipo (otra marca o tamaño), comparado por €/kg o €/l.
+  - «El más barato de tus súpers» → nada más barato en sus súpers.
+  - Sin emparejados en sus súpers → sin etiqueta.
+- OJO: `c_matches.strict` NO significa misma marca (empareja Cune con un crianza de Aldi). Para «igual» hace falta marca.

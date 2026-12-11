@@ -187,6 +187,8 @@ a.row:hover,button.row:hover{background:var(--fill)}
 .kprice .pu{font-size:12px;color:var(--ink-3);font-weight:600}
 .kprice s{font-size:12.5px;color:var(--ink-3)}
 .kprice:has(s) b{color:var(--accent-ink)}
+.kmatch.up{color:#92400E;background:#FEF3C7}
+.kalt:empty{display:none}
 .kmatch{font-size:11.5px;color:var(--good-ink);background:var(--good-soft);font-weight:800;margin-top:6px;padding:3px 8px;border-radius:999px;justify-self:start}
 .bigp{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
 .bigp b{font-size:38px;line-height:1;font-weight:800;letter-spacing:-.04em}
@@ -1441,13 +1443,28 @@ function flTxt(it,hoy=flFecha.format(new Date())){
   if(it.fl_from&&it.fl_from>hoy)periodo+=', desde el '+d(it.fl_from);
   else if(it.fl_to)periodo+=', hasta el '+d(it.fl_to);
   return periodo+' · '+fmt(it.fl_price)+(it.fl_promo?' · '+it.fl_promo:'')+(it.fl_plus?' con Lidl Plus':'')}
+// etiqueta de la tarjeta con el precio real frente a tus súpers (se rellena después, en lote)
+const ALT=new Map();let altKey='',altT=0;
+function altFill(){const st=visStores().map(s=>s.id),k=st.join(',');if(k!==altKey){ALT.clear();altKey=k}
+  const els=[...document.querySelectorAll('.kalt:not([data-done])')];if(!els.length)return;
+  const need=[...new Set(els.map(e=>e.dataset.id).filter(id=>!ALT.has(id)))].slice(0,80);
+  const paint=()=>{for(const e of document.querySelectorAll('.kalt:not([data-done])')){const a=ALT.get(e.dataset.id);if(a===undefined)continue;e.dataset.done='1';
+    if(!a){e.textContent='';continue}const b=a.best,sm=a.same,p0=Number(e.dataset.p)||0;
+    const pr=x=>x.price>=p0&&x.unit_price?fmt(x.unit_price)+kUnit(x.unit):fmt(x.price);
+    if(sm&&sm.ratio<0.97){e.classList.add('up');e.textContent='Igual, más barato en '+kName(sm.store)+': '+fmt(sm.price)}
+    else if(b&&b.ratio<0.97){e.classList.add('up');e.textContent='Parecido más barato en '+kName(b.store)+': '+pr(b)}
+    else e.textContent='El más barato de tus súpers'}};
+  if(!need.length){paint();return}
+  sbC.rpc('c_best_alt',{p_ids:need.map(Number),p_stores:st}).then(({data,error})=>{if(error)return;for(const id of need)ALT.set(id,(data||{})[id]||null);paint();if(document.querySelector('.kalt:not([data-done])'))altQ()},()=>{})}
+function altQ(){clearTimeout(altT);altT=setTimeout(altFill,150)}
+new MutationObserver(m=>{if(m.some(r=>r.addedNodes.length))altQ()}).observe(document.body,{childList:true,subtree:true});
 function kcard(it,filtro){
   const folleto=filtro==='folleto',hoy=flFecha.format(new Date());
   const fl=flTxt(it,hoy),precio=folleto?it.fl_price:it.price,antes=folleto?it.fl_old:it.old_price;
   return h('div',{class:'pcard'},
     h('button',{class:'pcard-open',type:'button',onclick(){openItem(it.id,folleto?it:null)}},pic(it.image_url,'art'),h('span',{class:'t'},PN(it.name,it.store)),
       h('span',{class:'s'},[it.brand,it.size_label].filter(Boolean).join(' · ')||' '),kPrice(it),
-      it.nm>0?h('span',{class:'kmatch'},(it.nms>0?'Igual':'Parecido')+' en otro súper'):null,
+      it.nm>0?h('span',{class:'kmatch kalt','data-id':String(it.id),'data-p':String(it.price??'')}):null,
       fl&&(folleto||it.price==null||it.fl_from>hoy||Math.abs(it.fl_price-it.price)>=0.01)?h('span',{class:'kmatch'},fl):null),
     precio!=null&&antes>precio?h('span',{class:'disc'},'−'+Math.round((1-precio/antes)*100)+'%'):(folleto?(it.fl_promo?h('span',{class:'disc promo'},it.fl_promo):null):it.promo_text?h('span',{class:'disc promo'},it.promo_text):null),
     h('button',{class:'add',type:'button','aria-label':'Añadir '+it.name+' a la lista',async onclick(){this.className='add in ok';this.setAttribute('aria-label',it.name+' añadido a la lista');await addCItem(it)}},'+'))}
