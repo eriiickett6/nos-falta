@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subir ticket · Nos Falta</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; color: #1d1d1f; }
+  h1 { font-size: 1.3rem; }
+  .muted { color: #666; font-size: .9rem; }
+  button { font: inherit; padding: 10px 16px; border-radius: 10px; border: 0; background: #1f7a4d; color: #fff; }
+  button[disabled] { opacity: .5; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  td { padding: 6px 4px; border-bottom: 1px solid #eee; vertical-align: middle; }
+  input[type=text], input[type=number], select { font: inherit; width: 100%; box-sizing: border-box; padding: 4px; }
+  .manual { background: #fff7e0; }
+  #estado { margin: 10px 0; }
+</style>
+</head>
+<body>
+<h1>Subir un ticket</h1>
+<p class="muted">La foto se lee en tu móvil y no se sube a ningún sitio. Ocultamos el número de tarjeta y de socio. Antes de enviar, revisas cada línea.</p>
+<p><label>Súper: <select id="cadena">
+  <option value="1">Consum</option><option value="2">BM</option><option value="3">Masymas</option>
+  <option value="4">Alcampo</option><option value="5">Bonpreu</option><option value="6">Carrefour</option>
+  <option value="7">MAS</option><option value="8">Familia</option><option value="9">Eroski</option>
+</select></label></p>
+<p><input type="file" id="foto" accept="image/*" capture="environment"></p>
+<div id="estado" class="muted"></div>
+<div id="revision" hidden>
+  <p class="muted">Marca solo las líneas que estén bien. Las amarillas no tienen código de barras: escríbelo o desmárcalas.</p>
+  <table><tbody id="lineas"></tbody></table>
+  <button id="enviar">Confirmar y enviar</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script type="module" src="ticket.js"></script>
+</body>
+</html>

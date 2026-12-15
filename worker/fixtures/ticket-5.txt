@@ -1,0 +1,7 @@
+TIENDA EJEMPLO 2
+10/12/2026 20:30
+PLATANO CANARIAS 1,02KG              2,24
+8480000123459 PAN MOLDE              1,25
+8410000123456 LECHE ENTERA 1L        0,95
+SUBTOTAL                             4,44
+TOTAL                                4,44

@@ -1,2 +1,4 @@
 __pycache__/
 copias/
+node_modules/
+.env

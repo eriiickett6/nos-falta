@@ -236,6 +236,7 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 | Folleto digital (idea 10 del estudio de competencia) | Guardada: NO hacer de momento, lo decide Eric | |
 | Más cadenas (Carrefour, Consum, Eroski, BM, Covirán, Spar) | Despacio, como Ocado/Bonpreu/Alcampo: robots.txt, sitemap, lectores lentos, sin saltarse bloqueos y vigilando el Disk IO | Claude |
 | Revisar avisos de «precio mal» | Tabla `price_reports` (proyecto app), columna `done` | |
+| Capa de precios (worker VPS + tickets) | Rama `claude/capa-precios`: `worker/`, `web/ticket.html`, `supabase/sql/precios_capa.sql` (sin aplicar). Ver `worker/DECISIONS.md` | Claude |
 | Ajustes visuales de productos | Centrar el signo «+» y ocultar la barra de las fichas sin impedir su desplazamiento | Codex |
 
 ## Ramas

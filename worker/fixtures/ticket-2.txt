@@ -1,0 +1,11 @@
+TIENDA DEMO
+14/12/2026 10:05
+2 x 0,89
+8412078003210 LLET SENCERA           1,78
+YOGUR NATURAL 4U                     1,10
+8423000999112 ARROZ REDONDO 1KG      1,35
+DTO PROMO                           -0,20
+IVA 10%                              0,38
+TOTAL                                4,03
+EFECTIVO                             5,00
+CAMBIO                               0,97
