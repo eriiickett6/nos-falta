@@ -30,6 +30,44 @@ function state(html: string): any {
   if (s.endsWith(';')) s = s.slice(0, -1);
   return JSON.parse(s);
 }
+// 16/12/2026: las fichas de producto ya no traen productEntities; el producto va en window.__QUERY_INITIAL_STATE__
+function objAt(s: string, start: number): any {
+  let d = 0, inStr = false;
+  for (let i = start; i < s.length; i++) {
+    const c = s[i];
+    if (inStr) { if (c === '\\') i++; else if (c === '"') inStr = false; continue; }
+    if (c === '"') inStr = true; else if (c === '{') d++; else if (c === '}') { d--; if (d === 0) { try { return JSON.parse(s.slice(start, i + 1)); } catch { return null; } } }
+  }
+  return null;
+}
+function qProduct(html: string, pid: string): any {
+  const k = html.indexOf('window.__QUERY_INITIAL_STATE__='); if (k < 0) return null;
+  const st = objAt(html, html.indexOf('{', k)); if (!st) return null;
+  const ps = (st.queries || []).map((x: any) => x?.state?.data?.product).filter(Boolean);
+  return ps.find((p: any) => String(p.retailerProductId) === pid) || null;
+}
+function toItemQ(store: string, base: string, q: any) {
+  const price = n(q.price?.amount ?? q.price?.current?.amount);
+  const up = q.unitPrice; const uu = String(up?.unit || up?.label || '').toLowerCase();
+  const unit = /kg|kilo/.test(uu) ? 'kg' : /litre|liter|litro|\bl\b/.test(uu) ? 'l' : null;
+  const unitAmt = n(up?.price?.amount ?? up?.current?.amount);
+  const sizeTxt = q.packSizeDescription || (typeof q.size === 'string' ? q.size : q.size?.value) || null;
+  const sz = parseSize(sizeTxt);
+  let net_qty = sz.q, net_unit = sz.u;
+  if (price && unitAmt && unit && (!net_qty || net_unit !== unit)) { net_qty = +(price / unitAmt).toFixed(3); net_unit = unit; }
+  const was = n(q.originalPrice?.amount ?? q.previousPrice?.amount ?? q.wasPrice?.amount ?? q.price?.was?.amount);
+  const img = q.image?.src || q.images?.[0]?.src || (typeof q.image === 'string' ? q.image : null) || null;
+  const path = Array.isArray(q.categoryPath) ? q.categoryPath.join(' > ') : null;
+  return {
+    store, ext_id: String(q.retailerProductId), url: base + '/products/' + String(q.name || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '/' + q.retailerProductId,
+    name: String(q.name || '').trim(), brand: q.brand || null, image_url: img,
+    size_label: sizeTxt, net_qty, net_unit, pack_n: sz.n,
+    price, unit_price: unit ? unitAmt : null, unit, loose: false,
+    old_price: was && price && was > price ? was : null, promo_until: null,
+    store_cat: path ? path.split(' > ').map(slug).join('/') : null, store_cat_path: path,
+    excluded: false, active: q.available !== false && price != null,
+  };
+}
 function findKey(o: any, key: string, depth = 0): any {
   if (!o || typeof o !== 'object' || depth > 6) return null;
   if (o[key] && typeof o[key] === 'object') return o[key];
@@ -100,11 +138,12 @@ Deno.serve(async (req) => {
 
   if (body.action === 'test') {
     const r = await get(body.url); const html = await r.text();
-    const st = state(html); const ents = findKey(st, 'productEntities') || {};
+    let st: any = null; try { st = state(html); } catch { st = null; } const ents = findKey(st, 'productEntities') || {};
     const vals = Object.values(ents) as any[];
     const cat = findKey(st, 'currentCategory');
-    const out = { status: r.status, url: body.url, n: vals.length, cat: cat ? { productCount: cat.productCount, name: cat.name, keys: Object.keys(cat).slice(0, 30) } : null,
-      pag: findKey(st, 'pagination') || findKey(st, 'pageInfo') || null, item: vals[0] ? toItem(store, base, vals[0]) : null };
+    const out: any = { status: r.status, url: body.url, n: vals.length, cat: cat ? { productCount: cat.productCount, name: cat.name, keys: Object.keys(cat).slice(0, 30) } : null,
+      pag: findKey(st, 'pagination') || findKey(st, 'pageInfo') || null, item: vals[0] ? toItem(store, base, vals[0]) : null,
+      qitem: (() => { const pid = (body.url.match(/\/(\d+)$/) || [])[1]; const q = pid ? qProduct(html, pid) : null; return q ? toItemQ(store, base, q) : null; })() };
     await sb.from('import_config').upsert({ key: 'dbg_ocado_' + store, value: JSON.stringify(out).slice(0, 6000) }, { onConflict: 'key' });
     return J(out);
   }
@@ -149,6 +188,10 @@ Deno.serve(async (req) => {
     const bkey = 'ocado_pausa_' + store;
     const { data: bl } = await sb.from('import_config').select('value').eq('key', bkey).maybeSingle();
     if (bl?.value && new Date(bl.value) > new Date()) return J({ ok: true, paused_until: bl.value });
+    // 16/12/2026: las categorías (30 productos por página) se vuelven a poner en cola cada 3 días AUNQUE haya fichas pendientes;
+    // antes solo pasaba con la cola vacía y, con 96.000 fichas en cola, Alcampo y Bonpreu dejaron de refrescarse el 08/12
+    const { count: catNew } = await sb.from('c_queue').select('ext_id', { count: 'exact', head: true }).eq('store', store).eq('status', 'new').like('ext_id', 'cat:%');
+    if (!catNew) await sb.from('c_queue').update({ status: 'new' }).eq('store', store).eq('status', 'done').like('ext_id', 'cat:%').lt('last_at', new Date(Date.now() - 3 * 86400e3).toISOString());
     let { data: q } = await sb.from('c_queue').select('*').eq('store', store).eq('status', 'new').order('prio', { ascending: false }).order('last_at', { ascending: true, nullsFirst: true }).limit(body.n ?? 30);
     if (!q?.length) {
       // cola vacía: las categorías leídas hace más de 3 días vuelven a la cola para refrescar precios
@@ -181,14 +224,19 @@ Deno.serve(async (req) => {
         else if (!r.ok) { status = 'error'; err = 'HTTP ' + r.status; }
         else {
           const html = await r.text();
-          const st = state(html);
-          if (!st) { status = 'error'; err = 'sin datos'; throw new Error('sin datos'); }
-          const ents = findKey(st, 'productEntities') || {};
+          let st: any = null; try { st = state(html); } catch { st = null; }
           const isCat = String(job.ext_id).startsWith('cat:');
+          if (!st && (isCat || html.indexOf('__QUERY_INITIAL_STATE__') < 0)) { status = 'error'; err = 'sin datos'; throw new Error('sin datos'); }
+          const ents = findKey(st, 'productEntities') || {};
           const ctx = isCat ? catFromUrl(job.url) : undefined;
           let list = (Object.values(ents) as any[]).filter(e => e?.name && (e.retailerProductId || e.productId));
-          if (!isCat) { const pid = String(job.ext_id).slice(2); const one = list.find(e => String(e.retailerProductId) === pid); list = one ? [one] : list.slice(0, 1); }
-          const items = list.map(e => ({ ...toItem(store, base, e, ctx), updated_at: new Date().toISOString() }));
+          let items: any[];
+          if (!isCat) {
+            const pid = String(job.ext_id).slice(2); const one = list.find(e => String(e.retailerProductId) === pid);
+            const qp = one ? null : qProduct(html, pid);
+            items = one ? [{ ...toItem(store, base, one), updated_at: new Date().toISOString() }] : qp ? [{ ...toItemQ(store, base, qp), updated_at: new Date().toISOString() }] : [];
+            if (!items.length) { status = 'error'; err = 'sin producto'; }
+          } else items = list.map(e => ({ ...toItem(store, base, e, ctx), updated_at: new Date().toISOString() }));
           const cat = isCat ? findKey(st, 'currentCategory') : null;
           if (cat?.productCount && cat.productCount > items.length) err = 'faltan ' + (cat.productCount - items.length);
           const seen = new Set<string>(); const uniq = items.filter(i => !seen.has(i.ext_id) && seen.add(i.ext_id));
