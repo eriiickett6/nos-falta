@@ -49,6 +49,7 @@ Qué hay que tocar cuando la base de datos y todo lo demás esté en nuestro ser
 
 | Fecha | Dónde | Cambio | Qué tener en cuenta al migrar |
 |---|---|---|---|
+| 16/12/2026 | Catálogo (`c_queue_prio`) | La causa de fondo: el disparador `c_queue_prio` ponía prioridad 0 a todo lo que volvía a la cola, y las 96.000 fichas sin leer iban antes que las 2.458 categorías. Ahora las filas `cat:` siempre tienen prioridad 10. | Copiar el disparador tal cual. |
 | 16/12/2026 | Catálogo (`catalog-ocado`) | Alcampo y Bonpreu llevaban sin guardar precios desde el 08/12: las categorías solo volvían a la cola con la cola vacía (había 96.000 fichas pendientes) y las fichas de producto cambiaron (ahora el producto va en `window.__QUERY_INITIAL_STATE__`). Arreglado: categorías a la cola cada 3 días siempre; fichas leídas del QUERY state. | En el servidor, mismo lector y misma regla de refresco. |
 | 16/12/2026 | Catálogo (`ops.crawl_plan`) | Veritas, Clarel, La Sirena y SPAR solo se leían una vez: la semilla semanal ahora lleva `reset:true` (vuelven a la cola cada miércoles). Veritas, Clarel y SPAR cada 15 min. | Repaso semanal de todos los súpers. |
 | 11/12/2026 | App DB + index.html | Mapa: overpass-api.de bloquea Supabase; espejos rotos. Consulta del navegador más ligera (tipos de tienda, filtro en el navegador, 35 s, ignora páginas de error). Nueva tabla `shops_osm` y `near_get` la usa. Script `scripts/tiendas_osm.py` para Codex. | Copiar `shops_osm`; cron mensual del script; con IP propia se puede volver a Overpass. |
