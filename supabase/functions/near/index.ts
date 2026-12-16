@@ -6,7 +6,19 @@ import { unzipSync, strFromU8 } from 'npm:fflate@0.8.2';
 
 const UA = 'NosFalta/1.0 (proyecto escolar FP; lista de la compra)';
 const R = 10000; // metros
-const OP = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+// overpass-api.de tiene bloqueadas para siempre las IPs de Supabase (contesta 200 con un error): no se usa desde aquí
+const OP = ['https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+// solo vale una respuesta JSON con la lista de elementos (algunos servidores devuelven 200 con una página de error)
+async function overpass(q: string, ms = 25000): Promise<any[] | null> {
+  for (const ep of OP) {
+    try {
+      const r = await fetch(ep, { signal: AbortSignal.timeout(ms), method: 'POST', headers: { 'User-Agent': UA, 'Accept': 'application/json,*/*', 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
+      if (!r.ok) continue; const t = await r.text(); let j: any; try { j = JSON.parse(t); } catch { continue; }
+      if (Array.isArray(j.elements) && !j.remark) return j.elements;
+    } catch { /* siguiente */ }
+  }
+  return null;
+}
 const BRANDS: [string, RegExp][] = [
   ['mercadona', /mercadona/i], ['lidl', /\blidl\b/i], ['aldi', /\baldi\b/i], ['bonarea', /bon\s*[àa]rea/i],
   ['clarel', /cl[aà]rel/i], ['veritas', /veritas/i], ['lasirena', /la sirena/i], ['spargc', /\bspar\b/i],
@@ -33,6 +45,28 @@ Deno.serve(async (req) => {
   let cp = u.searchParams.get('cp') || '';
   let body: any = {};
   if (req.method === 'POST') { body = await req.json().catch(() => ({})); cp = body.cp || cp; }
+  // rellenar nuestra tabla shops_osm por recuadros (lat/lon), un recuadro por llamada; solo con el token interno
+  if (body.action === 'fill') {
+    const { data: cfg } = await sb.from('import_config').select('value').eq('key', 'import_token').single();
+    if (!cfg || req.headers.get('x-import-token') !== cfg.value) return J({ error: 'forbidden' }, 403);
+    // un recuadro (s, w, n, e) cada vez, sin pedir todo de golpe (normas de uso de Overpass)
+    const S = +body.s, W = +body.w, N = +body.n, E = +body.e;
+    if (![S, W, N, E].every(Number.isFinite) || N - S > 2 || E - W > 2) return J({ error: 'recuadro_no_valido' }, 400);
+    const q = `[out:json][timeout:90];nwr["shop"~"^(supermarket|convenience|department_store|chemist|frozen_food)$"](${S},${W},${N},${E});out center tags;`;
+    const el = await overpass(q, 100000);
+    if (!el) { await sb.from('import_config').upsert({ key: `fill_${S}_${W}`, value: 'error' }, { onConflict: 'key' }); return J({ error: 'overpass' }, 503); }
+    const rows: any[] = [];
+    for (const e of el) {
+      const t = e.tags || {}; const id = storeOf(t); if (!id) continue;
+      const la = e.lat ?? e.center?.lat, lo = e.lon ?? e.center?.lon; if (la == null) continue;
+      if (id === 'spargc' && !(la > 27.6 && la < 28.25 && lo > -15.9 && lo < -15.3)) continue;
+      const addr = [[t['addr:street'], t['addr:housenumber']].filter(Boolean).join(', '), t['addr:city']].filter(Boolean).join(' · ');
+      rows.push({ osm_id: e.type + '/' + e.id, store: id, name: t.name || t.brand || id, lat: +la.toFixed(6), lon: +lo.toFixed(6), addr: addr || null, hours: t.opening_hours || null, updated_at: new Date().toISOString() });
+    }
+    for (let i = 0; i < rows.length; i += 500) await sb.from('shops_osm').upsert(rows.slice(i, i + 500), { onConflict: 'osm_id' });
+    await sb.from('import_config').upsert({ key: `fill_${S}_${W}`, value: JSON.stringify({ elementos: el.length, tiendas: rows.length, at: new Date().toISOString() }) }, { onConflict: 'key' });
+    return J({ ok: true, elementos: el.length, tiendas: rows.length });
+  }
   // carga única de los códigos postales de España (GeoNames, CC BY 4.0); solo con el token interno
   if (body.action === 'loadpc' || body.action === 'testop') {
     const { data: cfg } = await sb.from('import_config').select('value').eq('key', 'import_token').single();
@@ -81,13 +115,7 @@ Deno.serve(async (req) => {
 
   // 2) supermercados alrededor
   const q = `[out:json][timeout:25];nwr["shop"~"^(supermarket|convenience|department_store|chemist|frozen_food)$"](around:${R},${lat},${lon});out center tags 1500;`;
-  let el: any[] = [];
-  for (const ep of OP) {
-    try {
-      const r = await fetch(ep, { signal: AbortSignal.timeout(25000), method: 'POST', headers: { 'User-Agent': UA, 'Accept': 'application/json,*/*', 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
-      if (r.ok) { el = (await r.json()).elements || []; break; }
-    } catch { /* probamos el siguiente */ }
-  }
+  const el: any[] = (await overpass(q)) || [];
   if (!el.length) { if (hit && hit.lat) return J(out(hit)); return J({ error: 'mapa_no_disponible', cp, place, lat, lon }, 503); }
   const shops: any[] = [];
   for (const e of el) {
