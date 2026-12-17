@@ -12,6 +12,7 @@ App web (PWA) de lista de la compra compartida para pisos y familias, con precio
 Proyecto de emprendeduría (iFest · FP Empren) de Aleix, Marc y Eric.
 
 - Web publicada: **https://nosfalta.vibesgoagency.com** (VPS de Eric; copia la rama `main` cada 10 min). La antigua https://eriiickett6.github.io/nos-falta/ redirige allí.
+- **Casa de ejemplo para presentaciones:** https://nosfalta.vibesgoagency.com/?demo (también `?demo#lista`, `?demo#comparar`, `?demo#familia`…). Abre la casa «Piso de Gràcia» (código `DEMOCASA`, 4 personas, un mes de compras reales del catálogo) sin cuenta ni tutorial. No se puede cambiar nada: la app no envía cambios (`isDemo()`, `demoNo()`) y la base de datos los rechaza (columna `households.demo` + disparador `demo_ro`, error `demo_solo_lectura`). Se rehace cada noche a las 05:07 con `servidor/demo/actualizar.sh`.
 - **Desde el 17/12/2026 todo (base de datos, login, funciones) está en el VPS, no en Supabase.** Ver `docs/MIGRACION.md` §0 y `servidor/README.md`.
 - Todo se hace en GitHub. **Wix ya no se usa: no hacer cambios ni darle soporte** (la carpeta `dist/` es de Wix y se puede borrar).
 - Idioma: todo en **español** (textos de la app, comentarios del código, commits y respuestas al usuario).

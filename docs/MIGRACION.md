@@ -63,6 +63,7 @@ Todo funciona ahora en el VPS (Contabo, `95.111.245.157`), en la carpeta `~/nosf
 
 | Fecha | Dónde | Cambio | Qué tener en cuenta al migrar |
 |---|---|---|---|
+| 17/12/2026 | App DB + index.html | **Casa de ejemplo** (`?demo`): `households.demo`, función `demo_ro()` y disparadores `zz_demo_ro` en households, members, list_items, receipts, receipt_splits, pantry, hh_watch e invites (solo escribe quien pone `set local nf.seed = 'on'`). Se rehace cada noche (`servidor/demo/`). | `servidor/demo/bloqueo.sql` + crontab. |
 | 17/12/2026 | App DB (`near_get`) + index.html | `near_get`: si no hay tiendas a 10 km busca hasta 30 km (los pueblos sin súper cerca salían vacíos; ahora el 98 % de los códigos postales tiene tiendas). Quitada la pantalla «Sobre Nos Falta» (las licencias pasan a `privacidad.html`). | `servidor/scripts/sql_near_get.sql`. |
 | 17/12/2026 | Todo | **Migración al VPS** (ver §0). Copia completa de las dos bases y de los usuarios; funciones en edge-runtime propio; `ops.call_fn` apunta al `gw` interno; `near_get` prefiere `shops_osm`; `shops_osm` cargada (11.080 tiendas); `index.html` y `sw.js` apuntan a `nosfalta.vibesgoagency.com/api`; GitHub Pages redirige. | Supabase ya no es la base buena: no aplicar cambios allí. |
 | 16/12/2026 | Catálogo (`c_queue_prio`) | La causa de fondo: el disparador `c_queue_prio` ponía prioridad 0 a todo lo que volvía a la cola, y las 96.000 fichas sin leer iban antes que las 2.458 categorías. Ahora las filas `cat:` siempre tienen prioridad 10. | Copiar el disparador tal cual. |
