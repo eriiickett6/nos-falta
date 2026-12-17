@@ -705,6 +705,7 @@ html.sheet-open,html.sheet-open body{overscroll-behavior:none}
 .link.rep{display:block;margin:14px auto 0;background:none;border:0;color:var(--ink-2);font-size:13px;text-decoration:underline;cursor:pointer}
 .row.pan .chip{padding:6px 12px;font-size:12.5px}.row.pan .chip.on{background:var(--warn,#F59E0B);border-color:transparent;color:#fff}
 .row .s.warn{color:var(--bad,#DC2626);font-weight:700}
+#pantryAlert .zbanner{margin:14px 0 0}
 .zbanner.warnb{background:#FEF3C7;color:#92400E;text-decoration:none}
 .sp-bar{height:8px;border-radius:8px;background:var(--fill);overflow:hidden;margin-top:5px}.sp-bar i{display:block;height:100%;background:var(--accent);border-radius:8px}
 </style>
@@ -1037,7 +1038,7 @@ function syncUI(){const b=$('#offline');if(!b)return;const off=NETDOWN||!navigat
   else if(n){b.hidden=false;b.dataset.k='sync';b.replaceChildren('Enviando '+pl(n,'cambio','cambios')+'…')}
   else{b.hidden=true;b.dataset.k=''}}
 // guarda el cambio en la cola, lo enseña ya en pantalla y lo intenta enviar
-function mut(fn,args,tmp){if(isDemo()){demoNo();refresh();return}OUT.push({fn,args,tmp:tmp??null});saveOut();saveST();update();flush()}
+function mut(fn,args,tmp){STJ='';if(isDemo()){demoNo();refresh();return}OUT.push({fn,args,tmp:tmp??null});saveOut();saveST();update();flush()}
 function remap(t,real){for(const o of OUT)for(const k of ['p_item','p_expense'])if(o.args[k]===t)o.args[k]=real;
   for(const i of ST.items)if(i.id===t)i.id=real;for(const x of ST.expenses)if(x.id===t)x.id=real;saveST()}
 // quitar de la cola algo creado sin conexión que ya no hace falta enviar
@@ -1051,10 +1052,11 @@ async function flush(){if(FLUSHING||!OUT.length||!SES)return;FLUSHING=true;syncU
       NETDOWN=false;if(op.tmp!=null&&res.data!=null)remap(op.tmp,res.data);OUT.shift();saveOut();sent++}}
   finally{FLUSHING=false;syncUI()}
   if(sent&&!OUT.length){toast('✓ Cambios guardados en la casa');refresh()}}
+var STJ='';
 async function refresh(){if(!SES)return;
   if(!ST.household){const c=cGet('st-'+SES.code);if(c){ST=c;update()}}
   if(OUT.length){await flush();if(OUT.length)return}
-  try{const st=await call('hh_state',{p_code:SES.code});if(OUT.length)return;ST=st;applyLive();saveST();loadLive();
+  try{const st=await call('hh_state',{p_code:SES.code});if(OUT.length)return;const js=JSON.stringify(st);if(js===STJ&&ST.household)return;STJ=js;ST=st;applyLive();saveST();loadLive();
     if(SES.member&&!ST.members.some(m=>m.id===SES.member)){SES.member=null;saveSes()}update();ensureZone()}
   catch(e){}}
 window.addEventListener('online',()=>{NETDOWN=false;syncUI();refresh()});
