@@ -212,6 +212,7 @@ a.row:hover,button.row:hover{background:var(--fill)}
 .empty{padding:34px 18px;text-align:center;color:var(--ink-2);font-weight:500}
 .demo-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;background:var(--good-soft);color:var(--ink);border-radius:var(--r-md);padding:10px 14px;margin-bottom:14px;font-size:14px;font-weight:600}
 .demo-bar .btn{flex:none}
+body.demo .acct-t,body.demo #acct{display:none}
 .notice{background:var(--warn-soft);color:var(--ink);border-radius:var(--r-md);padding:12px 16px;font-size:14px;margin-bottom:14px;font-weight:600;animation:rise .4s var(--ease)}
 .switch{width:48px;height:28px;border-radius:14px;background:var(--fill-2);position:relative;flex:none;transition:background .25s}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .3s var(--spring)}
@@ -1745,7 +1746,7 @@ function rFamily(){if(!ST.household||!SES)return;const me=SES.member,turn=ST.hou
   const c=v=>Math.round(v*100);const totC=H.reduce((a,x)=>a+c(x.total),0),n=Math.max(ST.members.length,1),sh=Math.floor(totC/n),rem=totC-sh*n;
   const rows=ST.members.map((m,k)=>{const paid=H.filter(x=>x.who===m.id).reduce((a,x)=>a+c(x.total),0);return{m,paid:paid/100,diff:(paid-sh-(k<rem?1:0))/100}});
   $('#hhName').textContent=ST.household.name;$('#hhCode').textContent=prettyCode(ST.household.code);
-  $('#members').replaceChildren(...rows.map(r=>h('div',{class:'row'},av(r.m.name),h('div',{class:'grow'},h('span',{class:'t'},r.m.name,r.m.tag?h('span',{class:'tagn',style:'font-size:13px;margin-left:5px'},'#'+r.m.tag):null,r.m.id===me?' (tú)':''),h('span',{class:'s'},(r.m.app===false?'Sin la app · ':'')+'Ha pagado '+fmt(r.paid)+' desde el último ajuste')),turn===r.m.id?h('span',{class:'tag tag-a'},'Compra esta semana'):null)));
+  $('#members').replaceChildren(...rows.map(r=>h('div',{class:'row'},av(r.m.name),h('div',{class:'grow'},h('span',{class:'t'},r.m.name,r.m.tag?h('span',{class:'tagn',style:'font-size:13px;margin-left:5px'},'#'+r.m.tag):null,r.m.id===me?' (tú)':''),h('span',{class:'s'},(r.m.app===false&&!isDemo()?'Sin la app · ':'')+'Ha pagado '+fmt(r.paid)+' desde el último ajuste')),turn===r.m.id?h('span',{class:'tag tag-a'},'Compra esta semana'):null)));
   $('#turn').replaceChildren(...ST.members.map(m=>h('button',{type:'button','aria-pressed':String(turn===m.id),onclick(){ST.household.turn=m.id;mut('hh_set_turn',{p_code:SES.code,p_member:m.id})}},av(m.name),m.name)));
   rAcct();rSpend().catch(()=>{});
   $('#bal').replaceChildren(...(totC?[h('div',{class:'row'},h('div',{class:'grow'},h('span',{class:'t'},'Gastado desde el último ajuste'),h('span',{class:'s'},'Toca a cada uno '+fmt(sh/100))),h('span',{class:'price num'},fmt(totC/100))),
