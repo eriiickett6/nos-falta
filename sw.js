@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
-  if (u.hostname.endsWith('supabase.co') || u.pathname.startsWith('/api/')) return;   // datos en vivo (API del servidor)            // datos en vivo: los gestiona la app
+  if (u.hostname.endsWith('supabase.co') || u.pathname.startsWith('/api/')) return;   // datos en vivo: los gestiona la app
 
   // Páginas: primero la red (para tener siempre la última versión); sin red, la copia guardada
   if (req.mode === 'navigate') {
