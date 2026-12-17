@@ -1820,7 +1820,7 @@ async function enterHouse(code){const hs=ME.houses;const pick=hs.find(x=>x.code=
   history.replaceState(null,'',location.pathname+'#inicio');
   Z.loaded=false;Z.d=null;cmpKey='';loaded={};const r=refresh();route();rOffers();await r;
   if(ME.profile&&!ME.profile.tutorial_done)setTimeout(startCoach,600)}
-async function enterDemo(){O.active=false;document.body.classList.add('demo');history.replaceState(null,'',location.pathname+location.search+'#inicio');
+async function enterDemo(){O.active=false;document.body.classList.add('demo');const hs=location.hash&&!/^#(bienvenida|admin)?$/.test(location.hash)?location.hash:'#inicio';history.replaceState(null,'',location.pathname+location.search+hs);
   const bar=h('div',{class:'demo-bar',role:'status'},h('span',null,h('b',null,'Casa de ejemplo. '),'Míralo todo con calma: aquí no se puede cambiar nada.'),
     h('a',{class:'btn btn-p btn-sm',href:location.pathname},'Crear mi casa'));$('.view').prepend(bar);
   await refresh();if(!SES.member&&ST.members.length){SES.member=ST.members[0].id}update();route();rOffers()}
