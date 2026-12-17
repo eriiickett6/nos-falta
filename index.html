@@ -100,6 +100,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .s{font-size:13px;color:var(--ink-2);display:block}
 a.row{text-decoration:none;color:inherit}
 a.row:hover,button.row:hover{background:var(--fill)}
+.btn.wrap{white-space:normal;text-align:center;min-width:0;max-width:100%;overflow-wrap:anywhere}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;padding:12px 18px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .15s var(--ease),box-shadow .2s,background .2s,filter .2s}
 .btn:active{transform:scale(.97)}
 .btn-p{background:linear-gradient(135deg,var(--accent-2),var(--accent));color:var(--on-accent);box-shadow:0 6px 18px -6px color-mix(in srgb,var(--accent) 70%,transparent)}
@@ -1290,7 +1291,7 @@ async function loadProducts(reset){
   if(reset)$('#pgrid').replaceChildren();
   P.total=G?(data.length?Number(data[0].total_count):(reset?0:P.total)):Number(P.ktotal||0);P.off+=data.length;
   $('#pCount').textContent=(G?pl(P.total,'tipo de producto','tipos de producto'):pl(P.total,'producto','productos'))+(P.q?' para «'+P.q+'»':'');
-  if(reset&&!data.length)$('#pgrid').append(h('div',{class:'group',style:'grid-column:1/-1'},h('div',{class:'empty'},'No encontramos nada con estos filtros.',P.q?h('div',null,h('button',{class:'btn btn-s btn-sm',type:'button',style:'margin-top:10px',onclick(){addCustom(P.q)}},'Añadir «'+P.q+'» a la lista igualmente')):null)));
+  if(reset&&!data.length)$('#pgrid').append(h('div',{class:'group',style:'grid-column:1/-1'},h('div',{class:'empty'},'No encontramos nada con estos filtros.',P.q?h('div',null,h('button',{class:'btn btn-s btn-sm wrap',type:'button',style:'margin-top:10px',onclick(){addCustom(P.q)}},'Añadir «'+P.q+'» a la lista igualmente')):null)));
   $('#pgrid').append(...data.map(G?gcard:kcard));
   $('#pMore').hidden=P.off>=P.total;
 }
@@ -1327,7 +1328,7 @@ async function openGroup(gid){const root=$('#sheetRoot');
         h('div',{class:'grow'},h('span',{class:'t'},s.store_name),s.has?h('span',{class:'s'},s.product+(s.quantity_label?' · '+s.quantity_label:'')+' · '+fdate(s.seen_at)):h('span',{class:'s'},pl(s.n_products,'producto','productos')+', aún sin precio')),
         s.has?h('div',{class:'rp'},h('span',{class:'price num'+(s===best?' good':''),style:'display:block'},shownP(s.price,s.unit_price,s.unit,s.loose))):null))),
       withP.length>1?h('p',{class:'foot-note'},'Ordenado de más barato a más caro teniendo en cuenta el tamaño de cada paquete.'):null,
-      h('div',{style:'display:flex;gap:10px;margin-top:14px'},h('button',{class:'btn btn-p',type:'button',style:'flex:1',async onclick(){await addGroup(g);draw()}},it?'Añadir otro ('+it.qty+' en la lista)':'Añadir «'+g.name+'» a la lista')),
+      h('div',{style:'display:flex;gap:10px;margin-top:14px'},h('button',{class:'btn btn-p wrap',type:'button',style:'flex:1',async onclick(){await addGroup(g);draw()}},it?'Añadir otro ('+it.qty+' en la lista)':'Añadir «'+g.name+'» a la lista')),
       h('p',{class:'foot-note'},'Se apunta sin marca: en el comparador se usa el más barato de cada súper.'),
       h('p',{class:'gtitle'},'Todos los productos ('+prods.length+')'),
       h('div',{class:'group'},...prods.slice(0,shown).map(p=>h('button',{class:'row',type:'button',style:'width:100%;text-align:left',onclick(){p.citem?openItem(p.id):openProduct(p.id)}},pic(p.image_url),
