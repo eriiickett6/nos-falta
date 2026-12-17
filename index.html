@@ -1605,6 +1605,7 @@ function rPantry(){const box=$('#pantry');if(box)box.replaceChildren(...(PANTRY.
       h('button',{class:'x',type:'button','aria-label':'Quitar '+x.name,onclick(){PANTRY=PANTRY.filter(y=>y!==x);rPantry();call('hh_pantry_del',{p_code:SES.code,p_id:x.id}).catch(()=>loadPantry(true))}},ic('i-x')))}):
     [h('div',{class:'empty'},'Apunta lo que tenéis en casa (arroz, aceite, lo del congelador…) y os avisamos cuando caduque o quede poco.')]));
   const al=$('#pantryAlert');if(al){const soon=PANTRY.filter(x=>{const d=daysTo(x.expires);return d!=null&&d<=3});
+    const ak=(window.NF_LANG?NF_LANG.LANG:'')+soon.slice(0,4).map(x=>x.name).join('|');if(al.dataset.k===ak)return;al.dataset.k=ak;
     al.replaceChildren(...(soon.length?[h('a',{class:'zbanner warnb',href:'#lista'},h('span',{class:'grow'},'Caduca pronto: '+soon.slice(0,4).map(x=>PN(x.name)).join(', '),h('small',null,'Miradlo en la despensa (Mi lista)')))]:[]))}}
 async function setPantry(x,ch){Object.assign(x,ch);rPantry();try{await call('hh_pantry_set',{p_code:SES.code,p_id:x.id,p_name:x.name,p_status:x.status,p_frozen:!!x.frozen,p_expires:x.expires||null})}catch(e){loadPantry(true)}}
 function pantryForm(x){sheetForm(x?'Editar':'Añadir a la despensa',[
