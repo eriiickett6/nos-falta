@@ -114,6 +114,7 @@ a.row:hover,button.row:hover{background:var(--fill)}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.06)}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
 .chips::-webkit-scrollbar{display:none}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){.chips{flex-wrap:wrap;overflow:visible}}
 .chip{flex:none;padding:8px 15px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:13.5px;color:var(--ink-2);transition:background .2s,color .2s,border-color .2s,transform .15s var(--ease)}
 .chip:hover{border-color:var(--fill-2);color:var(--ink)}
 .chip:active{transform:scale(.96)}
@@ -606,7 +607,7 @@ body.nohouse .view{padding-bottom:40px;margin:0 auto}
 .plan .col span{display:block;font-size:13px;color:var(--ink-2)}
 /* ---------- Ficha: «Y en otros supermercados» (una tarjeta por súper, ordenadas de más barata a más cara) ---------- */
 .mlist{display:grid;gap:8px}
-.mrow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"pic info price" "pic diff add";column-gap:12px;row-gap:8px;align-items:start;padding:12px;border-radius:18px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:border-color .2s,transform .12s}
+.mrow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"pic info price" "diff diff add";column-gap:12px;row-gap:8px;align-items:start;padding:12px;border-radius:18px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:border-color .2s,transform .12s}
 .mrow:hover{border-color:var(--ink-3)}
 .mrow:active{transform:scale(.985)}
 .mrow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -621,7 +622,7 @@ body.nohouse .view{padding-bottom:40px;margin:0 auto}
 .mrow .pr{grid-area:price;text-align:right;white-space:nowrap}
 .mrow .pr b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em}
 .mrow .pr small{display:block;font-size:12px;color:var(--ink-3)}
-.mrow .diff{grid-area:diff;justify-self:start;align-self:center;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--fill);color:var(--ink-2)}
+.mrow .diff{grid-area:diff;justify-self:start;align-self:center;text-align:left;max-width:100%;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--fill);color:var(--ink-2)}
 .mrow .diff.good{background:rgba(22,163,74,.12);color:#15803d}
 .mrow .diff.bad{background:rgba(220,38,38,.10);color:#b91c1c}
 .madd{grid-area:add;justify-self:end;position:relative;width:34px;height:34px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);color:var(--accent-ink);display:grid;place-items:center;font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:transform .2s var(--spring)}
@@ -742,7 +743,6 @@ html.sheet-open,html.sheet-open body{overscroll-behavior:none}
     <a class="nl" href="#familia"><svg class="i"><use href="#i-users"/></svg>Casa y gastos</a>
     <a class="nl" href="#zona"><svg class="i"><use href="#i-pin"/></svg>Mi zona</a>
     <a class="nl" href="#supers"><svg class="i"><use href="#i-store"/></svg>Supermercados</a>
-    <a class="nl" href="#sobre"><svg class="i"><use href="#i-info"/></svg>Sobre Nos Falta</a>
     <a class="nl" href="#admin" id="adminNav" hidden><svg class="i"><use href="#i-box"/></svg>Admin</a>
     <button class="nl" type="button" id="langBtn" translate="no"><svg class="i"><use href="#i-globe"/></svg><span></span></button>
     <button class="nl themebtn" type="button" id="themeBtn"><svg class="i"><use href="#i-moon"/></svg><span>Modo oscuro</span></button>
@@ -756,7 +756,6 @@ html.sheet-open,html.sheet-open body{overscroll-behavior:none}
       <a href="#comparar" aria-label="Comparar precios"><svg class="i"><use href="#i-scale"/></svg></a>
       <a href="#zona" aria-label="Mi zona"><svg class="i"><use href="#i-pin"/></svg></a>
       <a href="#idioma" id="langTop" role="button" aria-label="Idioma"><svg class="i"><use href="#i-globe"/></svg></a>
-      <a href="#sobre" aria-label="Sobre Nos Falta"><svg class="i"><use href="#i-info"/></svg></a>
     </header>
 
     <main class="view">
@@ -911,26 +910,6 @@ html.sheet-open,html.sheet-open body{overscroll-behavior:none}
       </section>
 
       <!-- SOBRE -->
-      <section class="screen" id="s-sobre" data-title="Sobre Nos Falta">
-        <div class="page-title"><h1>Sobre Nos Falta</h1></div>
-        <div class="prose">
-          <p><b>Nos Falta</b> es la lista de la compra compartida de tu casa. Cuando algo se acaba, lo apuntas y toda la casa lo ve al momento. La app compara tu lista en diecisiete supermercados y reparte el gasto entre los que vivís juntos.</p>
-          <p>Proyecto de emprendeduría para iFest y FP Empren.</p>
-        </div>
-        <p class="gtitle">Fuentes de datos</p>
-        <div class="prose">
-          <p>Productos y fotos: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, base de datos abierta (ODbL). Fotos con licencia CC BY-SA.</p>
-          <p>Precios: <a href="https://prices.openfoodfacts.org" target="_blank" rel="noopener">Open Prices</a>, precios reales que la gente sube desde sus tickets (ODbL). Fruta y verdura: web de Bonpreu y Alcampo, consultada el 13/11/2026.</p>
-          <p>Catálogo por súper: fichas públicas de producto de las webs de Aldi, <a href="https://www.compraonline.alcampo.es" target="_blank" rel="noopener">Alcampo</a>, Ametller Origen, Ahorramas, <a href="https://www.compraonline.bonpreuesclat.cat" target="_blank" rel="noopener">Bonpreu i Esclat</a>, bonÀrea, <a href="https://compraonline.condis.es" target="_blank" rel="noopener">Condis</a>, <a href="https://www.dia.es" target="_blank" rel="noopener">Dia</a>, Froiz, Gadis, HiperDino, <a href="https://www.lidl.es" target="_blank" rel="noopener">Lidl</a>, Veritas, Clarel, La Sirena y SPAR Gran Canaria (permitido en su robots.txt), y el catálogo abierto de Mercadona de datania. Solo comida, bebida, higiene, limpieza, bebé y mascotas. Las fotos se enlazan desde la web de cada súper.</p>
-          <p>Los logotipos son marcas de sus propietarios y se cargan desde la web de cada supermercado; solo sirven para identificarlos.</p>
-          <p>Fotos de fruta y verdura: <a href="https://github.com/fruits-360/fruits-360-100x100" target="_blank" rel="noopener">Fruits-360</a> de Mihai Oltean (CC BY-SA 4.0).</p>
-        </div>
-        <p class="gtitle">Privacidad y legal</p>
-        <div class="prose">
-          <p>No vendemos tus datos ni usamos cookies de publicidad. Tu lista solo la ven los miembros de tu casa.</p>
-          <p><a href="privacidad.html">Política de privacidad</a> · <a href="privacidad.html#cookies">Cookies</a> · <a href="privacidad.html#aviso">Aviso legal</a> · <a href="privacidad.html#condiciones">Condiciones de uso</a></p>
-        </div>
-      </section>
     </main>
   </div>
 </div>
@@ -2160,10 +2139,10 @@ function netError(e){console.error(e);if(isNet(e)){NETDOWN=true;syncUI()}}
 
 /* ---------- Render y rutas ---------- */
 function update(){rHome();rSaveMaybe();rList();rFamily();const n=pend().length;$$('[data-count]').forEach(e=>{e.textContent=n;e.hidden=!n});if(location.hash==='#comparar')rCompare()}
-const ROUTES=['inicio','lista','catalogo','productos','comparar','familia','zona','supers','sobre','admin','bienvenida'];let loaded={};
+const ROUTES=['inicio','lista','catalogo','productos','comparar','familia','zona','supers','admin','bienvenida'];let loaded={};
 function route(){let r=location.hash.slice(1);if(!ROUTES.includes(r))r='inicio';
   const noHouse=inOnb();document.body.classList.toggle('nohouse',noHouse);
-  if(noHouse&&r!=='sobre')r='bienvenida';if(!noHouse&&r==='bienvenida')r='inicio';
+  if(noHouse)r='bienvenida';if(!noHouse&&r==='bienvenida')r='inicio';
   if(r==='bienvenida')rOnb();if(CO&&r!=='inicio'&&CO.i===0)endCoach(false);
   let title='';for(const s of $$('.screen')){const o=s.id==='s-'+r;s.classList.toggle('on',o);if(o)title=s.dataset.title}
   $('#topTitle').textContent=title;

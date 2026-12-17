@@ -27,7 +27,7 @@ Todo funciona ahora en el VPS (Contabo, `95.111.245.157`), en la carpeta `~/nosf
 - [x] `near_get(cp)` ya usa `shops_osm` si no hay caché. Al migrar: copiar `shops_osm`, `near_cache` y `pc_geo` (códigos postales de GeoNames).
 - [ ] Función `near` (edge function): con IP propia puede volver a preguntar a Overpass. Si no, quitarla.
 - [ ] En `index.html`, `fetchShops()` pregunta a Overpass desde el navegador. Cuando `shops_osm` esté llena, se puede quitar esa consulta.
-- [ ] Atribución obligatoria: «© colaboradores de OpenStreetMap (ODbL)» en el mapa y en «Sobre Nos Falta».
+- [x] Atribución obligatoria: «© colaboradores de OpenStreetMap (ODbL)» en el mapa y en `privacidad.html` (Aviso legal → Datos de terceros). La pantalla «Sobre Nos Falta» se quitó el 17/12/2026.
 
 ### Base de datos
 - [ ] Dos proyectos ahora: **app** (`jdaheyiupovupwzkmmvl`: casas, listas, gastos, despensa, cuentas) y **catálogo** (`xmkwfrfxyvwhpbupmrpp`: productos, precios, emparejados). En nuestro servidor pueden ser una sola base de datos con dos esquemas (`app` y `catalogo`). OJO: `c_items` existe en los dos (en app son tablas viejas: no copiar sus datos).
@@ -63,6 +63,7 @@ Todo funciona ahora en el VPS (Contabo, `95.111.245.157`), en la carpeta `~/nosf
 
 | Fecha | Dónde | Cambio | Qué tener en cuenta al migrar |
 |---|---|---|---|
+| 17/12/2026 | App DB (`near_get`) + index.html | `near_get`: si no hay tiendas a 10 km busca hasta 30 km (los pueblos sin súper cerca salían vacíos; ahora el 98 % de los códigos postales tiene tiendas). Quitada la pantalla «Sobre Nos Falta» (las licencias pasan a `privacidad.html`). | `servidor/scripts/sql_near_get.sql`. |
 | 17/12/2026 | Todo | **Migración al VPS** (ver §0). Copia completa de las dos bases y de los usuarios; funciones en edge-runtime propio; `ops.call_fn` apunta al `gw` interno; `near_get` prefiere `shops_osm`; `shops_osm` cargada (11.080 tiendas); `index.html` y `sw.js` apuntan a `nosfalta.vibesgoagency.com/api`; GitHub Pages redirige. | Supabase ya no es la base buena: no aplicar cambios allí. |
 | 16/12/2026 | Catálogo (`c_queue_prio`) | La causa de fondo: el disparador `c_queue_prio` ponía prioridad 0 a todo lo que volvía a la cola, y las 96.000 fichas sin leer iban antes que las 2.458 categorías. Ahora las filas `cat:` siempre tienen prioridad 10. | Copiar el disparador tal cual. |
 | 16/12/2026 | Catálogo (`catalog-ocado`) | Alcampo y Bonpreu llevaban sin guardar precios desde el 08/12: las categorías solo volvían a la cola con la cola vacía (había 96.000 fichas pendientes) y las fichas de producto cambiaron (ahora el producto va en `window.__QUERY_INITIAL_STATE__`). Arreglado: categorías a la cola cada 3 días siempre; fichas leídas del QUERY state. | En el servidor, mismo lector y misma regla de refresco. |
