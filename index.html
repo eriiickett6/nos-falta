@@ -1,8 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<link rel="preconnect" href="https://xmkwfrfxyvwhpbupmrpp.supabase.co" crossorigin>
-<link rel="preconnect" href="https://jdaheyiupovupwzkmmvl.supabase.co" crossorigin>
+<script>/* la app vive ahora en nuestro servidor */if(/github\.io$/.test(location.hostname))location.replace('https://nosfalta.vibesgoagency.com'+location.pathname.replace(/^\/nos-falta/,'')+location.search+location.hash)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
@@ -952,14 +951,14 @@ html.sheet-open,html.sheet-open body{overscroll-behavior:none}
 window.LOC=window.LOC||'es-ES';window.tl=window.tl||(s=>s);window.PN=window.PN||(s=>s);if(window.NF_LANG)NF_LANG.start();
 (function(){
 "use strict";
-const SUPABASE_URL='https://jdaheyiupovupwzkmmvl.supabase.co';
-const SUPABASE_KEY='sb_publishable_QS7ii2Wi-cOxZBkq7kn2Dw_zLd_Mar5';
+const SUPABASE_URL='https://nosfalta.vibesgoagency.com/api/app';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6Im5vc2ZhbHRhIiwiaWF0IjoxNzk3NTM4MjUwLCJleHAiOjIxMTI4OTgyNTB9.twG526GrQ1vmWGE5kWOe6vTh-nljGZ2gMkKQB8faW8o';
 // si el servidor no contesta en 12 s, se corta y la app sigue con lo guardado en el móvil (y reintenta sola)
 const tfetch=(u,o={})=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),12000);if(o.signal)o.signal.addEventListener('abort',()=>c.abort());
   return fetch(u,Object.assign({},o,{signal:c.signal})).finally(()=>clearTimeout(t))};
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{global:{fetch:tfetch}});
 // Catálogo, precios y ofertas viven en otro proyecto (así las recargas de precios no frenan la lista ni las cuentas)
-const CAT_URL='https://xmkwfrfxyvwhpbupmrpp.supabase.co',CAT_KEY='sb_publishable_gjlVs4CT8RpDwdZNJK8nAg_f5SkzYlr';
+const CAT_URL='https://nosfalta.vibesgoagency.com/api/cat',CAT_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6Im5vc2ZhbHRhIiwiaWF0IjoxNzk3NTM4MjUwLCJleHAiOjIxMTI4OTgyNTB9.twG526GrQ1vmWGE5kWOe6vTh-nljGZ2gMkKQB8faW8o';
 const sbC=window.supabase.createClient(CAT_URL,CAT_KEY,{global:{fetch:tfetch},auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'nf-cat'}});
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];

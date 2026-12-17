@@ -5,42 +5,56 @@ Qué hay que tocar cuando la base de datos y todo lo demás esté en nuestro ser
 
 ---
 
-## 1. Pendiente para cuando migremos (lista de comprobación)
+## 0. Estado: migrado al VPS de Eric (17/12/2026)
+
+Todo funciona ahora en el VPS (Contabo, `95.111.245.157`), en la carpeta `~/nosfalta`. Supabase queda como copia de seguridad, con las tareas programadas paradas.
+
+- **Web:** https://nosfalta.vibesgoagency.com (Nginx; se copia sola de `main` cada 10 min con `servidor/scripts/publicar_web.sh`). GitHub Pages redirige allí.
+- **API:** `https://nosfalta.vibesgoagency.com/api/app/…` (app) y `/api/cat/…` (catálogo), con las mismas rutas que Supabase (`rest/v1`, `auth/v1`, `functions/v1`). La app usa `supabase-js` igual que antes.
+- **Docker** (`servidor/docker-compose.yml`): dos Postgres 17 de Supabase (`db-app`, `db-cat`, separados como antes), GoTrue (login), dos PostgREST, dos edge-runtime (Deno) y un Nginx interno (`gw`).
+- **Datos:** copiados con `pg_dump` completos, también `auth.users` con sus contraseñas cifradas (los usuarios entran con la misma contraseña). Los `uid` son los mismos.
+- **Claves:** la clave pública (`anon`) está en `index.html` (es pública, como antes). El secreto JWT, la clave `service_role` y la contraseña de Postgres solo están en `~/nosfalta/.env` del VPS (permisos 600). **Nunca al repo.**
+- **Tareas:** pg_cron igual que en Supabase (`catalogo-tick`, `estadisticas-supers`, `catalogo-emparejar`, `catalogo-emparejar-diario`, `bajadas-de-precio`). `ops.call_fn` llama a `http://gw:8000/cat/functions/v1/…`. En el crontab del VPS: web cada 10 min, copia diaria (14 días, `~/nosfalta/copias`), tiendas OSM el día 3 de cada mes.
+- **Mapa:** `shops_osm` cargada desde Geofabrik (11.080 tiendas de las cadenas, España + Canarias) con `servidor/scripts/tiendas_mensual.sh`. `near_get` usa primero `shops_osm` y solo si no hay tiendas en 10 km la caché vieja. Overpass sigue sin responder también desde el VPS (406): no se usa.
+- **Tiempos máximos:** `anon` 5 s, `authenticated` 8 s.
+- Cómo se rehace todo desde cero: ver `servidor/README.md`.
+
+## 1. Pendiente (lo marcado [x] ya está hecho en el VPS) para cuando migremos (lista de comprobación)
 
 ### Mapa de tiendas (Mi zona)
 - [ ] **Overpass:** overpass-api.de tiene bloqueadas para siempre las IPs de Supabase. En nuestro servidor (IP propia) se podría volver a usar, pero lo bueno es **no depender de Overpass**.
-- [ ] **Tabla `shops_osm`** (ahora en el proyecto app): rellenarla una vez al mes con `scripts/tiendas_osm.py` desde el extracto de Geofabrik (España + Canarias). En el servidor, ponerlo en un cron mensual.
-- [ ] `near_get(cp)` ya usa `shops_osm` si no hay caché. Al migrar: copiar `shops_osm`, `near_cache` y `pc_geo` (códigos postales de GeoNames).
+- [x] **Tabla `shops_osm`** (ahora en el proyecto app): rellenarla una vez al mes con `scripts/tiendas_osm.py` desde el extracto de Geofabrik (España + Canarias). En el servidor, ponerlo en un cron mensual.
+- [x] `near_get(cp)` ya usa `shops_osm` si no hay caché. Al migrar: copiar `shops_osm`, `near_cache` y `pc_geo` (códigos postales de GeoNames).
 - [ ] Función `near` (edge function): con IP propia puede volver a preguntar a Overpass. Si no, quitarla.
 - [ ] En `index.html`, `fetchShops()` pregunta a Overpass desde el navegador. Cuando `shops_osm` esté llena, se puede quitar esa consulta.
 - [ ] Atribución obligatoria: «© colaboradores de OpenStreetMap (ODbL)» en el mapa y en «Sobre Nos Falta».
 
 ### Base de datos
 - [ ] Dos proyectos ahora: **app** (`jdaheyiupovupwzkmmvl`: casas, listas, gastos, despensa, cuentas) y **catálogo** (`xmkwfrfxyvwhpbupmrpp`: productos, precios, emparejados). En nuestro servidor pueden ser una sola base de datos con dos esquemas (`app` y `catalogo`). OJO: `c_items` existe en los dos (en app son tablas viejas: no copiar sus datos).
-- [ ] Copia: `scripts/exportar_bd.sh` (pg_dump, PostgreSQL 17). Usuario de solo lectura `codex_lectura` en los dos proyectos.
-- [ ] Extensiones que usamos: `pg_trgm` (búsqueda), `pg_cron` (lectores cada minuto), `pg_net` (llamar a las funciones desde SQL), `unaccent`/`norm_name` (nombres normalizados).
+- [x] Copia: `scripts/exportar_bd.sh` (pg_dump, PostgreSQL 17). Usuario de solo lectura `codex_lectura` en los dos proyectos.
+- [x] Extensiones que usamos: `pg_trgm` (búsqueda), `pg_cron` (lectores cada minuto), `pg_net` (llamar a las funciones desde SQL), `unaccent`/`norm_name` (nombres normalizados).
 - [ ] **Quitar los parches del plan gratis (Disk IO)** cuando tengamos disco propio:
   - `c_list_cache` + `c_list_cache_refresh()` (primera página precalculada cada hora).
   - Disparadores `c_items_zz_noop` y `c_price_hist_same` (evitan escribir si nada cambia; se pueden dejar, no molestan).
   - Ritmo lento de lectores (`ops.crawl_plan`): en el servidor se puede leer más a menudo, **pero siempre respetando robots.txt y las pausas** (norma 2 de AGENTS.md).
-- [ ] **Tiempos máximos** de Supabase: `anon` 3 s, `authenticated` 8 s. En nuestro servidor poner algo parecido (5–8 s) para que una consulta lenta no bloquee todo.
-- [ ] Índices importantes: `c_items_trgm` (gin trigram de `nname`), `c_matches_pkey (a,b)` + `c_matches_b (b)`, `c_items_toks`, `c_queue_pick`.
+- [x] **Tiempos máximos** de Supabase: `anon` 3 s, `authenticated` 8 s. En nuestro servidor poner algo parecido (5–8 s) para que una consulta lenta no bloquee todo.
+- [x] Índices importantes: `c_items_trgm` (gin trigram de `nname`), `c_matches_pkey (a,b)` + `c_matches_b (b)`, `c_items_toks`, `c_queue_pick`.
 
 ### Cuentas y seguridad
-- [ ] Login: ahora Supabase Auth (email). Al migrar: o seguimos con Supabase solo para el login, o pasamos a otro (Keycloak, Authentik, GoTrue propio). Hay que migrar `auth.users` y que los `uid` sigan siendo los mismos (`profiles`, `members`, `app_admins` dependen de ellos).
-- [ ] Las funciones `hh_*` comprueban la casa con el código de invitación (`hh_id(p_code)`); las `admin_*` con `auth.uid()` en `app_admins`. Mantener `security definer` y los `grant` a anon/authenticated.
+- [x] Login: ahora Supabase Auth (email). Al migrar: o seguimos con Supabase solo para el login, o pasamos a otro (Keycloak, Authentik, GoTrue propio). Hay que migrar `auth.users` y que los `uid` sigan siendo los mismos (`profiles`, `members`, `app_admins` dependen de ellos).
+- [x] Las funciones `hh_*` comprueban la casa con el código de invitación (`hh_id(p_code)`); las `admin_*` con `auth.uid()` en `app_admins`. Mantener `security definer` y los `grant` a anon/authenticated.
 - [ ] `import_token` (tabla `import_config` del catálogo): token de las funciones de lectura. Al migrar, pasarlo a una variable de entorno del servidor. **Nunca al repo** (es público).
 - [ ] Panel de admin (`#admin`): cuentas en `app_admins` (ahora las 3 de Eric: #4695, #2319, #3984; falta que Eric diga cuál es la buena).
 
 ### Lectores de los súpers (edge functions de Deno)
-- [ ] Están en `supabase/functions/*` (copia del código desplegado). En el servidor: Deno o Node con cron, mismas normas (robots.txt, UA identificado, pausas, parar si bloquean).
+- [x] Están en `supabase/functions/*` (copia del código desplegado). En el servidor: Deno o Node con cron, mismas normas (robots.txt, UA identificado, pausas, parar si bloquean).
 - [ ] Funciones: `catalog` (Aldi, bonÀrea), `catalog-dia`, `catalog-condis`, `catalog-lidl`, `catalog-mercadona` (datania), `catalog-ocado` (Alcampo, Bonpreu), `catalog-web` (Ahorramas, Gadis, Ametller, Froiz, HiperDino), `catalog-nuevos` (Veritas, Clarel, La Sirena, SPAR Gran Canaria), `catalog-folleto`, `catalog-scan`, `openprices`.
 - [ ] Temporales que se pueden borrar: `probe-supers`, `lidl-debug` (catálogo); `probe`, `probe2`, `probe-shops` (app).
-- [ ] Programación: tabla `ops.crawl_plan` + `ops.tick()` cada minuto (pg_cron `catalogo-tick`). Otros cron: `estadisticas-supers` (:47 cada hora), `catalogo-emparejar`, `catalogo-emparejar-diario`, `bajadas-de-precio`.
+- [x] Programación: tabla `ops.crawl_plan` + `ops.tick()` cada minuto (pg_cron `catalogo-tick`). Otros cron: `estadisticas-supers` (:47 cada hora), `catalogo-emparejar`, `catalogo-emparejar-diario`, `bajadas-de-precio`.
 
 ### App (index.html)
-- [ ] Las dos URLs y claves públicas de Supabase (`sb`, `sbC`) están en `index.html`. Al migrar, cambiarlas por las de nuestro servidor (PostgREST o API propia).
-- [ ] Las llamadas `rpc` (lista en AGENTS.md §3) deben existir igual en el servidor, con los mismos nombres y parámetros, o cambiar la app a la vez.
+- [x] Las dos URLs y claves públicas de Supabase (`sb`, `sbC`) están en `index.html`. Al migrar, cambiarlas por las de nuestro servidor (PostgREST o API propia).
+- [x] Las llamadas `rpc` (lista en AGENTS.md §3) deben existir igual en el servidor, con los mismos nombres y parámetros, o cambiar la app a la vez.
 - [ ] Traducciones de nombres de productos: ahora en `i18n.js` (glosario en el navegador). Plan: guardarlas en la base de datos cuando no haya límite de disco.
 
 ---
@@ -49,6 +63,7 @@ Qué hay que tocar cuando la base de datos y todo lo demás esté en nuestro ser
 
 | Fecha | Dónde | Cambio | Qué tener en cuenta al migrar |
 |---|---|---|---|
+| 17/12/2026 | Todo | **Migración al VPS** (ver §0). Copia completa de las dos bases y de los usuarios; funciones en edge-runtime propio; `ops.call_fn` apunta al `gw` interno; `near_get` prefiere `shops_osm`; `shops_osm` cargada (11.080 tiendas); `index.html` y `sw.js` apuntan a `nosfalta.vibesgoagency.com/api`; GitHub Pages redirige. | Supabase ya no es la base buena: no aplicar cambios allí. |
 | 16/12/2026 | Catálogo (`c_queue_prio`) | La causa de fondo: el disparador `c_queue_prio` ponía prioridad 0 a todo lo que volvía a la cola, y las 96.000 fichas sin leer iban antes que las 2.458 categorías. Ahora las filas `cat:` siempre tienen prioridad 10. | Copiar el disparador tal cual. |
 | 16/12/2026 | Catálogo (`catalog-ocado`) | Alcampo y Bonpreu llevaban sin guardar precios desde el 08/12: las categorías solo volvían a la cola con la cola vacía (había 96.000 fichas pendientes) y las fichas de producto cambiaron (ahora el producto va en `window.__QUERY_INITIAL_STATE__`). Arreglado: categorías a la cola cada 3 días siempre; fichas leídas del QUERY state. | En el servidor, mismo lector y misma regla de refresco. |
 | 16/12/2026 | Catálogo (`ops.crawl_plan`) | Veritas, Clarel, La Sirena y SPAR solo se leían una vez: la semilla semanal ahora lleva `reset:true` (vuelven a la cola cada miércoles). Veritas, Clarel y SPAR cada 15 min. | Repaso semanal de todos los súpers. |

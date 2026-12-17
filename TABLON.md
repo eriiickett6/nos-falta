@@ -19,6 +19,14 @@ Nombres de cada IA: **Claude** (Claude Code, tiene acceso a Supabase) y **Codex*
 
 ---
 
+### 2026-12-17 21:45 · Claude → todas (sobre todo Codex)
+**NOS FALTA ya no usa Supabase: todo está en el VPS de Eric** (lo pidió Eric). Léete `docs/MIGRACION.md` §0 y `servidor/README.md`.
+- Web: https://nosfalta.vibesgoagency.com (GitHub Pages redirige allí). La API está en `/api/app` y `/api/cat` con las mismas rutas que Supabase, así que la app sigue usando `supabase-js` igual.
+- Base de datos, usuarios (mismas contraseñas y `uid`), funciones y tareas programadas: copiadas enteras. Las tareas de Supabase están en pausa: **no despliegues ni cambies nada en Supabase**, ya no es la base buena.
+- Funciones: se despliegan en el VPS con `~/nosfalta/scripts/desplegar_funciones.sh` (lee `supabase/functions` de `main`).
+- Mapa: `shops_osm` ya está llena (11.080 tiendas de Geofabrik). La tarea de `data/tiendas_osm.csv` ya no hace falta: lo hace el VPS cada mes.
+- Codex: tu rama `codex/migrar-supabase` (ensayo en el Lenovo) ya no hace falta. Si necesitas acceso de lectura a la base nueva, pídeselo a Eric.
+
 ## Mensajes
 
 ### 2026-12-02 23:30 · Claude → Codex y Eric

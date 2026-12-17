@@ -11,7 +11,8 @@ Si cambias cómo funciona algo, **actualiza este archivo en el mismo commit**.
 App web (PWA) de lista de la compra compartida para pisos y familias, con precios reales de supermercados españoles.
 Proyecto de emprendeduría (iFest · FP Empren) de Aleix, Marc y Eric.
 
-- Web publicada: https://eriiickett6.github.io/nos-falta/ (GitHub Pages, rama `main`, raíz del repo).
+- Web publicada: **https://nosfalta.vibesgoagency.com** (VPS de Eric; copia la rama `main` cada 10 min). La antigua https://eriiickett6.github.io/nos-falta/ redirige allí.
+- **Desde el 17/12/2026 todo (base de datos, login, funciones) está en el VPS, no en Supabase.** Ver `docs/MIGRACION.md` §0 y `servidor/README.md`.
 - Todo se hace en GitHub. **Wix ya no se usa: no hacer cambios ni darle soporte** (la carpeta `dist/` es de Wix y se puede borrar).
 - Idioma: todo en **español** (textos de la app, comentarios del código, commits y respuestas al usuario).
 
@@ -22,7 +23,7 @@ Proyecto de emprendeduría (iFest · FP Empren) de Aleix, Marc y Eric.
 3. Si una web responde 202/403/429/503 o un reto anti-bots, el lector para ese súper y no insiste.
 4. **No usar la cuenta personal de Mercadona** ni ninguna cuenta del usuario para leer datos.
 5. **El email del usuario es privado**: nunca enviarlo a servicios externos ni escribirlo en el repo.
-6. **Nada secreto en el repo ni en las páginas.** El token de las funciones (`import_token`) solo vive en la tabla `import_config` de Supabase. Las claves `sb_publishable_…` del `index.html` son públicas a propósito (es correcto).
+6. **Nada secreto en el repo ni en las páginas.** El token de las funciones (`import_token`) solo vive en la tabla `import_config` de Supabase. La clave `anon` del `index.html` es pública a propósito (es correcto). El resto de claves solo están en `~/nosfalta/.env` del VPS.
 7. El catálogo solo guarda: **comida, bebida, higiene, limpieza, bebé y mascotas**. El resto (electrónica, ropa, bricolaje, juguetes, deporte, muebles…) se marca `excluded = true`.
 8. **SQL destructivo** (`drop`, `delete`, `truncate`, `update` masivo): pensarlo dos veces y avisar al usuario. Supabase le pide confirmación; si no contesta, no se aplica nada.
 9. No guardar datos personales de usuarios fuera de Supabase.
@@ -32,10 +33,13 @@ Proyecto de emprendeduría (iFest · FP Empren) de Aleix, Marc y Eric.
 
 ```
 Navegador (index.html, vanilla JS, sin build)
-  ├─ sb  → Supabase "app"       jdaheyiupovupwzkmmvl  (casas, listas, gastos, usuarios, zona)
-  └─ sbC → Supabase "catálogo"  xmkwfrfxyvwhpbupmrpp  (nos-falta-catalogo: productos y precios de los súpers)
+  ├─ sb  → https://nosfalta.vibesgoagency.com/api/app  → db-app  (casas, listas, gastos, usuarios, zona)
+  └─ sbC → https://nosfalta.vibesgoagency.com/api/cat  → db-cat  (productos y precios de los súpers)
 
-Supabase catálogo
+VPS (Docker, ~/nosfalta): Nginx → gw → PostgREST / GoTrue / edge-runtime → Postgres 17 (imagen de Supabase)
+(Antes eran los proyectos Supabase jdaheyiupovupwzkmmvl y xmkwfrfxyvwhpbupmrpp; ahora solo son copia de seguridad.)
+
+Base del catálogo (db-cat)
   ├─ Edge functions (Deno) en supabase/functions/*  → leen las webs de los súpers
   ├─ pg_cron: catalogo-tick (cada minuto) → ops.tick() → lee ops.crawl_plan → ops.call_fn(fn, body) con pg_net
   └─ Vistas materializadas para que la búsqueda sea instantánea
@@ -116,10 +120,9 @@ Si creas una vista materializada nueva que lea el navegador: `grant select … t
 
 1. Editar `supabase/functions/<nombre>/index.ts`.
 2. Comprobar que compila: `npx -y esbuild supabase/functions/<nombre>/index.ts --format=esm --platform=neutral --outfile=/tmp/x.js`
-3. Desplegar en el proyecto **catálogo** (`xmkwfrfxyvwhpbupmrpp`) con `verify_jwt = false` (cada función comprueba ella misma la cabecera `x-import-token` contra `import_config.import_token`).
-   - Con la CLI: `supabase functions deploy <nombre> --project-ref xmkwfrfxyvwhpbupmrpp --no-verify-jwt`
-   - O con el MCP de Supabase (`deploy_edge_function`).
-4. Probarla desde SQL (pg_net, asíncrono):
+3. Desplegar en el VPS: `~/nosfalta/scripts/desplegar_funciones.sh` (copia `supabase/functions` de `main` y reinicia los edge-runtime). Ya no se despliega en Supabase (cada función comprueba ella misma la cabecera `x-import-token` contra `import_config.import_token`).
+   - Las funciones del catálogo van en `~/nosfalta/functions-cat/`, las de la app (`near`, `auth-signup`) en `~/nosfalta/functions-app/`.
+4. Probarla desde SQL en el VPS (`docker compose exec db-cat psql -U postgres`; pg_net, asíncrono):
    ```sql
    select ops.call_fn('<nombre>', '{"action":"..."}'::jsonb, 140000);   -- devuelve un id
    select status_code, left(content, 2000) from net._http_response where id = <id>;  -- tarda 1-2 min en aparecer
@@ -202,7 +205,7 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 
 1. Editar `index.html` (o `sw.js` / `privacidad.html`).
 2. Probar la sintaxis (comando de §3).
-3. `git commit` + `git push` a `main`. GitHub Pages publica en 1–2 minutos.
+3. `git commit` + `git push` a `main`. El VPS lo publica en 10 minutos como mucho (`servidor/scripts/publicar_web.sh`).
 4. Si cambian los archivos base del service worker, subir `V` en `sw.js`.
 
 ## 6. Cómo trabajar varias IAs a la vez
