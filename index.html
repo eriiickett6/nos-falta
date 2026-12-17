@@ -210,6 +210,8 @@ a.row:hover,button.row:hover{background:var(--fill)}
 .diff{font-size:12px;font-weight:800;display:block;text-align:right}
 .foot-note{font-size:12.5px;color:var(--ink-3);margin-top:12px;padding:0 6px;line-height:1.5}
 .empty{padding:34px 18px;text-align:center;color:var(--ink-2);font-weight:500}
+.demo-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;background:var(--good-soft);color:var(--ink);border-radius:var(--r-md);padding:10px 14px;margin-bottom:14px;font-size:14px;font-weight:600}
+.demo-bar .btn{flex:none}
 .notice{background:var(--warn-soft);color:var(--ink);border-radius:var(--r-md);padding:12px 16px;font-size:14px;margin-bottom:14px;font-weight:600;animation:rise .4s var(--ease)}
 .switch{width:48px;height:28px;border-radius:14px;background:var(--fill-2);position:relative;flex:none;transition:background .25s}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .3s var(--spring)}
@@ -958,7 +960,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.pcard .add,.mad
   c.classList.remove('added');void c.offsetWidth;c.classList.add('added');
   if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}
   setTimeout(()=>document.querySelectorAll('.side a[href="#lista"],.tabbar a[href="#lista"]').forEach(a=>{a.classList.remove('bump');void a.offsetWidth;a.classList.add('bump')}),300)},true);
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+let tt;function toast(m){if(typeof DEMO_T!=='undefined'&&Date.now()-DEMO_T<2500&&!/casa de ejemplo/.test(m))return;const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
 const pl=(n,a,b)=>n.toLocaleString(LOC)+' '+tl(n===1?a:b);
 function pic(url,cls){const box=h('span',{class:(cls||'thumb')+(url?'':' ph')});if(url){const im=h('img',{src:url,alt:'',loading:'lazy'});im.onerror=()=>{box.classList.add('ph');box.replaceChildren(ic('i-box'))};box.append(im)}else box.append(ic('i-box'));return box}
 function perUnit(p,price){if(!p.net_quantity||!p.net_unit||p.net_unit==='ud'||!price)return null;return fmt(r2(price/p.net_quantity))+'/'+p.net_unit}
@@ -989,7 +991,12 @@ function slogo(id,style){const sp=h('span',{class:'slogo','data-s':id,style});co
 /* ---------- Casa compartida (Supabase) ---------- */
 const SKEY='nosfalta-casa';
 let SES=null;try{SES=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}
-const saveSes=()=>{try{SES?localStorage.setItem(SKEY,JSON.stringify(SES)):localStorage.removeItem(SKEY)}catch(e){}};
+// Casa de ejemplo (para presentaciones): nosfalta…/?demo. Se ve todo, no se cambia nada (el servidor también lo bloquea).
+const DEMO=/[?&]demo\b/.test(location.search),DEMO_CODE='DEMOCASA';if(DEMO)SES={code:DEMO_CODE,member:null,demo:true};
+const isDemo=()=>!!(SES&&SES.demo);var DEMO_T=0,USER_T=0;
+addEventListener('pointerdown',()=>{USER_T=Date.now()},true);addEventListener('keydown',()=>{USER_T=Date.now()},true);
+function demoNo(){if(!isDemo())return false;if(Date.now()-USER_T<3000){toast('Es una casa de ejemplo: aquí no se puede cambiar nada. Crea la tuya gratis para apuntar cosas.');DEMO_T=Date.now()}return true}
+const saveSes=()=>{if(isDemo())return;try{SES?localStorage.setItem(SKEY,JSON.stringify(SES)):localStorage.removeItem(SKEY)}catch(e){}};
 const EMPTY={household:null,members:[],items:[],expenses:[]};let ST=EMPTY;
 const nameOf=id=>ST.members.find(m=>m.id===id)?.name||'Alguien';
 const meName=()=>SES&&SES.member?nameOf(SES.member):'';
@@ -997,8 +1004,9 @@ const pend=()=>ST.items.filter(i=>!i.done);
 const inList=pid=>ST.items.find(i=>!i.done&&i.pid===pid);
 const normCode=c=>(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const ERR={cp_no_valido:'Escribe un código postal de 5 cifras',datos_no_validos:'Datos no válidos',casa_no_encontrada:'No existe ninguna casa con ese código',miembro_no_valido:'Primero elige quién eres en Familia',faltan_datos:'Rellena todos los campos',importe_no_valido:'Pon un importe mayor que 0',sin_sesion:'Tu sesión ha caducado. Vuelve a entrar.',falta_perfil:'Primero dinos cómo te llamas',nombre_no_valido:'El nombre no puede llevar # ni < >',cp_no_encontrado:'No encontramos ese código postal',id_no_valido:'Escribe el ID así: Laura #4821',id_no_encontrado:'No hay nadie con ese ID. Revisa el nombre y el número',ya_en_casa:'Esa persona ya está en tu casa'};
-async function call(fn,args){const {data,error}=await sb.rpc(fn,args);
-  if(error){const k=Object.keys(ERR).find(k=>(error.message||'').includes(k));
+const DEMO_LEER=new Set(['hh_state','hh_savings','hh_spend','hh_pantry_list','hh_watch_list','near_get','product_prices','compare_prices','casa_free_members','is_app_admin']);
+async function call(fn,args){if(isDemo()&&!DEMO_LEER.has(fn)){demoNo();throw new Error('demo')}const {data,error}=await sb.rpc(fn,args);
+  if(error){if((error.message||'').includes('demo_solo_lectura')){demoNo();throw error}const k=Object.keys(ERR).find(k=>(error.message||'').includes(k));
     if(k){toast(ERR[k]);if(k==='sin_sesion'){signOut();throw error}if(k==='casa_no_encontrada'&&!/join|hh_join/.test(fn)){SES=null;ST=EMPTY;saveSes();route()}else if(k==='miembro_no_valido'&&location.hash!=='#familia')location.hash='familia'}
     else netError(error);throw error}
   if(NETDOWN){NETDOWN=false;syncUI()}return data}
@@ -1028,7 +1036,7 @@ function syncUI(){const b=$('#offline');if(!b)return;const off=NETDOWN||!navigat
   else if(n){b.hidden=false;b.dataset.k='sync';b.replaceChildren('Enviando '+pl(n,'cambio','cambios')+'…')}
   else{b.hidden=true;b.dataset.k=''}}
 // guarda el cambio en la cola, lo enseña ya en pantalla y lo intenta enviar
-function mut(fn,args,tmp){OUT.push({fn,args,tmp:tmp??null});saveOut();saveST();update();flush()}
+function mut(fn,args,tmp){if(isDemo()){demoNo();refresh();return}OUT.push({fn,args,tmp:tmp??null});saveOut();saveST();update();flush()}
 function remap(t,real){for(const o of OUT)for(const k of ['p_item','p_expense'])if(o.args[k]===t)o.args[k]=real;
   for(const i of ST.items)if(i.id===t)i.id=real;for(const x of ST.expenses)if(x.id===t)x.id=real;saveST()}
 // quitar de la cola algo creado sin conexión que ya no hace falta enviar
@@ -1052,7 +1060,7 @@ window.addEventListener('online',()=>{NETDOWN=false;syncUI();refresh()});
 window.addEventListener('offline',syncUI);
 const imgOf=x=>x.image_url||x.img||x.image||null;
 // apunta algo en la lista al momento (también sin conexión); si ya estaba, suma cantidad
-function addLocal(found,base,qty,fn,args){qty=qty||1;let n=found;
+function addLocal(found,base,qty,fn,args){qty=qty||1;let n=found;if(isDemo()){demoNo();return n||Object.assign({qty:0},base)}
   if(n){n.qty+=qty;mut(fn,args)}else{const t=tmpId();n=Object.assign({id:t,qty,done:false,by:SES.member,best:null,best_store:null},base);ST.items=[n,...ST.items];mut(fn,args,t)}return n}
 function addProduct(p,qty){if(!SES)return;hist('p'+p.id,p.name,{t:'p',id:p.id});
   const n=addLocal(inList(p.id),{pid:p.id,name:p.name,img:imgOf(p),cat:p.category_id||p.cat||null},qty,'hh_add_item',{p_code:SES.code,p_member:SES.member,p_product:p.id,p_custom:null,p_qty:qty||1});
@@ -1102,12 +1110,12 @@ const zStores=()=>{const hh=ST.household;if(!hh||hh.admin)return null;if(hh.stor
   return hh.postcode?STORES.map(x=>x.id).filter(id=>inRegion(id,hh.postcode)):null};
 // casas con código postal pero sin súpers guardados: los calculamos con el mapa y los guardamos
 let ZAUTO=null,zBusy=false;
-async function ensureZone(){const hh=ST.household;if(!SES||!hh||hh.admin||!hh.postcode||(hh.stores&&hh.stores.length)||zBusy||(ZAUTO&&ZAUTO.cp===hh.postcode))return;
+async function ensureZone(){const hh=ST.household;if(!SES||isDemo()||!hh||hh.admin||!hh.postcode||(hh.stores&&hh.stores.length)||zBusy||(ZAUTO&&ZAUTO.cp===hh.postcode))return;
   zBusy=true;try{const d=await nearData(hh.postcode);if(!d)return;const ids=chainsIn(d,hh.radius||5).map(c=>c.id);ZAUTO={cp:hh.postcode,ids};
     if(!d.failed&&ids.length)call('hh_set_zone',{p_code:SES.code,p_cp:d.cp,p_place:d.place,p_lat:d.lat,p_lon:d.lon,p_radius:hh.radius||5,p_stores:ids,p_admin:false}).catch(()=>{});
     cmpKey='';offKey='';loaded.k=0;update()}catch(e){}finally{zBusy=false}}
 const NEWCH=['veritas','clarel','lasirena','spargc'];
-async function addNewChains(){const hh=ST.household;if(!SES||!hh||hh.admin||!hh.postcode||!(hh.stores&&hh.stores.length))return;
+async function addNewChains(){const hh=ST.household;if(!SES||isDemo()||!hh||hh.admin||!hh.postcode||!(hh.stores&&hh.stores.length))return;
   const k='nf-newch-'+SES.code;let done=[];try{done=JSON.parse(lsGet(k)||'[]')}catch(e){}const todo=NEWCH.filter(id=>!done.includes(id)&&!hh.stores.includes(id)&&inRegion(id,hh.postcode));if(!todo.length)return;
   const d=await nearLoad();if(!d||d.failed)return;const near=chainsIn(d,hh.radius||5).map(c=>c.id);const add=todo.filter(id=>near.includes(id));lsSet(k,JSON.stringify([...done,...todo]));if(!add.length)return;
   hh.stores=[...hh.stores,...add];call('hh_set_zone',{p_code:SES.code,p_cp:hh.postcode,p_place:hh.place||d.place,p_lat:d.lat,p_lon:d.lon,p_radius:hh.radius||5,p_stores:hh.stores,p_admin:false}).catch(()=>{});
@@ -1811,7 +1819,11 @@ async function enterHouse(code){const hs=ME.houses;const pick=hs.find(x=>x.code=
   history.replaceState(null,'',location.pathname+'#inicio');
   Z.loaded=false;Z.d=null;cmpKey='';loaded={};const r=refresh();route();rOffers();await r;
   if(ME.profile&&!ME.profile.tutorial_done)setTimeout(startCoach,600)}
-async function signOut(){try{await sb.auth.signOut()}catch(e){}cClear();ME=null;SES=null;saveSes();ST=EMPTY;O.active=false;update();go('hola');toast('Has cerrado sesión')}
+async function enterDemo(){O.active=false;document.body.classList.add('demo');history.replaceState(null,'',location.pathname+location.search+'#inicio');
+  const bar=h('div',{class:'demo-bar',role:'status'},h('span',null,h('b',null,'Casa de ejemplo. '),'Míralo todo con calma: aquí no se puede cambiar nada.'),
+    h('a',{class:'btn btn-p btn-sm',href:location.pathname},'Crear mi casa'));$('.view').prepend(bar);
+  await refresh();if(!SES.member&&ST.members.length){SES.member=ST.members[0].id}update();route();rOffers()}
+async function signOut(){if(isDemo()){location.href=location.pathname;return}try{await sb.auth.signOut()}catch(e){}cClear();ME=null;SES=null;saveSes();ST=EMPTY;O.active=false;update();go('hola');toast('Has cerrado sesión')}
 const AUTHERR={email_no_valido:'Ese email no parece correcto.',pass_corta:'La contraseña necesita al menos 8 caracteres.',pass_debil:'Esa contraseña es demasiado fácil. Prueba con otra más larga.',
   email_ya_existe:'Ya hay una cuenta con ese email. Escribe tu contraseña para entrar.',demasiados_intentos:'Demasiados intentos seguidos. Espera un rato y vuelve a probar.',
   'Invalid login credentials':'Email o contraseña incorrectos.',no_se_pudo:'No hemos podido crear la cuenta. Prueba de nuevo en un momento.'};
@@ -1845,7 +1857,7 @@ function rOnb(){const box=$('#onb');if(!box)return;const s=O.step;let card;
       invite?h('div',{class:'invcard'},ic('i-users'),h('span',{class:'grow'},h('b',null,'Te han invitado a una casa'),h('small',{style:'display:block'},'Crea tu cuenta (o entra) y te unes en un paso.'))):null,
       LEGACY&&!invite?h('div',{class:'invcard'},ic('i-home'),h('span',{class:'grow'},h('b',null,'Ya usabas Nos Falta en este móvil'),h('small',{style:'display:block'},'Crea tu cuenta y conservarás tu casa y tu lista.'))):null,
       h('div',{class:'onb-actions'},h('button',{class:'btn btn-p',type:'button',onclick(){go('cuenta')}},'Crear mi cuenta'),h('button',{class:'btn btn-s',type:'button',onclick(){go('entrar')}},'Ya tengo cuenta')),
-      h('p',{class:'foot-note',style:'margin:0;text-align:center'},'Gratis. Sin anuncios en tu lista.'),langRow()];
+      h('p',{class:'foot-note',style:'margin:0;text-align:center'},'Gratis. Sin anuncios en tu lista. ',h('a',{href:'?demo'},'Ver una casa de ejemplo')),langRow()];
   }else if(s==='cuenta'||s==='entrar'){const up=s==='cuenta';
     const f=h('form',{class:'onb-form',novalidate:true,async onsubmit(e){e.preventDefault();const b=f.querySelector('[type=submit]');const email=f.email.value.trim(),pass=f.pass.value;O.email=email;
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){O.err=AUTHERR.email_no_valido;rOnb();return}
@@ -2170,7 +2182,8 @@ window.addEventListener('hashchange',route);
       if(SES&&cGet('me')&&isNet(e)){NETDOWN=true;syncUI();ME=cGet('me');try{await enterHouse()}catch(_){}}
       else if(isNet(e)){NETDOWN=true;syncUI();setTimeout(boot,15000)}  // servidor lento y nada guardado: se reintenta solo
       else{SES=null;go('hola')}}};
-  if(session){await boot()}
+  if(DEMO){await enterDemo()}
+  else if(session){await boot()}
   else{SES=null;go('hola')}
   update();route();if(location.hash==='#zona')rZona();
   sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&ME){ME=null;SES=null;ST=EMPTY;update();go('hola')}});
