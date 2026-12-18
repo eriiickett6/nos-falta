@@ -12,7 +12,7 @@ App web (PWA) de lista de la compra compartida para pisos y familias, con precio
 Proyecto de emprendeduría (iFest · FP Empren) de Aleix, Marc y Eric.
 
 - Web publicada: **https://nosfalta.vibesgoagency.com** (VPS de Eric; copia la rama `main` cada 10 min). La antigua https://eriiickett6.github.io/nos-falta/ redirige allí.
-- **Casa de ejemplo para presentaciones:** https://nosfalta.vibesgoagency.com/?demo (también `?demo#lista`, `?demo#comparar`, `?demo#familia`…). Abre la casa «Piso de Gràcia» (código `DEMOCASA`, 4 personas, un mes de compras reales del catálogo) sin cuenta ni tutorial. No se puede cambiar nada: la app no envía cambios (`isDemo()`, `demoNo()`) y la base de datos los rechaza (columna `households.demo` + disparador `demo_ro`, error `demo_solo_lectura`). Se rehace cada noche a las 05:07 con `servidor/demo/actualizar.sh`.
+- **Casa de ejemplo para presentaciones:** https://nosfalta.vibesgoagency.com/?demo (también `?demo#lista`, `?demo#comparar`, `?demo#familia`…). Abre la casa «Piso de Gràcia» (código `DEMOCASA`, 4 personas, un mes de compras reales del catálogo) sin cuenta ni tutorial. No se puede cambiar nada: la app no envía cambios (`isDemo()`, `demoNo()`) y la base de datos los rechaza (columna `households.demo` + disparador `demo_ro`, error `demo_solo_lectura`). Se rehace cada noche a las 05:07 con `servidor/demo/actualizar.sh`. Las cuatro personas de la demo tienen foto (`img/demo/*.jpg`, caras hechas por IA, no son personas reales).
 - **Desde el 17/12/2026 todo (base de datos, login, funciones) está en el VPS, no en Supabase.** Ver `docs/MIGRACION.md` §0 y `servidor/README.md`.
 - Todo se hace en GitHub. **Wix ya no se usa: no hacer cambios ni darle soporte** (la carpeta `dist/` es de Wix y se puede borrar).
 - Idioma: todo en **español** (textos de la app, comentarios del código, commits y respuestas al usuario).
@@ -329,3 +329,11 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 - overpass-api.de tiene **bloqueadas para siempre** las IPs de Supabase (la función `near` ya no sirve) y los espejos kumi/private.coffee devuelven error (200 con HTML). No insistir ni buscar otras IPs.
 - Navegador: consulta más ligera (sin regex en el servidor: tipos de tienda y filtramos en el navegador), 35 s, ignora páginas de error, 4 servidores.
 - Plan bueno: tabla `shops_osm` (proyecto app) rellenada desde el extracto de Geofabrik con `scripts/tiendas_osm.py` (Codex, una vez al mes); `near_get` la usa cuando no hay caché.
+
+## Fotos de perfil (18/12/2026)
+- Cada persona puede poner, cambiar o quitar su foto en Familia → su tarjeta de cuenta («Poner foto»). La app la recorta al centro, la deja en 256×256 y la manda en JPEG como `data:image/jpeg;base64,…` (unos 10-25 KB) a `me_photo(p_photo)` (null = quitar). Se guarda en `profiles.photo`.
+- Las personas de la casa sin cuenta (como las de la casa de ejemplo) usan `members.photo`, que también acepta `img/demo/<nombre>.jpg`.
+- La app pide las fotos aparte con `hh_photos(p_code)` → `{id_de_la_persona: foto}`, solo cuando cambia la gente de la casa (o cada 10 min), y las guarda en el móvil (`nf-cache-ph-<código>`). Así `hh_state`, que se pide cada pocos segundos, no carga imágenes.
+- En `index.html`: `av(nombre, id, foto?)` pinta la foto o la inicial; `loadPhotos()`, `photoData()` y `pickPhoto()`.
+- SQL: `supabase/sql/fotos_perfil.sql` (comprueba tamaño y formato con `check`).
+

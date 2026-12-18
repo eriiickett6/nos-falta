@@ -18,7 +18,8 @@ out = ["begin;", "set local nf.seed = 'on';",
  "insert into households(name, invite_code, postcode, place, lat, lon, radius_km, stores, settled_at, demo) select 'Piso de Gràcia', 'DEMOCASA', postcode, place, lat, lon, 5, array['mercadona','lidl','aldi','dia','condis','bonpreu','bonarea','alcampo','ametller'], (now() - interval '31 days'), true from pc_geo where postcode='08012';",
  "create temp table dm(nombre text, id uuid) on commit drop;"]
 for i, m in enumerate(M):
-    out.append(f"with x as (insert into members(household_id, display_name, role, created_at) select id, {q(m)}, {q('admin' if i==0 else 'member')}, (now() - interval '32 days' + interval '{i} minutes') from households where invite_code='DEMOCASA' returning id) insert into dm select {q(m)}, id from x;")
+    foto = q('img/demo/' + m.lower() + '.jpg')  # caras hechas por IA (no son personas reales)
+    out.append(f"with x as (insert into members(household_id, display_name, role, photo, created_at) select id, {q(m)}, {q('admin' if i==0 else 'member')}, {foto}, (now() - interval '32 days' + interval '{i} minutes') from households where invite_code='DEMOCASA' returning id) insert into dm select {q(m)}, id from x;")
 out.append("update households set turn_member=(select id from dm where nombre='Pau') where invite_code='DEMOCASA';")
 H = "(select id from households where invite_code='DEMOCASA')"
 mid = lambda m: f"(select id from dm where nombre={q(m)})"

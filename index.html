@@ -374,6 +374,7 @@ tfoot td{font-weight:800;border-bottom:0;background:var(--fill)}
 .turn button:active{transform:scale(.96)}
 .turn button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
 .turn .avatar{width:30px;height:30px;font-size:12px}
+.avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .prose{background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-1);border-radius:var(--r-lg);padding:18px;display:grid;gap:10px}
 .prose p{color:var(--ink-2);font-size:14.5px;line-height:1.6}
 .prose a{color:var(--accent-ink);font-weight:600}
@@ -1009,8 +1010,8 @@ const meName=()=>SES&&SES.member?nameOf(SES.member):'';
 const pend=()=>ST.items.filter(i=>!i.done);
 const inList=pid=>ST.items.find(i=>!i.done&&i.pid===pid);
 const normCode=c=>(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-const ERR={cp_no_valido:'Escribe un código postal de 5 cifras',datos_no_validos:'Datos no válidos',casa_no_encontrada:'No existe ninguna casa con ese código',miembro_no_valido:'Primero elige quién eres en Familia',faltan_datos:'Rellena todos los campos',importe_no_valido:'Pon un importe mayor que 0',sin_sesion:'Tu sesión ha caducado. Vuelve a entrar.',falta_perfil:'Primero dinos cómo te llamas',nombre_no_valido:'El nombre no puede llevar # ni < >',cp_no_encontrado:'No encontramos ese código postal',id_no_valido:'Escribe el ID así: Laura #4821',id_no_encontrado:'No hay nadie con ese ID. Revisa el nombre y el número',ya_en_casa:'Esa persona ya está en tu casa'};
-const DEMO_LEER=new Set(['hh_state','hh_savings','hh_spend','hh_pantry_list','hh_watch_list','near_get','product_prices','compare_prices','casa_free_members','is_app_admin']);
+const ERR={cp_no_valido:'Escribe un código postal de 5 cifras',datos_no_validos:'Datos no válidos',casa_no_encontrada:'No existe ninguna casa con ese código',miembro_no_valido:'Primero elige quién eres en Familia',faltan_datos:'Rellena todos los campos',importe_no_valido:'Pon un importe mayor que 0',sin_sesion:'Tu sesión ha caducado. Vuelve a entrar.',falta_perfil:'Primero dinos cómo te llamas',nombre_no_valido:'El nombre no puede llevar # ni < >',cp_no_encontrado:'No encontramos ese código postal',id_no_valido:'Escribe el ID así: Laura #4821',id_no_encontrado:'No hay nadie con ese ID. Revisa el nombre y el número',ya_en_casa:'Esa persona ya está en tu casa',foto_no_valida:'No hemos podido usar esa foto. Prueba con otra (JPG o PNG)'};
+const DEMO_LEER=new Set(['hh_state','hh_savings','hh_spend','hh_pantry_list','hh_watch_list','near_get','product_prices','compare_prices','casa_free_members','is_app_admin','hh_photos']);
 async function call(fn,args){if(isDemo()&&!DEMO_LEER.has(fn)){demoNo();throw new Error('demo')}const {data,error}=await sb.rpc(fn,args);
   if(error){if((error.message||'').includes('demo_solo_lectura')){demoNo();throw error}const k=Object.keys(ERR).find(k=>(error.message||'').includes(k));
     if(k){toast(ERR[k]);if(k==='sin_sesion'){signOut();throw error}if(k==='casa_no_encontrada'&&!/join|hh_join/.test(fn)){SES=null;ST=EMPTY;saveSes();route()}else if(k==='miembro_no_valido'&&location.hash!=='#familia')location.hash='familia'}
@@ -1061,7 +1062,7 @@ async function refresh(){if(!SES)return;
   if(!ST.household){const c=cGet('st-'+SES.code);if(c){ST=c;update()}}
   if(OUT.length){await flush();if(OUT.length)return}
   try{const st=await call('hh_state',{p_code:SES.code});if(OUT.length)return;const js=JSON.stringify(st);if(js===STJ&&ST.household)return;STJ=js;ST=st;applyLive();saveST();loadLive();
-    if(SES.member&&!ST.members.some(m=>m.id===SES.member)){SES.member=null;saveSes()}update();ensureZone()}
+    if(SES.member&&!ST.members.some(m=>m.id===SES.member)){SES.member=null;saveSes()}update();ensureZone();loadPhotos()}
   catch(e){}}
 window.addEventListener('online',()=>{NETDOWN=false;syncUI();refresh()});
 window.addEventListener('offline',syncUI);
@@ -1750,18 +1751,30 @@ async function rCompare(force){const its=pend().filter(i=>i.pid||i.generic||i.ci
 /* ---------- Familia y gastos ---------- */
 const COLORS=['#3B7DD8','#2E9B6A','#D9601A','#8E5BD6','#C2416B','#2F8F9D'];
 const avc=n=>COLORS[Math.abs([...n].reduce((a,c)=>a+c.charCodeAt(0),0))%COLORS.length];
-const av=n=>h('span',{class:'avatar',style:'background:'+avc(n)},n[0].toUpperCase());
+// Fotos de perfil: PH = {id de la persona en la casa: foto}. Se piden aparte (hh_photos) solo cuando cambia la gente de la casa.
+let PH={},PHK='';const phOk=s=>typeof s==='string'&&/^(data:image\/(jpeg|webp|png);base64,|img\/demo\/[a-z0-9_-]+\.(jpg|webp)$)/.test(s)?s:null;
+const av=(n,id,ph)=>{const s=phOk(ph!==undefined?ph:PH[id]);return h('span',{class:'avatar',style:'background:'+avc(n)},s?h('img',{src:s,alt:'',decoding:'async'}):n[0].toUpperCase())};
+async function loadPhotos(force){if(!SES||!ST.members)return;const k=SES.code+'|'+ST.members.map(m=>m.id+(m.app?'1':'0')).join(',')+'|'+Math.floor(Date.now()/6e5);if(!force&&k===PHK)return;PHK=k;
+  if(!force){const c=cGet('ph-'+SES.code);if(c){PH=c;update()}}
+  try{const d=await call('hh_photos',{p_code:SES.code});PH=d&&typeof d==='object'?d:{};cSet('ph-'+SES.code,PH);update()}catch(e){if(!force)PHK=''}}
+// Recorta al centro, la deja en 256×256 y la pasa a JPEG (unos 10-25 KB)
+async function photoData(file){const url=URL.createObjectURL(file);try{const im=new Image();im.decoding='async';await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src=url});
+  const w=im.naturalWidth,hh=im.naturalHeight,m=Math.min(w,hh);if(!m)throw new Error('foto');const S=256,cv=document.createElement('canvas');cv.width=cv.height=S;const cx=cv.getContext('2d');
+  cx.fillStyle='#fff';cx.fillRect(0,0,S,S);cx.drawImage(im,(w-m)/2,(hh-m)/2,m,m,0,0,S,S);for(const q of [.82,.7,.55,.4]){const d=cv.toDataURL('image/jpeg',q);if(d.length<=58000)return d}throw new Error('foto')}finally{URL.revokeObjectURL(url)}}
+function pickPhoto(){const inp=h('input',{type:'file',accept:'image/*',style:'display:none'});document.body.append(inp);
+  inp.addEventListener('change',async()=>{const f=inp.files&&inp.files[0];inp.remove();if(!f)return;let d;try{d=await photoData(f)}catch(e){toast(ERR.foto_no_valida);return}
+    try{ME=await call('me_photo',{p_photo:d});rAcct();loadPhotos(true);toast('Foto guardada')}catch(e){}});inp.click()}
 const prettyCode=c=>(c||'').replace(/^(.{4})(.{4})$/,'$1-$2');
 function rFamily(){if(!ST.household||!SES)return;const me=SES.member,turn=ST.household.turn;
   const since=ST.household.settled_at?new Date(ST.household.settled_at).getTime():0;const H=ST.expenses.filter(x=>new Date(x.at).getTime()>since);
   const c=v=>Math.round(v*100);const totC=H.reduce((a,x)=>a+c(x.total),0),n=Math.max(ST.members.length,1),sh=Math.floor(totC/n),rem=totC-sh*n;
   const rows=ST.members.map((m,k)=>{const paid=H.filter(x=>x.who===m.id).reduce((a,x)=>a+c(x.total),0);return{m,paid:paid/100,diff:(paid-sh-(k<rem?1:0))/100}});
   $('#hhName').textContent=ST.household.name;$('#hhCode').textContent=prettyCode(ST.household.code);
-  $('#members').replaceChildren(...rows.map(r=>h('div',{class:'row'},av(r.m.name),h('div',{class:'grow'},h('span',{class:'t'},r.m.name,r.m.tag?h('span',{class:'tagn',style:'font-size:13px;margin-left:5px'},'#'+r.m.tag):null,r.m.id===me?enW(' (tú)',' (you)'):''),h('span',{class:'s'},(r.m.app===false&&!isDemo()?'Sin la app · ':'')+'Ha pagado '+fmt(r.paid)+' desde el último ajuste')),turn===r.m.id?h('span',{class:'tag tag-a'},'Compra esta semana'):null)));
-  $('#turn').replaceChildren(...ST.members.map(m=>h('button',{type:'button','aria-pressed':String(turn===m.id),onclick(){ST.household.turn=m.id;mut('hh_set_turn',{p_code:SES.code,p_member:m.id})}},av(m.name),m.name)));
+  $('#members').replaceChildren(...rows.map(r=>h('div',{class:'row'},av(r.m.name,r.m.id),h('div',{class:'grow'},h('span',{class:'t'},r.m.name,r.m.tag?h('span',{class:'tagn',style:'font-size:13px;margin-left:5px'},'#'+r.m.tag):null,r.m.id===me?enW(' (tú)',' (you)'):''),h('span',{class:'s'},(r.m.app===false&&!isDemo()?'Sin la app · ':'')+'Ha pagado '+fmt(r.paid)+' desde el último ajuste')),turn===r.m.id?h('span',{class:'tag tag-a'},'Compra esta semana'):null)));
+  $('#turn').replaceChildren(...ST.members.map(m=>h('button',{type:'button','aria-pressed':String(turn===m.id),onclick(){ST.household.turn=m.id;mut('hh_set_turn',{p_code:SES.code,p_member:m.id})}},av(m.name,m.id),m.name)));
   rAcct();rSpend().catch(()=>{});
   $('#bal').replaceChildren(...(totC?[h('div',{class:'row'},h('div',{class:'grow'},h('span',{class:'t'},'Gastado desde el último ajuste'),h('span',{class:'s'},'Toca a cada uno '+fmt(sh/100))),h('span',{class:'price num'},fmt(totC/100))),
-    ...rows.map(r=>h('div',{class:'row'},av(r.m.name),h('div',{class:'grow t'},r.m.name),Math.abs(r.diff)<0.01?h('span',{class:'tag tag-n'},'En paz'):r.diff>0?h('span',{class:'tag tag-g num'},'Le deben '+fmt(r.diff)):h('span',{class:'tag tag-a num'},'Debe '+fmt(-r.diff))))]:[h('div',{class:'empty'},'Cuentas al día: no hay nada pendiente.')]));
+    ...rows.map(r=>h('div',{class:'row'},av(r.m.name,r.m.id),h('div',{class:'grow t'},r.m.name),Math.abs(r.diff)<0.01?h('span',{class:'tag tag-n'},'En paz'):r.diff>0?h('span',{class:'tag tag-g num'},'Le deben '+fmt(r.diff)):h('span',{class:'tag tag-a num'},'Debe '+fmt(-r.diff))))]:[h('div',{class:'empty'},'Cuentas al día: no hay nada pendiente.')]));
   $('#hist').replaceChildren(...(ST.expenses.length?ST.expenses.slice(0,40).map(x=>h('div',{class:'row'},pic(x.img),h('div',{class:'grow'},h('span',{class:'t'},x.note||'Compra'),h('span',{class:'s'},(SES&&x.who===SES.member?'Pagaste tú':'Pagó '+nameOf(x.who))+(x.store?' · '+sName(x.store):'')+' · '+new Date(x.at).toLocaleDateString(LOC)+(new Date(x.at).getTime()<=since?' · saldado':''))),
       h('span',{class:'price num'},fmt(x.total)),h('button',{class:'x',type:'button','aria-label':'Borrar gasto '+(x.note||''),onclick(){ST.expenses=ST.expenses.filter(y=>y!==x);toast('Gasto borrado');if(typeof x.id==='string'&&x.id.startsWith('tmp')){unqueue(x.id);saveST();update();return}mut('hh_delete_expense',{p_code:SES.code,p_expense:x.id})}},ic('i-x')))):[h('div',{class:'empty'},'Aún no hay gastos. Se apuntan solos al marcar cosas como compradas, o con «Añadir gasto».')]));
 }
@@ -1961,12 +1974,14 @@ async function zoneFromOnb(){if(!SES)return;
 /* ---------- Tu cuenta (en Casa y gastos) ---------- */
 function rAcct(){const box=$('#acct');if(!box)return;const p=ME&&ME.profile;if(!p){box.replaceChildren();return}
   const hs=(ME.houses||[]);
-  box.replaceChildren(h('div',{class:'acct'},h('span',{class:'avatar',style:'background:'+avc(p.name)},p.name[0].toUpperCase()),
+  box.replaceChildren(h('div',{class:'acct'},av(p.name,null,p.photo||null),
     h('div',{class:'grow'},h('span',{class:'t',style:'display:block;font-weight:800;font-size:17px'},p.name,' ',h('span',{class:'tagn'},'#'+p.tag)),
       h('span',{class:'s'},'Tu ID para que te inviten: ',h('b',null,handleOf(p))),h('span',{class:'s',style:'display:block'},ME.email||'')),
     h('div',{class:'acct-actions'},
       h('button',{class:'btn btn-s btn-sm',type:'button',async onclick(){try{await navigator.clipboard.writeText(handleOf(p));toast('ID copiado: '+handleOf(p))}catch(e){toast('Tu ID: '+handleOf(p))}}},'Copiar mi ID'),
       h('button',{class:'btn btn-s btn-sm',type:'button',onclick(){sheetForm('Cambiar tu nombre',[h('label',{class:'field'},'Nombre',h('input',{name:'n',required:true,maxlength:30,value:p.name})),h('p',{class:'s',style:'margin:0'},'Si cambias el nombre, tu número también cambia.')],'Guardar',async fd=>{ME=await call('me_save',{p_name:String(fd.get('n')).trim(),p_cp:null});toast('Ahora eres '+handleOf(ME.profile));refresh()})}},'Cambiar nombre'),
+      h('button',{class:'btn btn-s btn-sm',type:'button',onclick:pickPhoto},p.photo?'Cambiar foto':'Poner foto'),
+      p.photo?h('button',{class:'btn btn-s btn-sm',type:'button',async onclick(){try{ME=await call('me_photo',{p_photo:null});rAcct();loadPhotos(true);toast('Foto quitada')}catch(e){}}},'Quitar foto'):null,
       h('button',{class:'btn btn-s btn-sm',type:'button',onclick(){startCoach()}},'Ver el tutorial'),
       h('button',{class:'btn btn-s btn-sm',type:'button',onclick(){sheetForm('Unirme a otra casa',[h('label',{class:'field'},'Código de la casa',h('input',{name:'c',required:true,maxlength:12,placeholder:'ABCD-1234',style:'text-transform:uppercase;letter-spacing:.08em'}))],'Unirme',async fd=>{const d=await call('casa_join',{p_code:normCode(fd.get('c')),p_member:null});await meLoad();toast('¡Ya estás dentro!');await enterHouse(d.code)})}},'Unirme a otra casa'),
       h('button',{class:'btn btn-s btn-sm btn-out',type:'button',onclick:signOut},ic('i-out'),'Cerrar sesión'))),
@@ -2141,7 +2156,7 @@ async function checkAdmin(){try{const {data}=await sb.rpc('is_app_admin');ADMIN=
 async function rAdmin(){if(!ADMIN){await checkAdmin();if(!ADMIN)return}
   sb.rpc('admin_overview').then(({data:d,error})=>{if(error||!d)return;const t=(k,v)=>h('div',{class:'tile'},h('span',{class:'k'},k),h('span',{class:'v num'},String(v)));
     $('#admTiles').replaceChildren(t('Cuentas',d.users+' (+'+d.users_7d+' esta semana)'),t('Casas',d.households),t('Casas activas (7 días)',d.active_7d),t('Productos en listas',d.items),t('Gastos apuntados',d.expenses),t('Despensa',d.pantry),t('Vigilados',d.watch),t('Avisos pendientes',d.reports_open));
-    $('#admUsers').replaceChildren(...(d.signups||[]).map(u=>h('div',{class:'row'},av(u.name),h('div',{class:'grow'},h('span',{class:'t'},u.name+' #'+u.tag),h('span',{class:'s'},fdate(u.at))))))});
+    $('#admUsers').replaceChildren(...(d.signups||[]).map(u=>h('div',{class:'row'},av(u.name,null,null),h('div',{class:'grow'},h('span',{class:'t'},u.name+' #'+u.tag),h('span',{class:'s'},fdate(u.at))))))});
   rAdmReports();
   sbC.rpc('c_store_stats').then(({data})=>{const D=data||{};$('#admStores').replaceChildren(...KSTORES.map(([id,n])=>({id,n,...(D[id]||{n:0})})).sort((a,b)=>b.n-a.n).map(x=>{const old=x.updated&&Date.now()-new Date(x.updated)>3*86400000;
     return h('div',{class:'row'},slogo(x.id),h('div',{class:'grow'},h('span',{class:'t'},kName(x.id)),h('span',{class:'s'+(old?' warn':'')},(x.updated?'Última lectura: '+fdate(x.updated):'Sin leer')+(old?' · lleva más de 3 días sin leerse':''))),h('div',{class:'rp'},h('span',{class:'t num'},pl(Number(x.n||0),'producto','productos')),h('span',{class:'s num'},pl(Number(x.offers||0),'oferta','ofertas'))))}))})}

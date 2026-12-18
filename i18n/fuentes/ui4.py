@@ -134,4 +134,11 @@ T = {
 'Marca blanca de cada súper': ('Marca blanca de cada súper', 'Super bakoitzeko marka zuria', 'Marca branca de cada súper', 'Own brand at each supermarket'),
 'Es una casa de ejemplo: aquí no se puede cambiar nada. Crea la tuya gratis para apuntar cosas.': ("És una casa d'exemple: aquí no es pot canviar res. Crea la teva gratis per apuntar coses.", 'Adibide-etxe bat da: hemen ezin da ezer aldatu. Sortu zurea doan gauzak idazteko.', 'É unha casa de exemplo: aquí non se pode cambiar nada. Crea a túa de balde para apuntar cousas.', 'This is an example household: nothing can be changed here. Create yours for free to add items.'),
 'Sin Marca · ': ('Sense marca · ', 'Markarik gabe · ', 'Sen marca · ', 'No brand · '),
+# Fotos de perfil (18/12/2026)
+'Poner foto': ('Posar foto', 'Argazkia jarri', 'Poñer foto', 'Add photo'),
+'Cambiar foto': ('Canviar la foto', 'Argazkia aldatu', 'Cambiar a foto', 'Change photo'),
+'Quitar foto': ('Treure la foto', 'Argazkia kendu', 'Quitar a foto', 'Remove photo'),
+'Foto guardada': ('Foto desada', 'Argazkia gordeta', 'Foto gardada', 'Photo saved'),
+'Foto quitada': ('Foto treta', 'Argazkia kenduta', 'Foto quitada', 'Photo removed'),
+'No hemos podido usar esa foto. Prueba con otra (JPG o PNG)': ("No hem pogut fer servir aquesta foto. Prova'n una altra (JPG o PNG)", 'Ezin izan dugu argazki hori erabili. Probatu beste batekin (JPG edo PNG)', 'Non puidemos usar esa foto. Proba con outra (JPG ou PNG)', "We couldn't use that photo. Try another one (JPG or PNG)"),
 }

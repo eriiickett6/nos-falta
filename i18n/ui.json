@@ -4313,6 +4313,42 @@
 "Sen marca · ",
 "No brand · "
 ],
+"Poner foto": [
+"Posar foto",
+"Argazkia jarri",
+"Poñer foto",
+"Add photo"
+],
+"Cambiar foto": [
+"Canviar la foto",
+"Argazkia aldatu",
+"Cambiar a foto",
+"Change photo"
+],
+"Quitar foto": [
+"Treure la foto",
+"Argazkia kendu",
+"Quitar a foto",
+"Remove photo"
+],
+"Foto guardada": [
+"Foto desada",
+"Argazkia gordeta",
+"Foto gardada",
+"Photo saved"
+],
+"Foto quitada": [
+"Foto treta",
+"Argazkia kenduta",
+"Foto quitada",
+"Photo removed"
+],
+"No hemos podido usar esa foto. Prueba con otra (JPG o PNG)": [
+"No hem pogut fer servir aquesta foto. Prova'n una altra (JPG o PNG)",
+"Ezin izan dugu argazki hori erabili. Probatu beste batekin (JPG edo PNG)",
+"Non puidemos usar esa foto. Proba con outra (JPG ou PNG)",
+"We couldn't use that photo. Try another one (JPG or PNG)"
+],
 "Fruta y verdura": [
 "Fruita i verdura",
 "Fruta eta barazkiak",
