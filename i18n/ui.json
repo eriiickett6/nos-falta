@@ -4349,6 +4349,504 @@
 "Non puidemos usar esa foto. Proba con outra (JPG ou PNG)",
 "We couldn't use that photo. Try another one (JPG or PNG)"
 ],
+"Cupones exclusivos": [
+"Cupons exclusius",
+"Kupoi esklusiboak",
+"Cupóns exclusivos",
+"Exclusive coupons"
+],
+"Descuentos de los súpers solo para Plus, sobre lo que ya tienes en tu lista.": [
+"Descomptes dels súpers només per a Plus, sobre el que ja tens a la llista.",
+"Superren deskontuak Plus-entzat bakarrik, zure zerrendan duzunaren gainean.",
+"Descontos dos súpers só para Plus, sobre o que xa tes na túa lista.",
+"Supermarket discounts just for Plus, on what is already on your list."
+],
+"Avisos al momento": [
+"Avisos a l'instant",
+"Berehalako abisuak",
+"Avisos ao momento",
+"Instant alerts"
+],
+"Notificación cuando baja algo que vigiláis, cuando alguien apunta algo mientras compras o cuando te toca comprar.": [
+"Notificació quan baixa una cosa que vigileu, quan algú apunta alguna cosa mentre compres o quan et toca comprar.",
+"Jakinarazpena zaintzen duzuen zerbait merkatzen denean, norbaitek zerbait idazten duenean erosten ari zarela edo erostea tokatzen zaizunean.",
+"Notificación cando baixa algo que vixiades, cando alguén apunta algo mentres mercas ou cando che toca mercar.",
+"A notification when something you're watching drops in price, when someone adds something while you shop, or when it's your turn to shop."
+],
+"Escanea el ticket": [
+"Escaneja el tiquet",
+"Eskaneatu tiketa",
+"Escanea o tíquet",
+"Scan the receipt"
+],
+"Haz una foto del ticket: el gasto se apunta solo y los precios se actualizan.": [
+"Fes una foto del tiquet: la despesa s'apunta sola i els preus s'actualitzan.",
+"Atera tiketari argazki bat: gastua bakarrik idazten da eta prezioak eguneratzen dira.",
+"Fai unha foto do tíquet: o gasto apúntase só e os prezos actualízanse.",
+"Take a photo of the receipt: the expense is added automatically and prices are updated."
+],
+"Presupuesto mensual": [
+"Pressupost mensual",
+"Hileko aurrekontua",
+"Orzamento mensual",
+"Monthly budget"
+],
+"Poned un límite al mes y os avisamos antes de pasaros, con el gasto de cada mes en gráficos.": [
+"Poseu un límit al mes i us avisem abans de passar-vos-hi, amb la despesa de cada mes en gràfics.",
+"Jarri hileko muga bat eta gainditu aurretik abisatuko dizuegu, hilabete bakoitzeko gastua grafikoetan.",
+"Poñede un límite ao mes e avisámosvos antes de pasarvos, co gasto de cada mes en gráficos.",
+"Set a monthly limit and we'll warn you before you go over, with each month's spending in charts."
+],
+"Lista por pasillos": [
+"Llista per passadissos",
+"Zerrenda korridoreka",
+"Lista por corredores",
+"List by aisle"
+],
+"La lista ordenada según los pasillos de tu súper, para no dar vueltas.": [
+"La llista ordenada segons els passadissos del teu súper, per no donar voltes.",
+"Zerrenda zure superreko korridoreen arabera ordenatuta, bueltaka ez ibiltzeko.",
+"A lista ordenada segundo os corredores do teu súper, para non dar voltas.",
+"Your list sorted by the aisles of your supermarket, so you don't walk in circles."
+],
+"Gastos de viajes y cenas": [
+"Despeses de viatges i sopars",
+"Bidaia eta afarien gastuak",
+"Gastos de viaxes e ceas",
+"Trip and dinner expenses"
+],
+"Reparte la gasolina, el apartamento o la cuenta del restaurante, no solo la compra de casa.": [
+"Reparteix la gasolina, l'apartament o el compte del restaurant, no només la compra de casa.",
+"Banatu gasolina, apartamentua edo jatetxeko kontua, ez bakarrik etxeko erosketa.",
+"Reparte a gasolina, o apartamento ou a conta do restaurante, non só a compra da casa.",
+"Split the petrol, the apartment or the restaurant bill, not just the household shopping."
+],
+"Sin productos destacados": [
+"Sense productes destacats",
+"Produktu nabarmendurik gabe",
+"Sen produtos destacados",
+"No featured products"
+],
+"Las búsquedas solo por precio, sin productos patrocinados.": [
+"Les cerques només per preu, sense productes patrocinats.",
+"Bilaketak prezioaren arabera bakarrik, produktu babesturik gabe.",
+"As buscas só por prezo, sen produtos patrocinados.",
+"Searches sorted by price only, with no sponsored products."
+],
+"Lista compartida al momento": [
+"Llista compartida a l'instant",
+"Berehala partekatutako zerrenda",
+"Lista compartida ao momento",
+"Instantly shared list"
+],
+"Comparador de precios de todos los súpers": [
+"Comparador de preus de tots els súpers",
+"Super guztien prezio-konparatzailea",
+"Comparador de prezos de todos os súpers",
+"Price comparison across all supermarkets"
+],
+"Cuentas y gastos de la casa": [
+"Comptes i despeses de casa",
+"Etxeko kontuak eta gastuak",
+"Contas e gastos da casa",
+"Household accounts and expenses"
+],
+"Modo fácil para personas mayores": [
+"Mode fàcil per a gent gran",
+"Modu erraza adinekoentzat",
+"Modo doado para persoas maiores",
+"Easy mode for older people"
+],
+"Sin anuncios en la lista": [
+"Sense anuncis a la llista",
+"Iragarkirik gabe zerrendan",
+"Sen anuncios na lista",
+"No ads on the list"
+],
+"Este mes habéis ahorrado ": [
+"Aquest mes heu estalviat ",
+"Hilabete honetan aurreztu duzue: ",
+"Este mes aforrastes ",
+"This month you have saved "
+],
+": Plus se ha pagado solo ": [
+": Plus s'ha pagat sol ",
+": Plus bere kabuz ordaindu da ",
+": Plus pagouse só ",
+": Plus has paid for itself "
+],
+": Plus se pagaría solo ": [
+": Plus es pagaria sol ",
+": Plus bere kabuz ordainduko litzateke ",
+": Plus pagaríase só ",
+": Plus would pay for itself "
+],
+" veces": [
+" vegades",
+" aldiz",
+" veces",
+" times"
+],
+"Este mes lleváis ": [
+"Aquest mes porteu ",
+"Hilabete honetan daramazue: ",
+"Este mes levades ",
+"This month you have "
+],
+" ahorrados de los ": [
+" estalviats dels ",
+" aurreztuta, hauetatik: ",
+" aforrados dos ",
+" saved out of the "
+],
+" que cuesta Plus": [
+" que costa Plus",
+" (Plus-en prezioa)",
+" que custa Plus",
+" that Plus costs"
+],
+"Ahorrado este mes": [
+"Estalviat aquest mes",
+"Hilabete honetan aurreztua",
+"Aforrado este mes",
+"Saved this month"
+],
+" / mes": [
+" / mes",
+" / hilabete",
+" / mes",
+" / month"
+],
+"Próximamente": [
+"Properament",
+"Laster",
+"Proximamente",
+"Coming soon"
+],
+"Una sola suscripción para toda la casa.": [
+"Una sola subscripció per a tota la casa.",
+"Harpidetza bakarra etxe osoarentzat.",
+"Unha soa subscrición para toda a casa.",
+"One subscription for the whole household."
+],
+" al mes": [
+" al mes",
+" hilean",
+" ao mes",
+" a month"
+],
+" · o ": [
+" · o ",
+" · edo ",
+" · ou ",
+" · or "
+],
+" al año": [
+" a l'any",
+" urtean",
+" ao ano",
+" a year"
+],
+"Cuando marquéis compras como hechas, aquí veréis cuánto os ahorra la app frente a lo que cuesta Plus.": [
+"Quan marqueu compres com a fetes, aquí veureu quant us estalvia l'app comparat amb el que costa Plus.",
+"Erosketak egindakotzat markatzean, hemen ikusiko duzue aplikazioak zenbat aurrezten dizuen Plus-en prezioarekin alderatuta.",
+"Cando marquedes compras como feitas, aquí veredes canto vos aforra a app fronte ao que custa Plus.",
+"When you mark items as bought, you'll see here how much the app saves you compared with what Plus costs."
+],
+"Qué incluye Plus": [
+"Què inclou Plus",
+"Zer dakar Plus-ek",
+"Que inclúe Plus",
+"What's in Plus"
+],
+"Pronto": [
+"Aviat",
+"Laster",
+"Pronto",
+"Soon"
+],
+"Siempre gratis": [
+"Sempre gratis",
+"Beti doan",
+"Sempre de balde",
+"Always free"
+],
+"Hacerme Plus": [
+"Fer-me Plus",
+"Plus egin",
+"Facerme Plus",
+"Get Plus"
+],
+"✓ Te lo enseñaremos aquí en cuanto salga": [
+"✓ T'ho ensenyarem aquí tan bon punt surti",
+"✓ Hemen erakutsiko dizugu ateratzen denean",
+"✓ Ensinarémolo aquí en canto saia",
+"✓ We'll show it here as soon as it's out"
+],
+"Avisadme cuando salga": [
+"Aviseu-me quan surti",
+"Abisatu ateratzen denean",
+"Avisádeme cando saia",
+"Let me know when it's out"
+],
+"Plus todavía no existe y no se cobra nada: el precio y lo que incluye pueden cambiar. Todo lo que ya hace la app sigue siendo gratis.": [
+"Plus encara no existeix i no es cobra res: el preu i el que inclou poden canviar. Tot el que ja fa l'app continua sent gratis.",
+"Plus oraindik ez dago eta ez da ezer kobratzen: prezioa eta dakarrena alda daitezke. Aplikazioak orain egiten duen guztia doakoa da oraindik.",
+"Plus aínda non existe e non se cobra nada: o prezo e o que inclúe poden cambiar. Todo o que xa fai a app segue sendo de balde.",
+"Plus doesn't exist yet and nothing is charged: the price and what it includes may change. Everything the app already does stays free."
+],
+"Elegir este para «": [
+"Triar aquest per a «",
+"Hau aukeratu honetarako: «",
+"Escoller este para «",
+"Choose this for «"
+],
+"Elegido: ": [
+"Triat: ",
+"Aukeratua: ",
+"Escollido: ",
+"Chosen: "
+],
+"Elegir producto": [
+"Triar producte",
+"Produktua aukeratu",
+"Escoller produto",
+"Choose product"
+],
+"Para «": [
+"Per a «",
+"Honetarako: «",
+"Para «",
+"For «"
+],
+" · lo pidió ": [
+" · ho va demanar ",
+" · nork eskatu zuen: ",
+" · pediuno ",
+" · asked for by "
+],
+"Ver cuál sale más barato": [
+"Veure quin surt més barat",
+"Ikusi zein den merkeena",
+"Ver cal sae máis barato",
+"See which is cheapest"
+],
+"No hemos encontrado nada parecido. Búscalo en el Catálogo y añádelo; luego quita «": [
+"No hem trobat res de semblant. Busca-ho al Catàleg i afegeix-ho; després treu «",
+"Ez dugu antzekorik aurkitu. Bilatu Katalogoan eta gehitu; gero kendu «",
+"Non atopamos nada parecido. Búscao no Catálogo e engádeo; despois quita «",
+"We couldn't find anything similar. Look it up in the Catalogue and add it; then remove «"
+],
+"» de la lista.": [
+"» de la llista.",
+"» zerrendatik.",
+"» da lista.",
+"» from the list."
+],
+" · toca para elegir cuál": [
+" · toca per triar quin",
+" · ukitu zein aukeratzeko",
+" · toca para escoller cal",
+" · tap to choose which"
+],
+"Modo fácil": [
+"Mode fàcil",
+"Modu erraza",
+"Modo doado",
+"Easy mode"
+],
+"Modo fácil (personas mayores)": [
+"Mode fàcil (gent gran)",
+"Modu erraza (adinekoak)",
+"Modo doado (persoas maiores)",
+"Easy mode (older people)"
+],
+"Pensado para abuelos y abuelas: letra grande, botones grandes y sin precios. Tocan lo que les falta (leche, papel higiénico…) y vosotros, desde vuestra lista, elegís el producto exacto y les hacéis la compra.": [
+"Pensat per a avis i àvies: lletra gran, botons grans i sense preus. Toquen el que els falta (llet, paper higiènic…) i vosaltres, des de la vostra llista, trieu el producte exacte i els feu la compra.",
+"Aiton-amonentzat pentsatua: letra handia, botoi handiak eta preziorik gabe. Falta zaiena ukitzen dute (esnea, komuneko papera…) eta zuek, zuen zerrendatik, produktu zehatza aukeratu eta erosketa egiten diezue.",
+"Pensado para avós e avoas: letra grande, botóns grandes e sen prezos. Tocan o que lles falta (leite, papel hixiénico…) e vós, desde a vosa lista, escollades o produto exacto e facédeslles a compra.",
+"Designed for grandparents: big text, big buttons and no prices. They tap what they need (milk, toilet paper…) and you choose the exact product from your list and do their shopping."
+],
+"Se activa solo en este móvil. Para salir, abajo del todo: «Salir del modo fácil».": [
+"S'activa només en aquest mòbil. Per sortir, a baix de tot: «Sortir del mode fàcil».",
+"Mugikor honetan bakarrik aktibatzen da. Irteteko, behean-behean: «Modu errazetik irten».",
+"Actívase só neste móbil. Para saír, abaixo de todo: «Saír do modo doado».",
+"It's only turned on on this phone. To leave, at the very bottom: «Leave easy mode»."
+],
+"Activar en este móvil": [
+"Activar en aquest mòbil",
+"Aktibatu mugikor honetan",
+"Activar neste móbil",
+"Turn on on this phone"
+],
+"Toca lo que te falta. Tu familia lo verá en su móvil y te hará la compra.": [
+"Toca el que et falta. La teva família ho veurà al mòbil i et farà la compra.",
+"Ukitu falta zaizuna. Zure familiak mugikorrean ikusiko du eta erosketa egingo dizu.",
+"Toca o que che falta. A túa familia verao no seu móbil e farache a compra.",
+"Tap what you need. Your family will see it on their phone and do the shopping for you."
+],
+"Apuntar ": [
+"Apuntar ",
+"Idatzi: ",
+"Apuntar ",
+"Add "
+],
+"Apuntar": [
+"Apuntar",
+"Idatzi",
+"Apuntar",
+"Add"
+],
+"Te escucho… di lo que falta": [
+"T'escolto… digues què falta",
+"Entzuten zaitut… esan zer falta den",
+"Escóitote… di o que falta",
+"I'm listening… say what you need"
+],
+"Decirlo en voz alta": [
+"Dir-ho en veu alta",
+"Ozen esan",
+"Dicilo en voz alta",
+"Say it out loud"
+],
+"¿Qué te falta?": [
+"Què et falta?",
+"Zer falta zaizu?",
+"Que che falta?",
+"What do you need?"
+],
+"Escríbelo": [
+"Escriu-ho",
+"Idatzi",
+"Escríbeo",
+"Type it"
+],
+"Por ejemplo: sal": [
+"Per exemple: sal",
+"Adibidez: gatza",
+"Por exemplo: sal",
+"For example: salt"
+],
+"Escribir otra cosa": [
+"Escriure una altra cosa",
+"Beste zerbait idatzi",
+"Escribir outra cousa",
+"Type something else"
+],
+"Lo que falta en casa": [
+"El que falta a casa",
+"Etxean falta dena",
+"O que falta na casa",
+"What's needed at home"
+],
+"Lo pediste tú": [
+"Ho vas demanar tu",
+"Zuk eskatu zenuen",
+"Pedíchelo ti",
+"You asked for it"
+],
+"Quitar": [
+"Treure",
+"Kendu",
+"Quitar",
+"Remove"
+],
+"Quitado": [
+"Tret",
+"Kenduta",
+"Quitado",
+"Removed"
+],
+"No falta nada. ¡Todo en orden!": [
+"No falta res. Tot en ordre!",
+"Ez da ezer falta. Dena ondo!",
+"Non falta nada. Todo en orde!",
+"Nothing needed. All sorted!"
+],
+"¿Salir del modo fácil? Verás la app normal, con precios y menús.": [
+"Sortir del mode fàcil? Veuràs l'app normal, amb preus i menús.",
+"Modu errazetik irten? Aplikazio arrunta ikusiko duzu, prezioekin eta menuekin.",
+"Saír do modo doado? Verás a app normal, con prezos e menús.",
+"Leave easy mode? You'll see the normal app, with prices and menus."
+],
+"Salir del modo fácil": [
+"Sortir del mode fàcil",
+"Modu errazetik irten",
+"Saír do modo doado",
+"Leave easy mode"
+],
+"Pan": [
+"Pa",
+"Ogia",
+"Pan",
+"Bread"
+],
+"Verdura": [
+"Verdura",
+"Barazkiak",
+"Verdura",
+"Vegetables"
+],
+"Patatas": [
+"Patates",
+"Patatak",
+"Patacas",
+"Potatoes"
+],
+"Tomates": [
+"Tomàquets",
+"Tomateak",
+"Tomates",
+"Tomatoes"
+],
+"Pollo": [
+"Pollastre",
+"Oilaskoa",
+"Polo",
+"Chicken"
+],
+"Queso": [
+"Formatge",
+"Gazta",
+"Queixo",
+"Cheese"
+],
+"Aceite": [
+"Oli",
+"Olioa",
+"Aceite",
+"Oil"
+],
+"Papel higiénico": [
+"Paper higiènic",
+"Komuneko papera",
+"Papel hixiénico",
+"Toilet paper"
+],
+"Detergente": [
+"Detergent",
+"Garbigarria",
+"Deterxente",
+"Laundry detergent"
+],
+"Gel de ducha": [
+"Gel de dutxa",
+"Dutxako gela",
+"Xel de ducha",
+"Shower gel"
+],
+"Pasta de dientes": [
+"Pasta de dents",
+"Hortzetako pasta",
+"Pasta de dentes",
+"Toothpaste"
+],
+"Pañuelos": [
+"Mocadors",
+"Musuzapiak",
+"Panos",
+"Tissues"
+],
 "Fruta y verdura": [
 "Fruita i verdura",
 "Fruta eta barazkiak",

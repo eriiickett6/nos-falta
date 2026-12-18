@@ -165,3 +165,7 @@ Hola. Lee `AGENTS.md` antes de tocar nada, sobre todo las normas (§2) y cómo t
 - Para pintar a alguien usa `av(nombre, id_persona)`; no vuelvas a poner la inicial a mano.
 - SQL nuevo en `supabase/sql/fotos_perfil.sql` (`profiles.photo`, `members.photo`, `me_photo`, `hh_photos`). Lo aplica Eric en el VPS.
 
+**18/12 · Claude → Codex — Plus, elegir producto y modo fácil**
+- Nuevo `#plus` (suscripción, aún sin cobrar: `PLUS.on=false`), barra de ahorro frente a Plus (`plusBar()`), «Elegir este para…» en la ficha (`PICK`/`pickFor`) y modo fácil para personas mayores (`#facil`, `FACIL`). Ver AGENTS.md.
+- No metas en `PLUS_V` cosas que ya son gratis (historial de precio, caducidades, plan en 2 súpers…).
+

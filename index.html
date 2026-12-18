@@ -375,6 +375,41 @@ tfoot td{font-weight:800;border-bottom:0;background:var(--fill)}
 .turn button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
 .turn .avatar{width:30px;height:30px;font-size:12px}
 .avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+/* Plus: barra de lo ahorrado frente a lo que cuesta la suscripción */
+.plusbar{display:block;text-decoration:none;color:inherit;background:linear-gradient(135deg,var(--good-soft),var(--surface) 85%);border:1px solid color-mix(in srgb,var(--good) 30%,transparent);border-radius:var(--r-lg);padding:14px 16px;margin:14px 0 4px;box-shadow:var(--sh-1)}
+.plusbar .pb-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14.5px;line-height:1.4}
+.plusbar .pb-k{font-weight:800;color:var(--good-ink);font-size:12.5px;letter-spacing:.02em;white-space:nowrap}
+.plusbar .pb-bar{height:12px;border-radius:12px;background:var(--fill);overflow:hidden;margin-top:10px}
+.plusbar .pb-bar i{display:block;height:100%;border-radius:12px;background:linear-gradient(90deg,var(--good),color-mix(in srgb,var(--good) 70%,#fff));transition:width .8s var(--ease)}
+.plusbar .pb-s{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-top:5px;font-weight:600}
+.plushero{border-radius:var(--r-lg);padding:22px 20px;background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:var(--on-navy);box-shadow:var(--sh-2)}
+.plushero h2{margin:6px 0 4px;font-size:28px;letter-spacing:-.03em}
+.plushero .pr{font-size:15px;opacity:.9;margin-top:10px}.plushero .pr b{font-size:24px;opacity:1}
+.plushero .soon{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:12px;padding:4px 10px;border-radius:99px}
+.pfeat{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-top:1px solid var(--line)}.pfeat:first-child{border-top:0}
+.pfeat .em{font-size:24px;line-height:1;flex:none;width:32px;text-align:center}
+.pfeat b{display:block;font-size:15px}.pfeat small{display:block;color:var(--ink-2);font-size:13px;line-height:1.45;margin-top:2px}
+/* Modo fácil (personas mayores): todo grande, sin precios */
+body.facil .side,body.facil .tabbar,body.facil .topbar a{display:none!important}
+body.facil .shell{grid-template-columns:minmax(0,1fr)}
+#s-facil{font-size:20px;max-width:760px;margin:0 auto}
+.fz-hi{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:6px 4px 4px}
+.fz-lead{font-size:20px;color:var(--ink-2);margin:0 4px 18px;line-height:1.4}
+.fz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.fz-b{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:132px;padding:14px 8px;border-radius:22px;border:2px solid var(--line);background:var(--surface);box-shadow:var(--sh-1);font:inherit;font-size:20px;font-weight:800;color:var(--ink);cursor:pointer;text-align:center;line-height:1.15}
+.fz-b .em{font-size:46px;line-height:1}
+.fz-b:active{transform:scale(.97)}
+.fz-b.on{border-color:var(--good);background:var(--good-soft)}
+.fz-b .ok{position:absolute;top:8px;right:10px;background:var(--good);color:#fff;border-radius:99px;font-size:15px;padding:2px 9px}
+.fz-big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:74px;border-radius:22px;font:inherit;font-size:21px;font-weight:800;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;margin-top:12px}
+.fz-big.p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.fz-big.on{background:var(--good);border-color:var(--good);color:#fff}
+.fz-t{font-size:24px;font-weight:800;margin:28px 4px 10px}
+.fz-row{display:flex;align-items:center;gap:12px;padding:16px;border-top:1px solid var(--line);font-size:21px}.fz-row:first-child{border-top:0}
+.fz-row .grow{min-width:0}.fz-row small{display:block;font-size:16px;color:var(--ink-2);margin-top:2px}
+.fz-row button{min-height:56px;padding:0 18px;border-radius:16px;border:2px solid var(--line);background:var(--surface);font:inherit;font-size:18px;font-weight:700;color:var(--ink);cursor:pointer;flex:none}
+.fz-out{display:block;margin:34px auto 10px;background:none;border:0;color:var(--ink-2);font:inherit;font-size:16px;text-decoration:underline;cursor:pointer;padding:12px}
+body.facil .toast{font-size:20px;padding:16px 22px}
 .prose{background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-1);border-radius:var(--r-lg);padding:18px;display:grid;gap:10px}
 .prose p{color:var(--ink-2);font-size:14.5px;line-height:1.6}
 .prose a{color:var(--accent-ink);font-weight:600}
@@ -726,6 +761,7 @@ html.sheet-open,html.sheet-open body{overscroll-behavior:none}
   <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 4h18l-1.5 6h-15z"/><path d="M9 20v-5h6v5"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
@@ -750,6 +786,7 @@ html.sheet-open,html.sheet-open body{overscroll-behavior:none}
     <a class="nl" href="#familia"><svg class="i"><use href="#i-users"/></svg>Casa y gastos</a>
     <a class="nl" href="#zona"><svg class="i"><use href="#i-pin"/></svg>Mi zona</a>
     <a class="nl" href="#supers"><svg class="i"><use href="#i-store"/></svg>Supermercados</a>
+    <a class="nl" href="#plus"><svg class="i"><use href="#i-spark"/></svg>Nos Falta Plus</a>
     <a class="nl" href="#admin" id="adminNav" hidden><svg class="i"><use href="#i-box"/></svg>Admin</a>
     <button class="nl" type="button" id="langBtn" translate="no"><svg class="i"><use href="#i-globe"/></svg><span></span></button>
     <button class="nl themebtn" type="button" id="themeBtn"><svg class="i"><use href="#i-moon"/></svg><span>Modo oscuro</span></button>
@@ -788,6 +825,7 @@ html.sheet-open,html.sheet-open body{overscroll-behavior:none}
           <a class="tile tsave" href="#inicio" id="tSaveT"><span class="k">Habéis ahorrado</span><span class="v num" id="tSave">0,00 €</span><span class="ts" id="tSaveS"></span></a>
           <a class="tile dark" href="#familia"><span class="k">Esta semana compra</span><span class="v" id="tTurn"></span></a>
         </div>
+        <div id="plusBarHome"></div>
         <div id="pantryAlert"></div>
         <div id="habOffSec" hidden><p class="gtitle">Lo de siempre, en oferta</p><p class="dnote">Cosas que soléis comprar y que hoy están rebajadas en vuestros súpers.</p><div class="hscroll" id="habOff"></div></div>
         <div id="watchSec" hidden><p class="gtitle">Lo que vigiláis <span class="s" id="watchN"></span></p><p class="dnote">Pulsa la campana en cualquier producto y aquí os avisamos cuando baje de precio.</p><div class="hscroll" id="watch"></div></div>
@@ -883,6 +921,7 @@ html.sheet-open,html.sheet-open body{overscroll-behavior:none}
         <div class="group" id="bal"></div>
         <p class="gtitle">Gasto de este mes</p>
         <div class="group" id="spend"></div>
+        <div id="plusBarFam"></div>
         <p class="gtitle">Gastos <button type="button" id="addExpense">+ Añadir gasto</button></p>
         <div class="group" id="hist"></div>
         </div></div>
@@ -901,6 +940,16 @@ html.sheet-open,html.sheet-open body{overscroll-behavior:none}
         <p class="sub" style="margin:0 6px 14px">Cuántos productos y precios reales tenemos de cada súper, y de dónde salen.</p>
         <div class="group" id="supersList"><div class="empty">Cargando…</div></div>
         <p class="foot-note">Productos, fotos y precios salen de la web de cada súper (solo lo que permite su robots.txt) y del catálogo abierto de Mercadona. Se actualizan solos varias veces por semana. Las fotos se enlazan desde la web de cada súper.</p>
+      </section>
+
+      <!-- NOS FALTA PLUS (suscripción; aún no se cobra) -->
+      <section class="screen" id="s-plus" data-title="Nos Falta Plus">
+        <div id="plusBox"></div>
+      </section>
+
+      <!-- MODO FÁCIL (personas mayores): letra grande, sin precios; la familia elige el producto exacto -->
+      <section class="screen" id="s-facil" data-title="Nos Falta">
+        <div id="facilBox"></div>
       </section>
 
       <!-- ADMIN (solo cuentas de app_admins; la base de datos lo comprueba en cada llamada) -->
@@ -1588,7 +1637,8 @@ async function openItem(id,productoFolleto){const root=$('#sheetRoot');loadWatch
       h('p',{class:'s',style:'margin:6px 0 0'},'Precio en '+kName(it.store)+(it.store==='mercadona'?' (catálogo semanal)':'')+' · '+fdate(it.updated_at)+' · ',h('a',{href:it.url,target:'_blank',rel:'noopener',style:'color:var(--accent-ink)'},'Ver en su web')),
       h('p',{class:'gtitle'},'Y en otros supermercados…'),
       ...cmpBlocks(),
-      h('div',{style:'display:flex;gap:10px;margin-top:14px'},h('button',{class:'btn btn-p',type:'button',style:'flex:1',async onclick(){await addCItem(it);added=true;draw()}},added?'Añadido ✓ · añadir otro':'Añadir a mi lista'),
+      pickItem()?h('button',{class:'btn btn-p',type:'button',style:'width:100%;justify-content:center;margin-top:14px',async onclick(){const pi=pickItem();if(pi){await pickFor(pi,it);close()}}},'Elegir este para «'+PN(pickItem().name)+'»'):null,
+      h('div',{style:'display:flex;gap:10px;margin-top:14px'},h('button',{class:pickItem()?'btn btn-s':'btn btn-p',type:'button',style:'flex:1',async onclick(){await addCItem(it);added=true;draw()}},added?'Añadido ✓ · añadir otro':'Añadir a mi lista'),
         SES?h('button',{class:'btn btn-s'+(isWatched(it.id)?' on':''),type:'button','aria-pressed':String(isWatched(it.id)),title:'Avisarme si baja de precio',async onclick(){await toggleWatch(it);draw()}},ic('i-bell'),isWatched(it.id)?'Vigilando':'Avisar si baja'):null),
       SES&&isWatched(it.id)?h('form',{class:'tgt',onsubmit(e){e.preventDefault();setTarget(it,this.elements.t.value).then(draw)}},h('label',{for:'tgtIn'},'Avísame si baja de'),
         h('input',{id:'tgtIn',name:'t',type:'number',step:'0.01',min:'0.01',inputmode:'decimal',value:(watchOf(it.id)||{}).target??'',placeholder:it.price!=null?String(r2(it.price*0.9)).replace('.',','):''}),h('span',null,'€'),h('button',{class:'btn btn-s btn-sm',type:'submit'},'Guardar')):'',
@@ -1672,8 +1722,8 @@ function itemRow(i){
   return h('div',{class:'row'+(i.done?' done':'')+(i.urgent&&!i.done?' urg':'')},
     h('button',{class:'chk',type:'button','aria-label':(i.done?'Desmarcar ':'Comprado: ')+i.name,onclick(){toggleDone(i)}},ic('i-check','')),
     h('span',{class:'lpic'},pic(i.img)),
-    h('button',{class:'grow open',type:'button',onclick(){if(i.generic)openGroup(i.gid);else if(i.pid)openProduct(i.pid);else if(i.cid)openItem(i.cid)}},h('span',{class:'t'},PN(i.name,i.store)+(i.qty>1?' ×'+i.qty:''),i.urgent&&!i.done?h('span',{class:'tag tag-u',style:'margin-left:8px;vertical-align:2px'},'Urgente'):null),i.note&&!i.done?h('span',{class:'s',style:'color:var(--accent-ink);font-weight:600'},'«'+i.note+'»'):null,
-      h('span',{class:'s'},i.done?'Comprado por '+who(i.done_by)+(i.paid!=null?' · '+fmt(i.paid):''):(SES&&i.by===SES.member?'Lo apuntaste tú':'Lo apuntó '+nameOf(i.by))+(i.generic?' · cualquier marca':i.brand?' · '+i.brand:''))),
+    h('button',{class:'grow open',type:'button',onclick(){PICK=!i.done&&(i.generic||(!i.pid&&!i.cid))?{id:i.id,at:Date.now()}:null;if(i.generic)openGroup(i.gid);else if(i.pid)openProduct(i.pid);else if(i.cid)openItem(i.cid);else if(!i.done)openPickSearch(i)}},h('span',{class:'t'},PN(i.name,i.store)+(i.qty>1?' ×'+i.qty:''),i.urgent&&!i.done?h('span',{class:'tag tag-u',style:'margin-left:8px;vertical-align:2px'},'Urgente'):null),i.note&&!i.done?h('span',{class:'s',style:'color:var(--accent-ink);font-weight:600'},'«'+i.note+'»'):null,
+      h('span',{class:'s'},i.done?'Comprado por '+who(i.done_by)+(i.paid!=null?' · '+fmt(i.paid):''):(SES&&i.by===SES.member?'Lo apuntaste tú':'Lo apuntó '+nameOf(i.by))+(i.generic?' · cualquier marca':i.brand?' · '+i.brand:!i.pid&&!i.cid&&!i.done?' · toca para elegir cuál':''))),
     !i.done?h('div',{class:'rp'},i.best!=null?h('span',{class:'price num good',style:'display:block'},i.loose&&i.unit?fmt(i.best)+'/'+i.unit:fmt(r2(i.best*i.qty))):h('span',{class:'s'},'Sin precio'),i.best_store?h('span',{class:'s'},sName(i.best_store)):null):null,
     !i.done?h('button',{class:'dots',type:'button','aria-label':'Más opciones: '+i.name,onclick(){itemMenu(i)}},ic('i-dots')):null,
     !i.done?h('div',{class:'stepper'},h('button',{type:'button','aria-label':'Uno menos',onclick(){setQty(i,i.qty-1)}},'−'),h('span',{class:'num'},String(i.qty)),h('button',{type:'button','aria-label':'Uno más',onclick(){setQty(i,i.qty+1)}},'+'))
@@ -1982,6 +2032,8 @@ function rAcct(){const box=$('#acct');if(!box)return;const p=ME&&ME.profile;if(!
       h('button',{class:'btn btn-s btn-sm',type:'button',onclick(){sheetForm('Cambiar tu nombre',[h('label',{class:'field'},'Nombre',h('input',{name:'n',required:true,maxlength:30,value:p.name})),h('p',{class:'s',style:'margin:0'},'Si cambias el nombre, tu número también cambia.')],'Guardar',async fd=>{ME=await call('me_save',{p_name:String(fd.get('n')).trim(),p_cp:null});toast('Ahora eres '+handleOf(ME.profile));refresh()})}},'Cambiar nombre'),
       h('button',{class:'btn btn-s btn-sm',type:'button',onclick:pickPhoto},p.photo?'Cambiar foto':'Poner foto'),
       p.photo?h('button',{class:'btn btn-s btn-sm',type:'button',async onclick(){try{ME=await call('me_photo',{p_photo:null});rAcct();loadPhotos(true);toast('Foto quitada')}catch(e){}}},'Quitar foto'):null,
+      h('button',{class:'btn btn-s btn-sm',type:'button',onclick:facilAsk},'Modo fácil (personas mayores)'),
+      h('a',{class:'btn btn-s btn-sm',href:'#plus'},ic('i-spark'),'Nos Falta Plus'),
       h('button',{class:'btn btn-s btn-sm',type:'button',onclick(){startCoach()}},'Ver el tutorial'),
       h('button',{class:'btn btn-s btn-sm',type:'button',onclick(){sheetForm('Unirme a otra casa',[h('label',{class:'field'},'Código de la casa',h('input',{name:'c',required:true,maxlength:12,placeholder:'ABCD-1234',style:'text-transform:uppercase;letter-spacing:.08em'}))],'Unirme',async fd=>{const d=await call('casa_join',{p_code:normCode(fd.get('c')),p_member:null});await meLoad();toast('¡Ya estás dentro!');await enterHouse(d.code)})}},'Unirme a otra casa'),
       h('button',{class:'btn btn-s btn-sm btn-out',type:'button',onclick:signOut},ic('i-out'),'Cerrar sesión'))),
@@ -2109,7 +2161,7 @@ let SVK='',SV=null;
 function rSaveMaybe(){if(!SES||!ST.household)return;const k=SES.code+':'+ST.expenses.length+':'+(ST.expenses[0]&&ST.expenses[0].id);if(k===SVK)return;SVK=k;rSave()}
 async function rSave(){if(!SES)return;const {data}=await sb.rpc('hh_savings',{p_code:SES.code});if(!data||Array.isArray(data)||typeof data!=='object')return;SV=data;
   const m=Number(data.month),t=Number(data.total);$('#tSave').textContent=fmt(m>0||!t?m:t);
-  $('#tSaveS').textContent=m>0?'este mes':t>0?'en total':''}
+  $('#tSaveS').textContent=m>0?'este mes':t>0?'en total':'';rPlusBars()}
 function openSave(){const root=$('#sheetRoot');const close=()=>root.replaceChildren();const d=SV||{total:0,month:0,items:[]};
   const rows=(d.items||[]).map(x=>h('div',{class:'row'},pic(x.img),h('div',{class:'grow'},h('span',{class:'t'},PN(x.name,x.store)),
     h('span',{class:'s'},(x.store?sName(x.store)+' a ':'A ')+fmt(x.pu!=null?x.pu:x.paid)+(x.pu!=null&&Number(x.paid)>Number(x.pu)+0.004?' (×'+Math.round(x.paid/x.pu)+')':'')+' · en '+(x.n===1?'el otro súper':'tus otros '+x.n+' súpers')+(x.n===1?' costaba ':', de media ')+fmt(x.ref)+' · '+new Date(x.at).toLocaleDateString(LOC,{day:'numeric',month:'short'}))),
@@ -2117,10 +2169,87 @@ function openSave(){const root=$('#sheetRoot');const close=()=>root.replaceChild
   const sheet=h('div',{class:'sheet',onclick(e){e.stopPropagation()}},h('div',{class:'grab'}),
     h('div',{class:'sheet-head'},h('div',{style:'min-width:0'},h('h2',null,'Lo que habéis ahorrado'),h('div',{class:'sub'},'Comprando en el súper más barato de vuestra zona')),h('button',{class:'x',type:'button','aria-label':'Cerrar',onclick:close},ic('i-x'))),
     h('div',{class:'savebig'},h('div',null,h('span',{class:'s'},'Este mes'),h('b',{class:'num'},fmt(d.month))),h('div',null,h('span',{class:'s'},'Desde el principio'),h('b',{class:'num'},fmt(d.total)))),
+    plusBar(),
     h('p',{class:'s',style:'margin:12px 2px'},'Cada vez que marcáis algo como comprado, miramos cuánto costaba ese mismo producto (o uno casi idéntico) en los otros súpers de vuestra zona ese mismo día. Lo que os ahorrasteis frente a su precio medio es vuestro ahorro. Si ningún otro súper lo tiene, no cuenta.'),
     rows.length?h('div',{class:'group'},...rows):h('div',{class:'group'},h('div',{class:'empty'},'Todavía no hay compras que comparar. Apunta cosas del Catálogo y márcalas como compradas.')));
   root.replaceChildren(h('div',{class:'scrim',onclick:close},sheet))}
 $('#tSaveT').addEventListener('click',e=>{e.preventDefault();openSave()});
+
+/* ---------- Nos Falta Plus (suscripción). Aún no se cobra: on:false la enseña como «Próximamente». ----------
+   Para lanzarla: poner on:true y el precio real. La barra compara lo que la casa ha ahorrado este mes (hh_savings) con lo que cuesta Plus. */
+const PLUS={on:false,price:2.99,year:24.99};
+const PLUS_V=[
+  ['🎟️','Cupones exclusivos','Descuentos de los súpers solo para Plus, sobre lo que ya tienes en tu lista.'],
+  ['🔔','Avisos al momento','Notificación cuando baja algo que vigiláis, cuando alguien apunta algo mientras compras o cuando te toca comprar.'],
+  ['🧾','Escanea el ticket','Haz una foto del ticket: el gasto se apunta solo y los precios se actualizan.'],
+  ['📊','Presupuesto mensual','Poned un límite al mes y os avisamos antes de pasaros, con el gasto de cada mes en gráficos.'],
+  ['🛒','Lista por pasillos','La lista ordenada según los pasillos de tu súper, para no dar vueltas.'],
+  ['✈️','Gastos de viajes y cenas','Reparte la gasolina, el apartamento o la cuenta del restaurante, no solo la compra de casa.'],
+  ['🚫','Sin productos destacados','Las búsquedas solo por precio, sin productos patrocinados.']];
+const PLUS_FREE=['Lista compartida al momento','Comparador de precios de todos los súpers','Cuentas y gastos de la casa','Modo fácil para personas mayores','Sin anuncios en la lista'];
+function plusBar(){if(!SV)return null;const m=Math.max(0,Number(SV.month)||0),p=PLUS.price,x=m/p,ok=x>=1;
+  const msg=ok?[h('span',null,'Este mes habéis ahorrado '),h('b',{class:'num'},fmt(m)),h('span',null,PLUS.on?': Plus se ha pagado solo ':': Plus se pagaría solo '),h('b',{class:'num'},(Math.floor(x*10)/10).toLocaleString(LOC)),h('span',null,' veces')]
+    :[h('span',null,'Este mes lleváis '),h('b',{class:'num'},fmt(m)),h('span',null,' ahorrados de los '),h('b',{class:'num'},fmt(p)),h('span',null,' que cuesta Plus')];
+  return h('a',{class:'plusbar',href:'#plus'},h('div',{class:'pb-top'},h('span',{class:'pb-k'},'★ PLUS'),h('span',null,...msg)),
+    h('div',{class:'pb-bar',role:'progressbar','aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':String(Math.min(100,Math.round(x*100)))},h('i',{style:'width:'+Math.max(4,Math.min(100,Math.round(x*100)))+'%'})),
+    h('div',{class:'pb-s'},h('span',null,'Ahorrado este mes'),h('span',{class:'num'},ok?'✓ '+fmt(p)+' / mes':fmt(p)+' / mes')))}
+function rPlusBars(){const m=SV&&Number(SV.month)>0;for(const id of ['plusBarHome','plusBarFam']){const b=$('#'+id);if(b)b.replaceChildren(m?plusBar():'')}if(location.hash==='#plus')rPlus()}
+function rPlus(){const box=$('#plusBox');if(!box)return;const av=lsGet('nf-plus-aviso')==='1';
+  box.replaceChildren(
+    h('div',{class:'plushero'},PLUS.on?null:h('span',{class:'soon'},'Próximamente'),h('h2',null,'Nos Falta Plus'),
+      h('div',{style:'font-size:15px;opacity:.9'},'Una sola suscripción para toda la casa.'),
+      h('div',{class:'pr'},h('b',{class:'num'},fmt(PLUS.price)),h('span',null,' al mes'),h('span',null,' · o '),h('b',{class:'num',style:'font-size:17px'},fmt(PLUS.year)),h('span',null,' al año'))),
+    plusBar()||h('p',{class:'dnote',style:'margin:14px 4px 0'},'Cuando marquéis compras como hechas, aquí veréis cuánto os ahorra la app frente a lo que cuesta Plus.'),
+    h('p',{class:'gtitle'},'Qué incluye Plus'),
+    h('div',{class:'group'},...PLUS_V.map(([e,t,d])=>h('div',{class:'pfeat'},h('span',{class:'em','aria-hidden':'true'},e),h('div',{class:'grow'},h('b',null,t),h('small',null,d)),PLUS.on?null:h('span',{class:'tag tag-n',style:'flex:none'},'Pronto')))),
+    h('p',{class:'gtitle'},'Siempre gratis'),
+    h('div',{class:'group'},...PLUS_FREE.map(t=>h('div',{class:'pfeat'},h('span',{class:'em',style:'color:var(--good)'},'✓'),h('div',{class:'grow'},h('b',{style:'font-weight:600'},t))))),
+    PLUS.on?h('button',{class:'btn btn-p',type:'button',style:'width:100%;justify-content:center;margin-top:16px',disabled:true},'Hacerme Plus')
+      :h('button',{class:'btn '+(av?'btn-s':'btn-p'),type:'button',style:'width:100%;justify-content:center;margin-top:16px',onclick(){lsSet('nf-plus-aviso',av?null:'1');rPlus()}},av?'✓ Te lo enseñaremos aquí en cuanto salga':'Avisadme cuando salga'),
+    h('p',{class:'foot-note'},'Plus todavía no existe y no se cobra nada: el precio y lo que incluye pueden cambiar. Todo lo que ya hace la app sigue siendo gratis.'))}
+
+/* ---------- Elegir el producto exacto de algo pedido «sin marca» (p. ej. desde el modo fácil) ----------
+   Al tocar en la lista algo genérico o escrito a mano se guarda PICK; en la ficha del producto sale «Elegir este para…»,
+   que apunta ese producto con la misma cantidad y quita lo genérico. */
+let PICK=null;
+const pickItem=()=>{if(!PICK||Date.now()-PICK.at>15*60e3)return null;return ST.items.find(x=>x.id===PICK.id&&!x.done)||null};
+async function pickFor(src,cit){const q=src.qty||1;await addCItem(cit);const n=ST.items.find(x=>!x.done&&x.cid===cit.id);if(n&&q>(n.qty||1))setQty(n,q);if(src!==n)setQty(src,0);PICK=null;toast('Elegido: '+PN(cit.name))}
+async function openPickSearch(i){const root=$('#sheetRoot');const close=()=>root.replaceChildren();
+  const sheet=h('div',{class:'sheet',role:'dialog','aria-modal':'true',onclick(e){e.stopPropagation()}},h('div',{class:'grab'}),
+    h('div',{class:'sheet-head'},h('div',{style:'min-width:0'},h('h2',null,'Elegir producto'),h('div',{class:'sub'},'Para «'+PN(i.name)+'»'+(SES&&i.by!==SES.member?' · lo pidió '+nameOf(i.by):''))),h('button',{class:'x',type:'button','aria-label':'Cerrar',onclick:close},ic('i-x'))),
+    h('div',{class:'empty'},'Buscando…'));
+  root.replaceChildren(h('div',{class:'scrim',onclick:close},sheet));
+  let gs=[];try{const qq=qes(i.name)||i.name,{data}=await sbC.rpc('search_groups',{q:qq,cat:null,lim:12,off:0});gs=data||[]}catch(e){}
+  sheet.lastChild.replaceWith(gs.length?h('div',{class:'group'},...gs.map(g=>h('button',{class:'row',type:'button',style:'width:100%;text-align:left',onclick(){openGroup(g.id)}},pic(imgOf(g)),h('div',{class:'grow'},h('span',{class:'t'},PN(g.name)),h('span',{class:'s'},'Ver cuál sale más barato')),ic('i-chev'))))
+    :h('div',{class:'empty'},'No hemos encontrado nada parecido. Búscalo en el Catálogo y añádelo; luego quita «'+PN(i.name)+'» de la lista.'))}
+
+/* ---------- Modo fácil (personas mayores) ----------
+   Se activa en cada móvil (localStorage «nf-facil»). Letra y botones grandes, sin precios ni menús: tocan lo que falta
+   y se apunta «sin marca»; la familia, en su lista, toca esa cosa y elige el producto exacto del súper. */
+let FACIL=lsGet('nf-facil')==='1';
+const FZ=[['🥛','Leche'],['🍞','Pan'],['🥚','Huevos'],['💧','Agua'],['🍎','Fruta'],['🥬','Verdura'],['🥔','Patatas'],['🍅','Tomates'],
+  ['🍗','Pollo'],['🥩','Carne'],['🐟','Pescado'],['🧀','Queso'],['🥣','Yogures'],['🍚','Arroz'],['🍝','Pasta'],['🫒','Aceite'],
+  ['☕','Café'],['🍪','Galletas'],['🧻','Papel higiénico'],['🍽️','Lavavajillas'],['🧺','Detergente'],['🧼','Gel de ducha'],['🪥','Pasta de dientes'],['🤧','Pañuelos']];
+const fzFind=name=>{const n=nrm(name);return pend().find(i=>nrm(i.name)===n||nrm(i.name).startsWith(n+' '))};
+async function fzAdd(name){if(!SES||demoNo())return;const it=fzFind(name);if(it)setQty(it,(it.qty||1)+1);else await addMany([{qty:1,name}]);toast('✓ '+tl(name));rFacil()}
+function facilSet(on){FACIL=on;lsSet('nf-facil',on?'1':null);if(on)history.replaceState(null,'',location.pathname+location.search+'#facil');else history.replaceState(null,'',location.pathname+location.search+'#inicio');route()}
+function facilAsk(){sheetForm('Modo fácil',[h('p',{class:'s',style:'margin:0;font-size:15px;line-height:1.5'},'Pensado para abuelos y abuelas: letra grande, botones grandes y sin precios. Tocan lo que les falta (leche, papel higiénico…) y vosotros, desde vuestra lista, elegís el producto exacto y les hacéis la compra.'),
+  h('p',{class:'s',style:'margin:0;font-size:15px;line-height:1.5'},'Se activa solo en este móvil. Para salir, abajo del todo: «Salir del modo fácil».')],'Activar en este móvil',async()=>{facilSet(true)})}
+let fzRec=null;
+function rFacil(){const box=$('#facilBox');if(!box||!FACIL||!SES)return;const its=pend(),mine=i=>SES&&i.by===SES.member;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,n=meName();
+  box.replaceChildren(
+    h('h1',{class:'fz-hi'},n?'Hola, '+n:'¡Hola!'),
+    h('p',{class:'fz-lead'},'Toca lo que te falta. Tu familia lo verá en su móvil y te hará la compra.'),
+    h('div',{class:'fz-grid'},...FZ.map(([e,t])=>{const it=fzFind(t);return h('button',{class:'fz-b'+(it?' on':''),type:'button','aria-label':'Apuntar '+tl(t),onclick(){fzAdd(t)}},h('span',{class:'em','aria-hidden':'true'},e),t,it?h('span',{class:'ok'},'✓'+(it.qty>1?' '+it.qty:'')):null)})),
+    SR?h('button',{class:'fz-big p'+(fzRec?' on':''),type:'button',onclick(){if(fzRec){fzRec.stop();return}if(demoNo())return;fzRec=new SR();fzRec.lang=LOC;fzRec.interimResults=false;
+        fzRec.onresult=async e=>{const t=e.results[0][0].transcript;const parts=splitList(t,true);if(parts.length)await addMany(parts);toast('✓ '+t)};fzRec.onend=()=>{fzRec=null;rFacil()};fzRec.onerror=()=>{fzRec=null;rFacil()};fzRec.start();rFacil()}},ic('i-mic'),fzRec?'Te escucho… di lo que falta':'Decirlo en voz alta'):null,
+    h('button',{class:'fz-big',type:'button',onclick(){if(demoNo())return;sheetForm('¿Qué te falta?',[h('label',{class:'field'},'Escríbelo',h('input',{name:'t',required:true,maxlength:60,style:'font-size:20px',placeholder:'Por ejemplo: sal'}))],'Apuntar',async fd=>{const t=String(fd.get('t')).trim();if(t){await addMany(splitList(t));rFacil()}})}},'✏️ ','Escribir otra cosa'),
+    h('p',{class:'fz-t'},'Lo que falta en casa'),
+    its.length?h('div',{class:'group'},...its.map(i=>h('div',{class:'fz-row'},h('div',{class:'grow'},h('b',null,PN(i.name)+(i.qty>1?' ×'+i.qty:'')),h('small',null,mine(i)?'Lo pediste tú':'Lo apuntó '+nameOf(i.by))),
+        mine(i)?h('button',{type:'button',onclick(){if(demoNo())return;setQty(i,0);toast('Quitado');rFacil()}},'Quitar'):null)))
+      :h('div',{class:'group'},h('div',{class:'fz-row'},'No falta nada. ¡Todo en orden!')),
+    h('button',{class:'fz-out',type:'button',onclick(){if(confirm(tl('¿Salir del modo fácil? Verás la app normal, con precios y menús.')))facilSet(false)}},'Salir del modo fácil'))}
 
 /* ---------- Supermercados ---------- */
 const RNAME={spargc:'Solo en Gran Canaria',lasirena:'Sobre todo en Cataluña, Valencia, Aragón y Baleares',clarel:'Droguería: higiene, limpieza y bebé',veritas:'Supermercado ecológico',hiperdino:'Solo en Canarias',ahorramas:'Solo en Madrid y Castilla-La Mancha',gadis:'Solo en Galicia y Castilla y León',froiz:'Solo en Galicia, Castilla y León y Madrid',ametller:'Solo en Cataluña',bonpreu:'Solo en Cataluña',condis:'Solo en Cataluña',bonarea:'Solo en Cataluña, Aragón y Navarra'};
@@ -2177,11 +2306,12 @@ $('#adminReload').addEventListener('click',()=>rAdmin());
 function netError(e){console.error(e);if(isNet(e)){NETDOWN=true;syncUI()}}
 
 /* ---------- Render y rutas ---------- */
-function update(){rHome();rSaveMaybe();rList();rFamily();const n=pend().length;$$('[data-count]').forEach(e=>{e.textContent=n;e.hidden=!n});if(location.hash==='#comparar')rCompare()}
-const ROUTES=['inicio','lista','catalogo','productos','comparar','familia','zona','supers','admin','bienvenida'];let loaded={};
+function update(){rHome();rSaveMaybe();rList();rFamily();if(FACIL)rFacil();const n=pend().length;$$('[data-count]').forEach(e=>{e.textContent=n;e.hidden=!n});if(location.hash==='#comparar')rCompare()}
+const ROUTES=['inicio','lista','catalogo','productos','comparar','familia','zona','supers','admin','bienvenida','plus','facil'];let loaded={};
 function route(){let r=location.hash.slice(1);if(!ROUTES.includes(r))r='inicio';
   const noHouse=inOnb();document.body.classList.toggle('nohouse',noHouse);
   if(noHouse)r='bienvenida';if(!noHouse&&r==='bienvenida')r='inicio';
+  if(r==='facil'&&!FACIL){if(isDemo())FACIL=true;else r='inicio'}if(FACIL&&!noHouse)r='facil';document.body.classList.toggle('facil',FACIL&&!noHouse);if(r!=='facil'&&r!=='lista')PICK=null;
   if(r==='bienvenida')rOnb();if(CO&&r!=='inicio'&&CO.i===0)endCoach(false);
   let title='';for(const s of $$('.screen')){const o=s.id==='s-'+r;s.classList.toggle('on',o);if(o)title=s.dataset.title}
   $('#topTitle').textContent=title;
@@ -2193,7 +2323,9 @@ function route(){let r=location.hash.slice(1);if(!ROUTES.includes(r))r='inicio';
   if(r==='supers')rSupers();
   if(r==='admin')rAdmin();
   if(r==='zona')rZona();else if(MAP){MAP.remove();MAP=null}
-  if(r==='inicio')rOffers()}
+  if(r==='inicio')rOffers();
+  if(r==='plus')rPlus();
+  if(r==='facil')rFacil()}
 window.addEventListener('hashchange',route);
 (async()=>{
   try{await loadStatic()}catch(e){netError(e)}

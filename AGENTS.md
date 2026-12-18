@@ -337,3 +337,9 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 - En `index.html`: `av(nombre, id, foto?)` pinta la foto o la inicial; `loadPhotos()`, `photoData()` y `pickPhoto()`.
 - SQL: `supabase/sql/fotos_perfil.sql` (comprueba tamaño y formato con `check`).
 
+## Nos Falta Plus, elegir el producto exacto y modo fácil (18/12/2026)
+- **Plus (suscripción)**: pantalla `#plus` (`rPlus()`), enlace en el menú lateral y en la tarjeta de cuenta. Todavía **no se cobra**: `PLUS={on:false,price:2.99,year:24.99}` la enseña como «Próximamente». Ventajas en `PLUS_V` (solo cosas que la app aún no hace; lo que ya es gratis sigue gratis, lista en `PLUS_FREE`). «Avisadme cuando salga» solo se guarda en el móvil (`nf-plus-aviso`).
+- **Barra de ahorro**: `plusBar()` compara lo ahorrado este mes (`hh_savings`, `SV.month`) con el precio de Plus. Sale en Inicio (`#plusBarHome`, solo si hay ahorro), en Casa y gastos (`#plusBarFam`), en la hoja «Lo que habéis ahorrado» y en `#plus`. Se pinta desde `rSave()` → `rPlusBars()`.
+- **Elegir el producto exacto**: al tocar en la lista algo genérico o escrito a mano se guarda `PICK` (15 min). Lo escrito a mano abre `openPickSearch()` (busca grupos); en la ficha (`openItem`) sale «Elegir este para «…»» → `pickFor()` apunta ese producto con la misma cantidad y quita lo genérico.
+- **Modo fácil** (personas mayores): `localStorage nf-facil=1` en ese móvil (se activa en la tarjeta de cuenta; en la demo también con `?demo#facil`). `route()` siempre enseña `#facil` y oculta menús (`body.facil`). Botones grandes `FZ` sin precios → `fzAdd()` (usa `addMany`, así se apunta como genérico); dictar, escribir, «Lo que falta en casa» y «Salir del modo fácil» abajo del todo.
+
