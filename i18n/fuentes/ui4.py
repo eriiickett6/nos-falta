@@ -129,4 +129,9 @@ T = {
 'Otra marca blanca más barata en': ('Una altra marca blanca més barata a', 'Beste marka zuri merkeago bat hemen', 'Outra marca branca máis barata en', 'Another own brand cheaper at'),
 'Lo apuntaste tú · ': ('Ho vas apuntar tu · ', 'Zuk idatzi zenuen · ', 'Apuntáchelo ti · ', 'You added it · '),
 'Pagaste tú · ': ('Vas pagar tu · ', 'Zuk ordaindu zenuen · ', 'Pagaches ti · ', 'You paid · '),
+'Casa de ejemplo. ': ("Casa d'exemple. ", 'Adibide-etxea. ', 'Casa de exemplo. ', 'Example household. '),
+'Míralo todo con calma: aquí no se puede cambiar nada.': ('Mira-ho tot amb calma: aquí no es pot canviar res.', 'Begiratu dena lasai: hemen ezin da ezer aldatu.', 'Mírao todo con calma: aquí non se pode cambiar nada.', 'Have a good look around: nothing can be changed here.'),
+'Marca blanca de cada súper': ('Marca blanca de cada súper', 'Super bakoitzeko marka zuria', 'Marca branca de cada súper', 'Own brand at each supermarket'),
+'Es una casa de ejemplo: aquí no se puede cambiar nada. Crea la tuya gratis para apuntar cosas.': ("És una casa d'exemple: aquí no es pot canviar res. Crea la teva gratis per apuntar coses.", 'Adibide-etxe bat da: hemen ezin da ezer aldatu. Sortu zurea doan gauzak idazteko.', 'É unha casa de exemplo: aquí non se pode cambiar nada. Crea a túa de balde para apuntar cousas.', 'This is an example household: nothing can be changed here. Create yours for free to add items.'),
+'Sin Marca · ': ('Sense marca · ', 'Markarik gabe · ', 'Sen marca · ', 'No brand · '),
 }

@@ -4283,6 +4283,36 @@
 "Pagaches ti · ",
 "You paid · "
 ],
+"Casa de ejemplo. ": [
+"Casa d'exemple. ",
+"Adibide-etxea. ",
+"Casa de exemplo. ",
+"Example household. "
+],
+"Míralo todo con calma: aquí no se puede cambiar nada.": [
+"Mira-ho tot amb calma: aquí no es pot canviar res.",
+"Begiratu dena lasai: hemen ezin da ezer aldatu.",
+"Mírao todo con calma: aquí non se pode cambiar nada.",
+"Have a good look around: nothing can be changed here."
+],
+"Marca blanca de cada súper": [
+"Marca blanca de cada súper",
+"Super bakoitzeko marka zuria",
+"Marca branca de cada súper",
+"Own brand at each supermarket"
+],
+"Es una casa de ejemplo: aquí no se puede cambiar nada. Crea la tuya gratis para apuntar cosas.": [
+"És una casa d'exemple: aquí no es pot canviar res. Crea la teva gratis per apuntar coses.",
+"Adibide-etxe bat da: hemen ezin da ezer aldatu. Sortu zurea doan gauzak idazteko.",
+"É unha casa de exemplo: aquí non se pode cambiar nada. Crea a túa de balde para apuntar cousas.",
+"This is an example household: nothing can be changed here. Create yours for free to add items."
+],
+"Sin Marca · ": [
+"Sense marca · ",
+"Markarik gabe · ",
+"Sen marca · ",
+"No brand · "
+],
 "Fruta y verdura": [
 "Fruita i verdura",
 "Fruta eta barazkiak",
@@ -5782,5 +5812,41 @@
 "Harremana:",
 "Contacto:",
 "Contact:"
+],
+"Datos de terceros:": [
+"Dades de tercers:",
+"Hirugarrenen datuak:",
+"Datos de terceiros:",
+"Third-party data:"
+],
+" productos y fotos de ": [
+" productes i fotos d'",
+" produktuak eta argazkiak: ",
+" produtos e fotos de ",
+" products and photos from "
+],
+" (ODbL, fotos CC BY-SA); precios de ": [
+" (ODbL, fotos CC BY-SA); preus d'",
+" (ODbL, argazkiak CC BY-SA); prezioak: ",
+" (ODbL, fotos CC BY-SA); prezos de ",
+" (ODbL, photos CC BY-SA); prices from "
+],
+" (ODbL) y de las webs públicas de cada supermercado; tiendas del mapa © colaboradores de ": [
+" (ODbL) i de les webs públiques de cada supermercat; botigues del mapa © col·laboradors d'",
+" (ODbL) eta supermerkatu bakoitzaren webgune publikoetatik; maparen dendak © ",
+" (ODbL) e das webs públicas de cada supermercado; tendas do mapa © colaboradores de ",
+" (ODbL) and from each supermarket's public website; map shops © contributors to "
+],
+" (ODbL); códigos postales de GeoNames (CC BY 4.0); fotos de fruta y verdura de ": [
+" (ODbL); codis postals de GeoNames (CC BY 4.0); fotos de fruita i verdura de ",
+" (ODbL, laguntzaileak); posta-kodeak: GeoNames (CC BY 4.0); fruta eta barazkien argazkiak: ",
+" (ODbL); códigos postais de GeoNames (CC BY 4.0); fotos de froita e verdura de ",
+" (ODbL); postcodes from GeoNames (CC BY 4.0); fruit and veg photos from "
+],
+", de Mihai Oltean (CC BY-SA 4.0). Los logotipos son de sus dueños y solo sirven para reconocer cada supermercado.": [
+", de Mihai Oltean (CC BY-SA 4.0). Els logotips són dels seus propietaris i només serveixen per reconèixer cada supermercat.",
+", Mihai Olteanena (CC BY-SA 4.0). Logotipoak beren jabeenak dira eta supermerkatu bakoitza ezagutzeko baino ez dira.",
+", de Mihai Oltean (CC BY-SA 4.0). Os logotipos son dos seus donos e só serven para recoñecer cada supermercado.",
+", by Mihai Oltean (CC BY-SA 4.0). Logos belong to their owners and are only used to recognise each supermarket."
 ]
 }

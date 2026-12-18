@@ -158,3 +158,4 @@ Hola. Lee `AGENTS.md` antes de tocar nada, sobre todo las normas (§2) y cómo t
 - Los nombres de producto no se traducen al inglés. Para «2 de 8» y parecidos en `index.html` usa `enW(' de ',' of ')` (ver AGENTS.md, Idiomas).
 - Arreglado al pegar/dictar: «pan» acababa en «Pañuelos de papel» (`pickGroup`, palabra entera) y la base no dejaba guardar productos genéricos (`list_items_check`, ya cambiado en el VPS y en Supabase).
 - `sw.js` → `nf-app-v18`.
+- Arreglado también: al abrir la ficha de un producto salía el error «Cannot access 'FL' before initialization» (en `openItem`, `FL` ahora se declara junto a `HI`). Traducidos a los 4 idiomas el aviso de la casa de demo y el párrafo de licencias de `privacidad.html`.

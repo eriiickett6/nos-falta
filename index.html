@@ -1213,7 +1213,7 @@ function rZona(){const hh=ST.household||{};const box=$('#zonaBox');if(!box)retur
       h('div',{class:'seg zrad',role:'group','aria-label':'Distancia'},...[1,2,5,10].map(r=>h('button',{type:'button','aria-pressed':String(Z.radius===r),onclick(){Z.radius=r;rZona()}},r+' km')))));
     const mapBox=h('div',{class:'zmap'});kids.push(mapBox);
     if(d.failed)kids.push(h('div',{class:'notice',style:'margin-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap'},h('span',{style:'flex:1;min-width:200px'},'El mapa de tiendas (OpenStreetMap) no ha contestado a tiempo. Puedes reintentar o guardar igualmente y verás todos los súpers.'),h('button',{class:'btn btn-s btn-sm',type:'button',onclick(){zSearch(d.cp)}},'Reintentar')));
-    kids.push(h('p',{class:'gtitle'},'Tus supermercados ('+ch.filter(c=>Z.sel.has(c.id)).length+' de '+ch.length+')'));
+    kids.push(h('p',{class:'gtitle'},'Tus supermercados ('+ch.filter(c=>Z.sel.has(c.id)).length+enW(' de ',' of ')+ch.length+')'));
     kids.push(ch.length?h('div',{class:'group'},...ch.map(c=>{const on=Z.sel.has(c.id);
         return h('div',{class:'row'},slogo(c.id),h('div',{class:'grow'},h('span',{class:'t'},CHAIN[c.id],KSTORES.some(([k])=>k===c.id)?h('span',{class:'tag tag-g',style:'margin-left:8px;vertical-align:2px'},'Con catálogo'):null),h('span',{class:'s'},'La más cercana a '+kmFmt(c.km)+' · '+pl(c.n,'tienda','tiendas'))),
           h('button',{class:'switch',type:'button',role:'switch','aria-checked':String(on),'aria-label':'Usar '+CHAIN[c.id],onclick(){on?Z.sel.delete(c.id):Z.sel.add(c.id);rZona()}}))})):
@@ -1541,13 +1541,14 @@ async function openItem(id,productoFolleto){const root=$('#sheetRoot');loadWatch
   root.replaceChildren(h('div',{class:'scrim',onclick:close},sheet));
   const {data,error}=await sbC.rpc('c_item',{p_id:id});
   const it=data?.item||productoFolleto;if(!it){netError(error);close();return}
-  const all=data?.matches||[];let added=false;let HI=null;sbC.rpc('c_hist',{p_id:id}).then(r=>{HI=r.data;if(sheet.isConnected)draw()});
+  const all=data?.matches||[];let added=false;let HI=null,FL=null;// FL aquí arriba: c_hist puede llamar a draw() antes de llegar a c_own_flags
+  sbC.rpc('c_hist',{p_id:id}).then(r=>{HI=r.data;if(sheet.isConnected)draw()});
   let OWN=null;if(it.id)sbC.rpc('c_own',{p_id:it.id,p_stores:visStores().map(s=>s.id)}).then(r=>{OWN=r.data||[];if(sheet.isConnected)draw()},()=>{});
   const miss=visStores().map(s=>s.id).filter(id=>id!==it.store&&!all.some(m=>m.store===id));
   if(miss.length){const r=await sbC.rpc('c_like',{p_name:it.name,p_brand:null,p_qty:it.size_label||null,p_stores:miss,p_per:1});
     for(const g of (r.data||[]))for(const m of g.items)if(m.kind!=='parecido'||m.score>=0.5)all.push({...m,store:g.store,strict:m.kind==='igual'})}
   // misma marca / marca blanca / otras marcas (c_own_flags dice qué es marca blanca y qué marcas lleva cada producto)
-  let FL=null;sbC.rpc('c_own_flags',{p_ids:[it.id,...all.map(m=>m.id)].filter(Boolean)}).then(r=>{FL=r.data||{};if(sheet.isConnected)draw()},()=>{FL={};if(sheet.isConnected)draw()});
+  sbC.rpc('c_own_flags',{p_ids:[it.id,...all.map(m=>m.id)].filter(Boolean)}).then(r=>{FL=r.data||{};if(sheet.isConnected)draw()},()=>{FL={};if(sheet.isConnected)draw()});
   const mrowEl=(m,best)=>{const open=()=>openItem(m.id);
     return h('div',{class:'mrow'+(best?' best':''),role:'button',tabindex:'0','aria-label':m.name+enW(' en ',' at ')+kName(m.store),onclick:open,onkeydown(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}},
       pic(m.image_url),
