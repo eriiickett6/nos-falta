@@ -3,59 +3,71 @@
 "con": [
 "amb",
 "",
-"con"
+"con",
+"with"
 ],
 "sin": [
 "sense",
 "gabe",
-"sen"
+"sen",
+"without"
 ],
 "chocolate": [
 "xocolata",
 "txokolate",
+"chocolate",
 "chocolate"
 ],
 "unidades": [
 "unitats",
 "unitate",
-"unidades"
+"unidades",
+"units"
 ],
 "queso": [
 "formatge",
 "gazta",
-"queixo"
+"queixo",
+"cheese"
 ],
 "vino": [
 "vi",
 "ardo",
-"viño"
+"viño",
+"wine"
 ],
 "para": [
 "per a",
 "",
-"para"
+"para",
+"for"
 ],
 "leche": [
 "llet",
 "esne",
-"leite"
+"leite",
+"milk"
 ],
 "crema": [
 "crema",
 "krema",
-"crema"
+"crema",
+"cream"
 ],
 "pollo": [
 "pollastre",
 "oilasko",
-"polo"
+"polo",
+"chicken"
 ],
 "aceite": [
 "oli",
 "olio",
-"aceite"
+"aceite",
+"oil"
 ],
 "natural": [
+"natural",
 "natural",
 "natural",
 "natural"
@@ -63,164 +75,197 @@
 "extra": [
 "extra",
 "extra",
+"extra",
 "extra"
 ],
 "sabor": [
 "gust",
 "zapore",
-"sabor"
+"sabor",
+"flavour"
 ],
 "botella": [
 "ampolla",
 "botila",
-"botella"
+"botella",
+"bottle"
 ],
 "galletas": [
 "galetes",
 "gaileta",
-"galletas"
+"galletas",
+"biscuits"
 ],
 "blanco": [
 "blanc",
 "zuri",
-"branco"
+"branco",
+"white"
 ],
 "tinto": [
 "negre",
 "beltz",
-"tinto"
+"tinto",
+"red"
 ],
 "oliva": [
 "oliva",
 "oliba",
-"oliva"
+"oliva",
+"olive"
 ],
 "gel": [
 "gel",
 "gel",
-"xel"
+"xel",
+"gel"
 ],
 "bebida": [
 "beguda",
 "edari",
-"bebida"
+"bebida",
+"drink"
 ],
 "café": [
 "cafè",
 "kafe",
-"café"
+"café",
+"coffee"
 ],
 "cerveza": [
 "cervesa",
 "garagardo",
-"cervexa"
+"cervexa",
+"beer"
 ],
 "pan": [
 "pa",
 "ogi",
-"pan"
+"pan",
+"bread"
 ],
 "producto": [
 "producte",
 "produktu",
-"produto"
+"produto",
+"product"
 ],
 "azúcar": [
 "sucre",
 "azukre",
-"azucre"
+"azucre",
+"sugar"
 ],
 "jamón": [
 "pernil",
 "urdaiazpiko",
-"xamón"
+"xamón",
+"ham"
 ],
 "bolsa": [
 "bossa",
 "poltsa",
-"bolsa"
+"bolsa",
+"bag"
 ],
 "gluten": [
 "gluten",
 "gluten",
-"glute"
+"glute",
+"gluten"
 ],
 "lata": [
 "llauna",
 "lata",
-"lata"
+"lata",
+"tin"
 ],
 "limón": [
 "llimona",
 "limoi",
-"limón"
+"limón",
+"lemon"
 ],
 "salsa": [
 "salsa",
 "saltsa",
-"salsa"
+"salsa",
+"sauce"
 ],
 "lonchas": [
 "llesques",
 "xerra",
-"lonchas"
+"lonchas",
+"slices"
 ],
 "fresa": [
 "maduixa",
 "marrubi",
-"amorodo"
+"amorodo",
+"strawberry"
 ],
 "sal": [
 "sal",
 "gatz",
-"sal"
+"sal",
+"salt"
 ],
 "yogur": [
 "iogurt",
 "jogurt",
-"iogur"
+"iogur",
+"yoghurt"
 ],
 "agua": [
 "aigua",
 "ur",
-"auga"
+"auga",
+"water"
 ],
 "cacao": [
 "cacau",
 "kakao",
-"cacao"
+"cacao",
+"cocoa"
 ],
 "unidad": [
 "unitat",
 "unitate",
-"unidade"
+"unidade",
+"unit"
 ],
 "cerdo": [
 "porc",
 "txerri",
-"porco"
+"porco",
+"pork"
 ],
 "negro": [
 "negre",
 "beltz",
-"negro"
+"negro",
+"black"
 ],
 "tomate": [
 "tomàquet",
 "tomate",
-"tomate"
+"tomate",
+"tomato"
 ],
 "refresco": [
 "refresc",
 "freskagarri",
-"refresco"
+"refresco",
+"soft drink"
 ],
 "desodorante": [
 "desodorant",
 "desodorante",
-"desodorante"
+"desodorante",
+"deodorant"
 ],
 "pasta": [
+"pasta",
 "pasta",
 "pasta",
 "pasta"
@@ -228,384 +273,461 @@
 "arroz": [
 "arròs",
 "arroz",
-"arroz"
+"arroz",
+"rice"
 ],
 "naranja": [
 "taronja",
 "laranja",
-"laranxa"
+"laranxa",
+"orange"
 ],
 "champú": [
 "xampú",
 "xanpu",
-"xampú"
+"xampú",
+"shampoo"
 ],
 "cereales": [
 "cereals",
 "zereal",
-"cereais"
+"cereais",
+"cereals"
 ],
 "pavo": [
 "gall dindi",
 "indioilar",
-"pavo"
+"pavo",
+"turkey"
 ],
 "original": [
 "original",
 "original",
-"orixinal"
+"orixinal",
+"original"
 ],
 "atún": [
 "tonyina",
 "hegaluze",
-"atún"
+"atún",
+"tuna"
 ],
 "bandeja": [
 "safata",
 "erretilu",
-"bandexa"
+"bandexa",
+"tray"
 ],
 "ambientador": [
 "ambientador",
 "giro-freskagarri",
-"ambientador"
+"ambientador",
+"air freshener"
 ],
 "verde": [
 "verd",
 "berde",
-"verde"
+"verde",
+"green"
 ],
 "helado": [
 "gelat",
 "izozki",
-"xeado"
+"xeado",
+"ice cream"
 ],
 "detergente": [
 "detergent",
 "garbigarri",
-"deterxente"
+"deterxente",
+"detergent"
 ],
 "manzana": [
 "poma",
 "sagar",
-"mazá"
+"mazá",
+"apple"
 ],
 "blanca": [
 "blanca",
 "zuri",
-"branca"
+"branca",
+"white"
 ],
 "azúcares": [
 "sucres",
 "azukre",
-"azucres"
+"azucres",
+"sugars"
 ],
 "turrón": [
 "torró",
 "turroi",
+"turrón",
 "turrón"
 ],
 "ibérico": [
 "ibèric",
 "iberiar",
-"ibérico"
+"ibérico",
+"iberian"
 ],
 "zumo": [
 "suc",
 "zuku",
-"zume"
+"zume",
+"juice"
 ],
 "verduras": [
 "verdures",
 "barazki",
-"verduras"
+"verduras",
+"vegetables"
 ],
 "perro": [
 "gos",
 "txakur",
-"can"
+"can",
+"dog"
 ],
 "gato": [
 "gat",
 "katu",
-"gato"
+"gato",
+"cat"
 ],
 "cápsulas": [
 "càpsules",
 "kapsula",
-"cápsulas"
+"cápsulas",
+"capsules"
 ],
 "integral": [
 "integral",
 "integral",
-"integral"
+"integral",
+"wholemeal"
 ],
 "reserva": [
 "reserva",
 "erreserba",
+"reserva",
 "reserva"
 ],
 "recambio": [
 "recanvi",
 "ordezko",
-"recambio"
+"recambio",
+"refill"
 ],
 "cocido": [
 "cuit",
 "egosi",
-"cocido"
+"cocido",
+"cooked"
 ],
 "añadidos": [
 "afegits",
 "gehitu",
-"engadidos"
+"engadidos",
+"added"
 ],
 "avena": [
 "civada",
 "oloa",
-"avea"
+"avea",
+"oats"
 ],
 "líquido": [
 "líquid",
 "likido",
-"líquido"
+"líquido",
+"liquid"
 ],
 "limpiador": [
 "netejador",
 "garbigarri",
-"limpador"
+"limpador",
+"cleaner"
 ],
 "carne": [
 "carn",
 "haragi",
-"carne"
+"carne",
+"meat"
 ],
 "ecológico": [
 "ecològic",
 "ekologiko",
-"ecolóxico"
+"ecolóxico",
+"organic"
 ],
 "chorizo": [
 "xoriço",
 "txorizo",
-"chourizo"
+"chourizo",
+"chorizo"
 ],
 "tinte": [
 "tint",
 "tindagai",
-"tinte"
+"tinte",
+"dye"
 ],
 "claro": [
 "clar",
 "argi",
-"claro"
+"claro",
+"light"
 ],
 "vainilla": [
 "vainilla",
 "bainila",
-"vainilla"
+"vainilla",
+"vanilla"
 ],
 "dulce": [
 "dolç",
 "gozo",
-"doce"
+"doce",
+"sweet"
 ],
 "colonia": [
 "colònia",
 "kolonia",
-"colonia"
+"colonia",
+"cologne"
 ],
 "virgen": [
 "verge",
 "birjina",
-"virxe"
+"virxe",
+"virgin"
 ],
 "frasco": [
 "pot",
 "pote",
-"frasco"
+"frasco",
+"jar"
 ],
 "aprox": [
 "aprox",
 "gutxi gorabehera",
-"aprox"
+"aprox",
+"approx"
 ],
 "lactosa": [
 "lactosa",
 "laktosa",
-"lactosa"
+"lactosa",
+"lactose"
 ],
 "maíz": [
 "blat de moro",
 "arto",
-"millo"
+"millo",
+"corn"
 ],
 "frutos": [
 "fruits",
 "fruitu",
-"froitos"
+"froitos",
+"fruits"
 ],
 "tarrina": [
 "terrina",
 "ontzitxo",
-"tarrina"
+"tarrina",
+"tub"
 ],
 "especial": [
 "especial",
 "berezi",
-"especial"
+"especial",
+"special"
 ],
 "coco": [
 "coco",
 "koko",
-"coco"
+"coco",
+"coconut"
 ],
 "salmón": [
 "salmó",
 "izokin",
-"salmón"
+"salmón",
+"salmon"
 ],
 "piel": [
 "pell",
 "azal",
-"pel"
+"pel",
+"skin"
 ],
 "galleta": [
 "galeta",
 "gaileta",
-"galleta"
+"galleta",
+"biscuit"
 ],
 "suave": [
 "suau",
 "leun",
-"suave"
+"suave",
+"mild"
 ],
 "nata": [
 "nata",
 "esnegain",
-"nata"
+"nata",
+"cream"
 ],
 "mezcla": [
 "barreja",
 "nahasketa",
-"mestura"
+"mestura",
+"mix"
 ],
 "piña": [
 "pinya",
 "anana",
-"piña"
+"piña",
+"pineapple"
 ],
 "curado": [
 "curat",
 "ondu",
-"curado"
+"curado",
+"cured"
 ],
 "fresca": [
 "fresca",
 "fresko",
-"fresca"
+"fresca",
+"fresh"
 ],
 "melocotón": [
 "préssec",
 "melokotoi",
-"pexego"
+"pexego",
+"peach"
 ],
 "fresco": [
 "fresc",
 "fresko",
-"fresco"
+"fresco",
+"fresh"
 ],
 "cabra": [
 "cabra",
 "ahuntz",
-"cabra"
+"cabra",
+"goat"
 ],
 "ternera": [
 "vedella",
 "txahal",
-"tenreira"
+"tenreira",
+"veal"
 ],
 "normal": [
 "normal",
 "arrunt",
-"normal"
+"normal",
+"regular"
 ],
 "rellenas": [
 "farcides",
 "beteak",
-"recheas"
+"recheas",
+"filled"
 ],
 "frutas": [
 "fruites",
 "fruta",
-"froitas"
+"froitas",
+"fruits"
 ],
 "crianza": [
 "criança",
 "krianza",
+"crianza",
 "crianza"
 ],
 "caramelo": [
 "caramel",
 "karamelu",
-"caramelo"
+"caramelo",
+"caramel"
 ],
 "pieza": [
 "peça",
 "pieza",
-"peza"
+"peza",
+"piece"
 ],
 "girasol": [
 "gira-sol",
 "ekilore",
-"xirasol"
+"xirasol",
+"sunflower"
 ],
 "cebolla": [
 "ceba",
 "tipula",
-"cebola"
+"cebola",
+"onion"
 ],
 "entera": [
 "sencera",
 "oso",
-"enteira"
+"enteira",
+"whole"
 ],
 "almendra": [
 "ametlla",
 "almendra",
-"améndoa"
+"améndoa",
+"almond"
 ],
 "polvo": [
 "pols",
 "hauts",
-"po"
+"po",
+"powder"
 ],
 "molido": [
 "mòlt",
 "ehoa",
-"moído"
+"moído",
+"ground"
 ],
 "lavados": [
 "rentats",
 "garbiketa",
-"lavados"
+"lavados",
+"washes"
 ],
 "lavavajillas": [
 "rentaplats",
 "ontzi-garbigarri",
-"lavalouza"
+"lavalouza",
+"dishwasher"
 ],
 "miel": [
 "mel",
 "ezti",
-"mel"
+"mel",
+"honey"
 ],
 "azul": [
 "blau",
 "urdin",
-"azul"
+"azul",
+"blue"
 ],
 "mineral": [
+"mineral",
 "mineral",
 "mineral",
 "mineral"
@@ -613,1309 +735,1571 @@
 "dental": [
 "dental",
 "hortz",
+"dental",
 "dental"
 ],
 "trigo": [
 "blat",
 "gari",
-"trigo"
+"trigo",
+"wheat"
 ],
 "cabello": [
 "cabell",
 "ile",
-"cabelo"
+"cabelo",
+"hair"
 ],
 "facial": [
 "facial",
 "aurpegiko",
+"facial",
 "facial"
 ],
 "peso": [
 "pes",
 "pisu",
-"peso"
+"peso",
+"weight"
 ],
 "almendras": [
 "ametlles",
 "almendra",
-"améndoas"
+"améndoas",
+"almonds"
 ],
 "relleno": [
 "farcit",
 "bete",
-"recheo"
+"recheo",
+"filled"
 ],
 "gatos": [
 "gats",
 "katu",
-"gatos"
+"gatos",
+"cats"
 ],
 "baño": [
 "bany",
 "bainu",
-"baño"
+"baño",
+"bath"
 ],
 "cortado": [
 "tallat",
 "moztu",
-"cortado"
+"cortado",
+"cut"
 ],
 "dientes": [
 "dents",
 "hortz",
-"dentes"
+"dentes",
+"teeth"
 ],
 "finas": [
 "fines",
 "fin",
-"finas"
+"finas",
+"thin"
 ],
 "alcohol": [
 "alcohol",
 "alkohol",
+"alcohol",
 "alcohol"
 ],
 "plátano": [
 "plàtan",
 "platano",
-"plátano"
+"plátano",
+"banana"
 ],
 "fritas": [
 "fregides",
 "frijitu",
-"fritidas"
+"fritidas",
+"fried"
 ],
 "vaca": [
 "vaca",
 "behi",
-"vaca"
+"vaca",
+"cow"
 ],
 "concentrado": [
 "concentrat",
 "kontzentratu",
-"concentrado"
+"concentrado",
+"concentrate"
 ],
 "lima": [
 "llima",
 "lima",
-"lima"
+"lima",
+"lime"
 ],
 "infantil": [
 "infantil",
 "haur",
-"infantil"
+"infantil",
+"children's"
 ],
 "gas": [
 "gas",
 "gas",
-"gas"
+"gas",
+"sparkling"
 ],
 "soja": [
 "soja",
 "soja",
-"soia"
+"soia",
+"soya"
 ],
 "vegetal": [
 "vegetal",
 "landare",
-"vexetal"
+"vexetal",
+"plant-based"
 ],
 "frito": [
 "fregit",
 "frijitu",
-"fritido"
+"fritido",
+"fried"
 ],
 "rubio": [
 "ros",
 "ilehori",
-"louro"
+"louro",
+"blond"
 ],
 "manos": [
 "mans",
 "esku",
-"mans"
+"mans",
+"hands"
 ],
 "molde": [
 "motlle",
 "molde",
-"molde"
+"molde",
+"sliced"
 ],
 "griego": [
 "grec",
 "greziar",
-"grego"
+"grego",
+"greek"
 ],
 "negra": [
 "negra",
 "beltz",
-"negra"
+"negra",
+"black"
 ],
 "hueso": [
 "os",
 "hezur",
-"óso"
+"óso",
+"bone"
 ],
 "rojo": [
 "vermell",
 "gorri",
-"vermello"
+"vermello",
+"red"
 ],
 "perros": [
 "gossos",
 "txakur",
-"cans"
+"cans",
+"dogs"
 ],
 "ahumado": [
 "fumat",
 "ketu",
-"afumado"
+"afumado",
+"smoked"
 ],
 "corporal": [
 "corporal",
 "gorputzeko",
-"corporal"
+"corporal",
+"body"
 ],
 "meses": [
 "mesos",
 "hilabete",
-"meses"
+"meses",
+"months"
 ],
 "estuche": [
 "estoig",
 "kutxa",
-"estoxo"
+"estoxo",
+"case"
 ],
 "hidratante": [
 "hidratant",
 "hidratatzaile",
-"hidratante"
+"hidratante",
+"moisturising"
 ],
 "tableta": [
 "rajola",
 "tableta",
-"táboa"
+"táboa",
+"bar"
 ],
 "fina": [
 "fina",
 "fin",
-"fina"
+"fina",
+"thin"
 ],
 "rojos": [
 "vermells",
 "gorri",
-"vermellos"
+"vermellos",
+"red"
 ],
 "mantequilla": [
 "mantega",
 "gurin",
-"manteiga"
+"manteiga",
+"butter"
 ],
 "ecológica": [
 "ecològica",
 "ekologiko",
-"ecolóxica"
+"ecolóxica",
+"organic"
 ],
 "categoría": [
 "categoria",
 "kategoria",
-"categoría"
+"categoría",
+"category"
 ],
 "rallado": [
 "ratllat",
 "birrindu",
-"relado"
+"relado",
+"grated"
 ],
 "fruta": [
 "fruita",
 "fruta",
-"froita"
+"froita",
+"fruit"
 ],
 "semidesnatada": [
 "semidesnatada",
 "erdi-gaingabetu",
-"semidesnatado"
+"semidesnatado",
+"semi-skimmed"
 ],
 "grasa": [
 "greix",
 "koipe",
-"graxa"
+"graxa",
+"fat"
 ],
 "descafeinado": [
 "descafeïnat",
 "kafeinagabe",
-"descafeinado"
+"descafeinado",
+"decaffeinated"
 ],
 "oveja": [
 "ovella",
 "ardi",
-"ovella"
+"ovella",
+"sheep"
 ],
 "menta": [
 "menta",
 "menda",
-"menta"
+"menta",
+"mint"
 ],
 "ajo": [
 "all",
 "baratxuri",
-"allo"
+"allo",
+"garlic"
 ],
 "merluza": [
 "lluç",
 "legatz",
-"pescada"
+"pescada",
+"hake"
 ],
 "cuña": [
 "falca",
 "zati",
-"cuña"
+"cuña",
+"wedge"
 ],
 "ducha": [
 "dutxa",
 "dutxa",
-"ducha"
+"ducha",
+"shower"
 ],
 "soluble": [
 "soluble",
 "disolbagarri",
-"soluble"
+"soluble",
+"instant"
 ],
 "alas": [
 "ales",
 "hego",
-"ás"
+"ás",
+"wings"
 ],
 "tostada": [
 "torrada",
 "txigortu",
-"torrada"
+"torrada",
+"toasted"
 ],
 "paquete": [
 "paquet",
 "pakete",
-"paquete"
+"paquete",
+"pack"
 ],
 "huevo": [
 "ou",
 "arrautza",
-"ovo"
+"ovo",
+"egg"
 ],
 "huevos": [
 "ous",
 "arrautza",
-"ovos"
+"ovos",
+"eggs"
 ],
 "grande": [
 "gran",
 "handi",
-"grande"
+"grande",
+"large"
 ],
 "bacalao": [
 "bacallà",
 "bakailao",
-"bacallau"
+"bacallau",
+"cod"
 ],
 "arándanos": [
 "nabius",
 "ahabia",
-"arandos"
+"arandos",
+"blueberries"
 ],
 "multiusos": [
 "multiús",
 "erabilera anitzeko",
-"multiusos"
+"multiusos",
+"multipurpose"
 ],
 "buey": [
 "bou",
 "idi",
-"boi"
+"boi",
+"beef"
 ],
 "limpia": [
 "neteja",
 "garbitu",
-"limpa"
+"limpa",
+"clean"
 ],
 "pimienta": [
 "pebre",
 "piper",
-"pementa"
+"pementa",
+"pepper"
 ],
 "patata": [
 "patata",
 "patata",
-"pataca"
+"pataca",
+"potato"
 ],
 "patatas": [
 "patates",
 "patata",
-"patacas"
+"patacas",
+"potatoes"
 ],
 "ropa": [
 "roba",
 "arropa",
-"roupa"
+"roupa",
+"clothes"
 ],
 "semicurado": [
 "semicurat",
 "erdi-ondu",
-"semicurado"
+"semicurado",
+"semi-cured"
 ],
 "ibérica": [
 "ibèrica",
 "iberiar",
-"ibérica"
+"ibérica",
+"iberian"
 ],
 "dosis": [
 "dosis",
 "dosi",
+"doses",
 "doses"
 ],
 "pistacho": [
 "pistatxo",
 "pistatxo",
-"pistacho"
+"pistacho",
+"pistachio"
 ],
 "tostado": [
 "torrat",
 "txigortu",
-"torrado"
+"torrado",
+"toasted"
 ],
 "bote": [
 "pot",
 "pote",
-"bote"
+"bote",
+"pot"
 ],
 "picante": [
 "picant",
 "pikante",
-"picante"
+"picante",
+"spicy"
 ],
 "pera": [
 "pera",
 "udare",
-"pera"
+"pera",
+"pear"
 ],
 "rosa": [
 "rosa",
 "arrosa",
-"rosa"
+"rosa",
+"pink"
 ],
 "bombón": [
 "bombó",
 "bonboi",
-"bombón"
+"bombón",
+"chocolate"
 ],
 "pato": [
 "ànec",
 "ahate",
-"pato"
+"pato",
+"duck"
 ],
 "serrano": [
 "serrà",
 "serrano",
-"serrán"
+"serrán",
+"serrano"
 ],
 "aroma": [
 "aroma",
 "usain",
+"aroma",
 "aroma"
 ],
 "caja": [
 "caixa",
 "kutxa",
-"caixa"
+"caixa",
+"box"
 ],
 "higiénico": [
 "higiènic",
 "higieniko",
-"hixiénico"
+"hixiénico",
+"toilet"
 ],
 "anchoa": [
 "anxova",
 "antxoa",
-"anchoa"
+"anchoa",
+"anchovy"
 ],
 "anchoas": [
 "anxoves",
 "antxoa",
-"anchoas"
+"anchoas",
+"anchovies"
 ],
 "doble": [
 "doble",
 "bikoitz",
-"dobre"
+"dobre",
+"double"
 ],
 "semillas": [
 "llavors",
 "hazi",
-"sementes"
+"sementes",
+"seeds"
 ],
 "tradicional": [
 "tradicional",
 "tradiziozko",
-"tradicional"
+"tradicional",
+"traditional"
 ],
 "desnatada": [
 "desnatada",
 "gaingabetu",
-"desnatado"
+"desnatado",
+"skimmed"
 ],
 "añadido": [
 "afegit",
 "gehitu",
-"engadido"
+"engadido",
+"added"
 ],
 "energética": [
 "energètica",
 "energetiko",
-"enerxética"
+"enerxética",
+"energy"
 ],
 "zanahoria": [
 "pastanaga",
 "azenario",
-"cenoria"
+"cenoria",
+"carrot"
 ],
 "trufa": [
 "tòfona",
 "boilur",
-"trufa"
+"trufa",
+"truffle"
 ],
 "grano": [
 "gra",
 "ale",
-"gran"
+"gran",
+"bean"
 ],
 "tiras": [
 "tires",
 "zerrenda",
-"tiras"
+"tiras",
+"strips"
 ],
 "rellenos": [
 "farcits",
 "beteak",
-"recheos"
+"recheos",
+"filled"
 ],
 "secos": [
 "secs",
 "lehor",
-"secos"
+"secos",
+"dried"
 ],
 "clásico": [
 "clàssic",
 "klasiko",
-"clásico"
+"clásico",
+"classic"
 ],
 "basura": [
 "escombraries",
 "zabor",
-"lixo"
+"lixo",
+"rubbish"
 ],
 "congelado": [
 "congelat",
 "izoztu",
-"conxelado"
+"conxelado",
+"frozen"
 ],
 "lavanda": [
 "espígol",
 "izpilikua",
-"lavanda"
+"lavanda",
+"lavender"
 ],
 "adulto": [
 "adult",
 "heldu",
-"adulto"
+"adulto",
+"adult"
 ],
 "raza": [
 "raça",
 "arraza",
-"raza"
+"raza",
+"breed"
 ],
 "mujer": [
 "dona",
 "emakume",
-"muller"
+"muller",
+"women"
 ],
 "roja": [
 "vermella",
 "gorri",
-"vermella"
+"vermella",
+"red"
 ],
 "crujiente": [
 "cruixent",
 "kurruskari",
-"crocante"
+"crocante",
+"crunchy"
 ],
 "tropical": [
 "tropical",
 "tropikal",
+"tropical",
 "tropical"
 ],
 "calibre": [
 "calibre",
 "kalibre",
-"calibre"
+"calibre",
+"size"
 ],
 "total": [
 "total",
 "oso",
+"total",
 "total"
 ],
 "cacahuete": [
 "cacauet",
 "kakahuete",
-"cacahuete"
+"cacahuete",
+"peanut"
 ],
 "congelada": [
 "congelada",
 "izoztu",
-"conxelada"
+"conxelada",
+"frozen"
 ],
 "pastillas": [
 "pastilles",
 "pastila",
-"pastillas"
+"pastillas",
+"tablets"
 ],
 "avellana": [
 "avellana",
 "hurrbeltz",
-"abelá"
+"abelá",
+"hazelnut"
 ],
 "cocidas": [
 "cuites",
 "egosi",
-"cocidas"
+"cocidas",
+"cooked"
 ],
 "escabeche": [
 "escabetx",
 "eskabetxe",
-"escabeche"
+"escabeche",
+"pickled"
 ],
 "afeitar": [
 "afaitar",
 "bizarra kendu",
-"afeitar"
+"afeitar",
+"shaving"
 ],
 "algodón": [
 "cotó",
 "kotoi",
-"algodón"
+"algodón",
+"cotton"
 ],
 "proteínas": [
 "proteïnes",
 "proteina",
-"proteínas"
+"proteínas",
+"protein"
 ],
 "cocina": [
 "cuina",
 "sukalde",
-"cociña"
+"cociña",
+"kitchen"
 ],
 "hierbas": [
 "herbes",
 "belar",
-"herbas"
+"herbas",
+"herbs"
 ],
 "pescado": [
 "peix",
 "arrain",
-"peixe"
+"peixe",
+"fish"
 ],
 "quesos": [
 "formatges",
 "gazta",
-"queixos"
+"queixos",
+"cheeses"
 ],
 "rellena": [
 "farcida",
 "bete",
-"rechea"
+"rechea",
+"filled"
 ],
 "solar": [
 "solar",
 "eguzki",
-"solar"
+"solar",
+"sun"
 ],
 "rosado": [
 "rosat",
 "gorri",
-"rosado"
+"rosado",
+"rosé"
 ],
 "intenso": [
 "intens",
 "bizi",
-"intenso"
+"intenso",
+"intense"
 ],
 "barbacoa": [
 "barbacoa",
 "barbakoa",
-"grella"
+"grella",
+"barbecue"
 ],
 "alto": [
 "alt",
 "altu",
-"alto"
+"alto",
+"high"
 ],
 "avellanas": [
 "avellanes",
 "hurrbeltz",
-"abelás"
+"abelás",
+"hazelnuts"
 ],
 "medio": [
 "mitjà",
 "ertain",
-"medio"
+"medio",
+"medium"
 ],
 "corte": [
 "tall",
 "ebaki",
-"corte"
+"corte",
+"cut"
 ],
 "cremoso": [
 "cremós",
 "krematsu",
-"cremoso"
+"cremoso",
+"creamy"
 ],
 "fideos": [
 "fideus",
 "fideo",
-"fideos"
+"fideos",
+"noodles"
 ],
 "integrales": [
 "integrals",
 "integral",
-"integrais"
+"integrais",
+"wholemeal"
 ],
 "tierno": [
 "tendre",
 "gazte",
-"tenro"
+"tenro",
+"mild"
 ],
 "gelatina": [
 "gelatina",
 "gelatina",
-"xelatina"
+"xelatina",
+"jelly"
 ],
 "calabaza": [
 "carbassa",
 "kalabaza",
-"cabaza"
+"cabaza",
+"pumpkin"
 ],
 "espinacas": [
 "espinacs",
 "ziazerba",
-"espinacas"
+"espinacas",
+"spinach"
 ],
 "años": [
 "anys",
 "urte",
-"anos"
+"anos",
+"years"
 ],
 "noche": [
 "nit",
 "gau",
-"noite"
+"noite",
+"night"
 ],
 "nueces": [
 "nous",
 "intxaur",
-"noces"
+"noces",
+"walnuts"
 ],
 "pimentón": [
 "pebre roig",
 "piperrauts",
-"pementón"
+"pementón",
+"paprika"
 ],
 "canela": [
 "canyella",
 "kanela",
-"canela"
+"canela",
+"cinnamon"
 ],
 "hojas": [
 "fulles",
 "hosto",
-"follas"
+"follas",
+"leaves"
 ],
 "frambuesa": [
 "gerd",
 "mugurdi",
-"framboesa"
+"framboesa",
+"raspberry"
 ],
 "jengibre": [
 "gingebre",
 "jengibre",
-"xenxibre"
+"xenxibre",
+"ginger"
 ],
 "seco": [
 "sec",
 "lehor",
-"seco"
+"seco",
+"dry"
 ],
 "malla": [
 "malla",
 "sare",
-"malla"
+"malla",
+"net"
 ],
 "cristal": [
 "vidre",
 "beira",
-"cristal"
+"cristal",
+"glass"
 ],
 "tarro": [
 "pot",
 "pote",
-"tarro"
+"tarro",
+"jar"
 ],
 "capilar": [
 "capil·lar",
 "ile",
-"capilar"
+"capilar",
+"hair"
 ],
 "proteína": [
 "proteïna",
 "proteina",
-"proteína"
+"proteína",
+"protein"
 ],
 "fibra": [
 "fibra",
 "zuntz",
-"fibra"
+"fibra",
+"fibre"
 ],
 "piezas": [
 "peces",
 "pieza",
-"pezas"
+"pezas",
+"pieces"
 ],
 "bucal": [
 "bucal",
 "aho",
-"bucal"
+"bucal",
+"oral"
 ],
 "hombre": [
 "home",
 "gizon",
-"home"
+"home",
+"men"
 ],
 "sobres": [
 "sobres",
 "gutun-azal",
-"sobres"
+"sobres",
+"sachets"
 ],
 "bajo": [
 "baix",
 "gutxiko",
-"baixo"
+"baixo",
+"low"
 ],
 "vitamina": [
 "vitamina",
 "bitamina",
-"vitamina"
+"vitamina",
+"vitamin"
 ],
 "setas": [
 "bolets",
 "perretxiko",
-"cogomelos"
+"cogomelos",
+"mushrooms"
 ],
 "uva": [
 "raïm",
 "mahats",
-"uva"
+"uva",
+"grape"
 ],
 "casero": [
 "casolà",
 "etxeko",
-"caseiro"
+"caseiro",
+"homemade"
 ],
 "mar": [
 "mar",
 "itsaso",
-"mar"
+"mar",
+"sea"
 ],
 "clásica": [
 "clàssica",
 "klasiko",
-"clásica"
+"clásica",
+"classic"
 ],
 "horno": [
 "forn",
 "labe",
-"forno"
+"forno",
+"oven"
 ],
 "verdes": [
 "verds",
 "berde",
-"verdes"
+"verdes",
+"green"
 ],
 "desinfectante": [
 "desinfectant",
 "desinfektatzaile",
-"desinfectante"
+"desinfectante",
+"disinfectant"
 ],
 "porciones": [
 "porcions",
 "zati",
-"porcións"
+"porcións",
+"portions"
 ],
 "oscuro": [
 "fosc",
 "ilun",
-"escuro"
+"escuro",
+"dark"
 ],
 "pienso": [
 "pinso",
 "pentsu",
-"penso"
+"penso",
+"dry food"
 ],
 "uñas": [
 "ungles",
 "azazkal",
-"unllas"
+"unllas",
+"nails"
 ],
 "congeladas": [
 "congelades",
 "izoztu",
-"conxeladas"
+"conxeladas",
+"frozen"
 ],
 "rodajas": [
 "rodanxes",
 "xerra",
-"rodas"
+"rodas",
+"slices"
 ],
 "fuerte": [
 "fort",
 "indartsu",
-"forte"
+"forte",
+"strong"
 ],
 "tostadas": [
 "torrades",
 "txigortu",
-"torradas"
+"torradas",
+"toasted"
 ],
 "untar": [
 "untar",
 "igurtzi",
-"untar"
+"untar",
+"spread"
 ],
 "asado": [
 "rostit",
 "errea",
-"asado"
+"asado",
+"roast"
 ],
 "trozos": [
 "trossos",
 "zati",
-"anacos"
+"anacos",
+"chunks"
 ],
 "sensible": [
 "sensible",
 "sentikor",
-"sensible"
+"sensible",
+"sensitive"
 ],
 "redondo": [
 "rodó",
 "biribil",
-"redondo"
+"redondo",
+"round"
 ],
 "desnatado": [
 "desnatat",
 "gaingabetu",
-"desnatado"
+"desnatado",
+"skimmed"
 ],
 "molida": [
 "mòlta",
 "ehoa",
-"moída"
+"moída",
+"ground"
 ],
 "puro": [
 "pur",
 "huts",
-"puro"
+"puro",
+"pure"
 ],
 "bebé": [
 "nadó",
 "haur",
-"bebé"
+"bebé",
+"baby"
 ],
 "calcio": [
 "calci",
 "kaltzio",
-"calcio"
+"calcio",
+"calcium"
 ],
 "perejil": [
 "julivert",
 "perrexil",
-"perexil"
+"perexil",
+"parsley"
 ],
 "máquina": [
 "màquina",
 "makina",
-"máquina"
+"máquina",
+"machine"
 ],
 "capas": [
 "capes",
 "geruza",
-"capas"
+"capas",
+"layers"
 ],
 "salado": [
 "salat",
 "gazi",
-"salgado"
+"salgado",
+"salted"
 ],
 "congelados": [
 "congelats",
 "izoztu",
-"conxelados"
+"conxelados",
+"frozen"
 ],
 "viejo": [
 "vell",
 "zahar",
-"vello"
+"vello",
+"old"
 ],
 "cortada": [
 "tallada",
 "moztu",
-"cortada"
+"cortada",
+"cut"
 ],
 "cordero": [
 "xai",
 "arkume",
-"año"
+"año",
+"lamb"
 ],
 "mesa": [
 "taula",
 "mahai",
-"mesa"
+"mesa",
+"table"
 ],
 "copos": [
 "flocs",
 "maluta",
-"folerpas"
+"folerpas",
+"flakes"
 ],
 "manzanilla": [
 "camamilla",
 "kamamila",
-"manzanilla"
+"manzanilla",
+"camomile"
 ],
 "brillo": [
 "brillantor",
 "distira",
-"brillo"
+"brillo",
+"shine"
 ],
 "garrafa": [
 "garrafa",
 "garrafa",
-"garrafa"
+"garrafa",
+"large bottle"
 ],
 "flores": [
 "flors",
 "lore",
-"flores"
+"flores",
+"flowers"
 ],
 "hojaldre": [
 "pasta de full",
 "hostore",
-"follado"
+"follado",
+"puff pastry"
 ],
 "base": [
 "base",
 "oinarri",
+"base",
 "base"
 ],
 "mostaza": [
 "mostassa",
 "ziape",
-"mostaza"
+"mostaza",
+"mustard"
 ],
 "campo": [
 "camp",
 "landa",
-"campo"
+"campo",
+"country"
 ],
 "mano": [
 "mà",
 "esku",
-"man"
+"man",
+"hand"
 ],
 "pasas": [
 "panses",
 "mahaspasa",
-"pasas"
+"pasas",
+"raisins"
 ],
 "cruda": [
 "crua",
 "gordin",
-"crúa"
+"crúa",
+"raw"
 ],
 "boloñesa": [
 "bolonyesa",
 "boloniar",
-"boloñesa"
+"boloñesa",
+"bolognese"
 ],
 "blancos": [
 "blancs",
 "zuri",
-"brancos"
+"brancos",
+"white"
 ],
 "blancas": [
 "blanques",
 "zuri",
-"brancas"
+"brancas",
+"white"
 ],
 "membrillo": [
 "codony",
 "irasagar",
-"marmelo"
+"marmelo",
+"quince"
 ],
 "joven": [
 "jove",
 "gazte",
-"novo"
+"novo",
+"young"
 ],
 "romero": [
 "romaní",
 "erromero",
-"romeu"
+"romeu",
+"rosemary"
 ],
 "limpieza": [
 "neteja",
 "garbiketa",
-"limpeza"
+"limpeza",
+"cleaning"
 ],
 "cuidado": [
 "cura",
 "zaintza",
-"coidado"
+"coidado",
+"care"
 ],
 "elaborado": [
 "elaborat",
 "prestatu",
-"elaborado"
+"elaborado",
+"prepared"
 ],
 "finos": [
 "fins",
 "fin",
-"finos"
+"finos",
+"thin"
 ],
 "hoja": [
 "fulla",
 "hosto",
-"folla"
+"folla",
+"leaf"
 ],
 "verdura": [
 "verdura",
 "barazki",
-"verdura"
+"verdura",
+"vegetable"
 ],
 "fresas": [
 "maduixes",
 "marrubi",
-"amorodos"
+"amorodos",
+"strawberries"
 ],
 "refrescante": [
 "refrescant",
 "freskagarri",
-"refrescante"
+"refrescante",
+"refreshing"
 ],
 "fino": [
 "fi",
 "fin",
-"fino"
+"fino",
+"thin"
 ],
 "champiñones": [
 "xampinyons",
 "txanpinoi",
-"champiñóns"
+"champiñóns",
+"mushrooms"
 ],
 "mandarina": [
 "mandarina",
 "mandarina",
-"mandarina"
+"mandarina",
+"mandarin"
 ],
 "bellota": [
 "gla",
 "ezkur",
-"landra"
+"landra",
+"acorn-fed"
 ],
 "vegetales": [
 "vegetals",
 "landare",
-"vexetais"
+"vexetais",
+"vegetables"
 ],
 "pelo": [
 "cabell",
 "ile",
-"pelo"
+"pelo",
+"hair"
 ],
 "granel": [
 "granel",
 "ontziratu gabe",
-"granel"
+"granel",
+"loose"
 ],
 "cocidos": [
 "cuits",
 "egosi",
-"cocidos"
+"cocidos",
+"cooked"
 ],
 "tostados": [
 "torrats",
 "txigortu",
-"torrados"
+"torrados",
+"toasted"
 ],
 "saladas": [
 "salades",
 "gazi",
-"salgadas"
+"salgadas",
+"salted"
 ],
 "almíbar": [
 "almívar",
 "almibar",
-"almíbar"
+"almíbar",
+"syrup"
 ],
 "picada": [
 "picada",
 "xehatu",
-"picada"
+"picada",
+"minced"
 ],
 "protección": [
 "protecció",
 "babes",
-"protección"
+"protección",
+"protection"
 ],
 "artesana": [
 "artesana",
 "artisau",
-"artesá"
+"artesá",
+"artisan"
 ],
 "familiar": [
 "familiar",
 "familiako",
-"familiar"
+"familiar",
+"family"
 ],
 "ciruela": [
 "pruna",
 "aran",
-"ameixa"
+"ameixa",
+"plum"
 ],
 "sabores": [
 "gustos",
 "zapore",
-"sabores"
+"sabores",
+"flavours"
 ],
 "enteras": [
 "senceres",
 "oso",
-"enteiras"
+"enteiras",
+"whole"
 ],
 "sésamo": [
 "sèsam",
 "sesamo",
-"sésamo"
+"sésamo",
+"sesame"
 ],
 "crudo": [
 "cru",
 "gordin",
-"cru"
+"cru",
+"raw"
 ],
 "alcachofa": [
 "carxofa",
 "orburu",
-"alcachofa"
+"alcachofa",
+"artichoke"
 ],
 "conejo": [
 "conill",
 "untxi",
-"coello"
+"coello",
+"rabbit"
 ],
 "mediana": [
 "mitjana",
 "ertain",
-"mediana"
+"mediana",
+"medium"
 ],
 "caballa": [
 "verat",
 "berdel",
-"xarda"
+"xarda",
+"mackerel"
 ],
 "pequeña": [
 "petita",
 "txiki",
-"pequena"
+"pequena",
+"small"
 ],
 "reducido": [
 "reduït",
 "murriztu",
-"reducido"
+"reducido",
+"reduced"
 ],
 "naturales": [
 "naturals",
 "natural",
-"naturais"
+"naturais",
+"natural"
 ],
 "ligera": [
 "lleugera",
 "arin",
-"lixeira"
+"lixeira",
+"light"
 ],
 "gallega": [
 "gallega",
 "galiziar",
-"galega"
+"galega",
+"galician"
 ],
 "pulpa": [
 "polpa",
 "mami",
-"polpa"
+"polpa",
+"pulp"
 ],
 "exprimido": [
 "espremut",
 "estutu",
-"espremido"
+"espremido",
+"squeezed"
 ],
 "corteza": [
 "crosta",
 "azal",
-"cortiza"
+"cortiza",
+"crust"
 ],
 "tres": [
 "tres",
 "hiru",
-"tres"
+"tres",
+"three"
 ],
 "orégano": [
 "orenga",
 "oregano",
-"ourego"
+"ourego",
+"oregano"
 ],
 "refrigerada": [
 "refrigerada",
 "hoztu",
-"refrixerada"
+"refrixerada",
+"chilled"
 ],
 "albaricoque": [
 "albercoc",
 "albertiko",
-"albaricoque"
+"albaricoque",
+"apricot"
 ],
 "calabacín": [
 "carbassó",
 "kuiatxo",
-"cabaciña"
+"cabaciña",
+"courgette"
 ],
 "casera": [
 "casolana",
 "etxeko",
-"caseira"
+"caseira",
+"homemade"
 ],
 "manojo": [
 "manat",
 "sorta",
-"mollo"
+"mollo",
+"bunch"
 ],
 "cereza": [
 "cirera",
 "gerezi",
-"cereixa"
+"cereixa",
+"cherry"
 ],
 "piquillo": [
+"piquillo",
 "piquillo",
 "piquillo",
 "piquillo"
@@ -1923,634 +2307,761 @@
 "gallinas": [
 "gallines",
 "oilo",
-"galiñas"
+"galiñas",
+"hens"
 ],
 "bolsitas": [
 "bossetes",
 "poltsatxo",
-"bolsiñas"
+"bolsiñas",
+"tea bags"
 ],
 "rollo": [
 "rotllo",
 "bilkaki",
-"rolo"
+"rolo",
+"roll"
 ],
 "líquida": [
 "líquida",
 "likido",
-"líquida"
+"líquida",
+"liquid"
 ],
 "mixta": [
 "mixta",
 "misto",
-"mixta"
+"mixta",
+"mixed"
 ],
 "enteros": [
 "sencers",
 "oso",
-"enteiros"
+"enteiros",
+"whole"
 ],
 "moreno": [
 "morè",
 "beltzaran",
-"moreno"
+"moreno",
+"brown"
 ],
 "aluminio": [
 "alumini",
 "aluminio",
-"aluminio"
+"aluminio",
+"aluminium"
 ],
 "seca": [
 "seca",
 "lehor",
-"seca"
+"seca",
+"dry"
 ],
 "pieles": [
 "pells",
 "azal",
-"peles"
+"peles",
+"skins"
 ],
 "dulces": [
 "dolços",
 "gozo",
-"doces"
+"doces",
+"sweets"
 ],
 "pies": [
 "peus",
 "oin",
-"pés"
+"pés",
+"feet"
 ],
 "refrigerado": [
 "refrigerat",
 "hoztu",
-"refrixerado"
+"refrixerado",
+"chilled"
 ],
 "pastilla": [
 "pastilla",
 "pastila",
-"pastilla"
+"pastilla",
+"tablet"
 ],
 "macedonia": [
 "macedònia",
 "fruta-nahaski",
-"macedonia"
+"macedonia",
+"fruit salad"
 ],
 "sensibles": [
 "sensibles",
 "sentikor",
-"sensibles"
+"sensibles",
+"sensitive"
 ],
 "hígado": [
 "fetge",
 "gibel",
-"fígado"
+"fígado",
+"liver"
 ],
 "húmeda": [
 "humida",
 "heze",
-"húmida"
+"húmida",
+"wet"
 ],
 "latas": [
 "llaunes",
 "lata",
-"latas"
+"latas",
+"tins"
 ],
 "triturado": [
 "triturat",
 "birrindu",
-"triturado"
+"triturado",
+"crushed"
 ],
 "tubo": [
 "tub",
 "hodi",
-"tubo"
+"tubo",
+"tube"
 ],
 "rubia": [
 "rossa",
 "ilehori",
-"loura"
+"loura",
+"blonde"
 ],
 "fritos": [
 "fregits",
 "frijitu",
-"fritidos"
+"fritidos",
+"fried"
 ],
 "yema": [
 "rovell",
 "gorringo",
-"xema"
+"xema",
+"yolk"
 ],
 "adobado": [
 "adobat",
 "ongarritu",
-"adobado"
+"adobado",
+"marinated"
 ],
 "largo": [
 "llarg",
 "luze",
-"longo"
+"longo",
+"long"
 ],
 "centeno": [
 "sègol",
 "zekale",
-"centeo"
+"centeo",
+"rye"
 ],
 "labios": [
 "llavis",
 "ezpain",
-"beizos"
+"beizos",
+"lips"
 ],
 "duro": [
 "dur",
 "gogor",
-"duro"
+"duro",
+"hard"
 ],
 "adultos": [
 "adults",
 "heldu",
-"adultos"
+"adultos",
+"adults"
 ],
 "neutro": [
 "neutre",
 "neutro",
-"neutro"
+"neutro",
+"neutral"
 ],
 "troceado": [
 "trossejat",
 "zatitu",
-"troceado"
+"troceado",
+"chopped"
 ],
 "negras": [
 "negres",
 "beltz",
-"negras"
+"negras",
+"black"
 ],
 "dados": [
 "daus",
 "dado",
-"dados"
+"dados",
+"diced"
 ],
 "cocinar": [
 "cuinar",
 "sukaldatu",
-"cociñar"
+"cociñar",
+"cooking"
 ],
 "higiene": [
 "higiene",
 "higiene",
-"hixiene"
+"hixiene",
+"hygiene"
 ],
 "marisco": [
 "marisc",
 "itsaski",
-"marisco"
+"marisco",
+"seafood"
 ],
 "asada": [
 "rostida",
 "errea",
-"asada"
+"asada",
+"roasted"
 ],
 "madera": [
 "fusta",
 "egur",
-"madeira"
+"madeira",
+"wood"
 ],
 "amarillo": [
 "groc",
 "hori",
-"amarelo"
+"amarelo",
+"yellow"
 ],
 "perfumado": [
 "perfumat",
 "lurrindu",
-"perfumado"
+"perfumado",
+"scented"
 ],
 "granada": [
 "magrana",
 "granada",
-"granada"
+"granada",
+"pomegranate"
 ],
 "cáscara": [
 "closca",
 "azal",
-"casca"
+"casca",
+"shell"
 ],
 "empanadillas": [
 "crestes",
 "enpanadatxo",
-"empanadillas"
+"empanadillas",
+"pasties"
 ],
 "amarilla": [
 "groga",
 "hori",
-"amarela"
+"amarela",
+"yellow"
 ],
 "pequeño": [
 "petit",
 "txiki",
-"pequeno"
+"pequeno",
+"small"
 ],
 "frescas": [
 "fresques",
 "fresko",
-"frescas"
+"frescas",
+"fresh"
 ],
 "mediano": [
 "mitjà",
 "ertain",
-"mediano"
+"mediano",
+"medium"
 ],
 "grandes": [
 "grans",
 "handi",
-"grandes"
+"grandes",
+"large"
 ],
 "rojas": [
 "vermelles",
 "gorri",
-"vermellas"
+"vermellas",
+"red"
 ],
 "mascotas": [
 "mascotes",
 "maskota",
-"mascotas"
+"mascotas",
+"pets"
 ],
 "crujientes": [
 "cruixents",
 "kurruskari",
-"crocantes"
+"crocantes",
+"crunchy"
 ],
 "frita": [
 "fregida",
 "frijitu",
-"fritida"
+"fritida",
+"fried"
 ],
 "condensada": [
 "condensada",
 "kondentsatu",
-"condensada"
+"condensada",
+"condensed"
 ],
 "fundido": [
 "fos",
 "urtu",
-"fundido"
+"fundido",
+"melted"
 ],
 "peladas": [
 "pelades",
 "zuritu",
-"peladas"
+"peladas",
+"peeled"
 ],
 "hogar": [
 "llar",
 "etxe",
-"fogar"
+"fogar",
+"home"
 ],
 "colores": [
 "colors",
 "kolore",
-"cores"
+"cores",
+"colours"
 ],
 "curada": [
 "curada",
 "ondu",
-"curada"
+"curada",
+"cured"
 ],
 "litros": [
 "litres",
 "litro",
-"litros"
+"litros",
+"litres"
 ],
 "anacardos": [
 "anacards",
 "anakardo",
-"anacardos"
+"anacardos",
+"cashews"
 ],
 "gambas": [
 "gambes",
 "ganba",
-"gambas"
+"gambas",
+"prawns"
 ],
 "salada": [
 "salada",
 "gazi",
-"salgada"
+"salgada",
+"salted"
 ],
 "hielo": [
 "gel",
 "izotz",
-"xeo"
+"xeo",
+"ice"
 ],
 "ahumada": [
 "fumada",
 "ketu",
-"afumada"
+"afumada",
+"smoked"
 ],
 "catalana": [
 "catalana",
 "katalan",
-"catalá"
+"catalá",
+"catalan"
 ],
 "ensaladas": [
 "amanides",
 "entsalada",
-"ensaladas"
+"ensaladas",
+"salads"
 ],
 "ensalada": [
 "amanida",
 "entsalada",
-"ensalada"
+"ensalada",
+"salad"
 ],
 "americana": [
 "americana",
 "amerikar",
-"americana"
+"americana",
+"american"
 ],
 "ave": [
 "au",
 "hegazti",
-"ave"
+"ave",
+"poultry"
 ],
 "postres": [
 "postres",
 "postre",
-"sobremesas"
+"sobremesas",
+"desserts"
 ],
 "niños": [
 "nens",
 "haur",
-"nenos"
+"nenos",
+"children"
 ],
 "lavadora": [
 "rentadora",
 "garbigailu",
-"lavadora"
+"lavadora",
+"washing machine"
 ],
 "vidrio": [
 "vidre",
 "beira",
-"vidro"
+"vidro",
+"glass"
 ],
 "manchas": [
 "taques",
 "orban",
-"manchas"
+"manchas",
+"stains"
 ],
 "rebanadas": [
 "llesques",
 "xerra",
-"rebandas"
+"rebandas",
+"slices"
 ],
 "cero": [
 "zero",
 "zero",
-"cero"
+"cero",
+"zero"
 ],
 "tomillo": [
 "farigola",
 "ezkai",
-"tomiño"
+"tomiño",
+"thyme"
 ],
 "calamares": [
 "calamars",
 "txipiroi",
-"luras"
+"luras",
+"squid"
 ],
 "manchego": [
 "manxec",
 "manchegoar",
+"manchego",
 "manchego"
 ],
 "sandía": [
 "síndria",
 "angurria",
-"sandía"
+"sandía",
+"watermelon"
 ],
 "mopa": [
 "mopa",
 "mopa",
-"mopa"
+"mopa",
+"mop"
 ],
 "marinado": [
 "marinat",
 "marinatu",
-"marinado"
+"marinado",
+"marinated"
 ],
 "curry": [
 "curri",
+"curry",
 "curry",
 "curry"
 ],
 "bocadillo": [
 "entrepà",
 "ogitarteko",
-"bocadillo"
+"bocadillo",
+"sandwich"
 ],
 "frescos": [
 "frescos",
 "fresko",
-"frescos"
+"frescos",
+"fresh"
 ],
 "cuerpo": [
 "cos",
 "gorputz",
-"corpo"
+"corpo",
+"body"
 ],
 "filetes": [
 "filets",
 "xerra",
-"filetes"
+"filetes",
+"fillets"
 ],
 "pechuga": [
 "pit",
 "bularki",
-"peituga"
+"peituga",
+"breast"
 ],
 "salchichas": [
 "salsitxes",
 "saltxitxa",
-"salchichas"
+"salchichas",
+"sausages"
 ],
 "pimientos": [
 "pebrots",
 "piper",
-"pementos"
+"pementos",
+"peppers"
 ],
 "lentejas": [
 "llenties",
 "dilista",
-"lentellas"
+"lentellas",
+"lentils"
 ],
 "garbanzos": [
 "cigrons",
 "txitxirio",
-"garavanzos"
+"garavanzos",
+"chickpeas"
 ],
 "judías": [
 "mongetes",
 "babarrun",
-"fabas"
+"fabas",
+"beans"
 ],
 "guisantes": [
 "pèsols",
 "ilar",
-"chícharos"
+"chícharos",
+"peas"
 ],
 "aceitunas": [
 "olives",
 "oliba",
-"olivas"
+"olivas",
+"olives"
 ],
 "mermelada": [
 "melmelada",
 "marmelada",
-"marmelada"
+"marmelada",
+"jam"
 ],
 "harina": [
 "farina",
 "irin",
-"fariña"
+"fariña",
+"flour"
 ],
 "levadura": [
 "llevat",
 "legamia",
-"fermento"
+"fermento",
+"yeast"
 ],
 "magdalenas": [
 "magdalenes",
 "madalena",
-"magdalenas"
+"magdalenas",
+"muffins"
 ],
 "lechuga": [
 "enciam",
 "letxuga",
-"leituga"
+"leituga",
+"lettuce"
 ],
 "tomates": [
 "tomàquets",
 "tomate",
-"tomates"
+"tomates",
+"tomatoes"
 ],
 "cebollas": [
 "cebes",
 "tipula",
-"cebolas"
+"cebolas",
+"onions"
 ],
 "pimiento": [
 "pebrot",
 "piper",
-"pemento"
+"pemento",
+"pepper"
 ],
 "calamar": [
 "calamar",
 "txipiroi",
-"lura"
+"lura",
+"squid"
 ],
 "pulpo": [
 "pop",
 "olagarro",
-"polbo"
+"polbo",
+"octopus"
 ],
 "mejillones": [
 "musclos",
 "muskuilu",
-"mexillóns"
+"mexillóns",
+"mussels"
 ],
 "sardinas": [
 "sardines",
 "sardina",
-"sardiñas"
+"sardiñas",
+"sardines"
 ],
 "gambón": [
 "gambot",
 "ganba handi",
-"gambón"
+"gambón",
+"king prawn"
 ],
 "langostinos": [
 "llagostins",
 "otarrainxka",
-"lagostinos"
+"lagostinos",
+"king prawns"
 ],
 "pan de molde": [
 "pa de motlle",
 "moldeko ogi",
-"pan de forma"
+"pan de forma",
+"sliced bread"
 ],
 "papel": [
 "paper",
 "paper",
-"papel"
+"papel",
+"paper"
 ],
 "servilletas": [
 "tovallons",
 "ezpainzapi",
-"panos"
+"panos",
+"napkins"
 ],
 "toallitas": [
 "tovalloletes",
 "toallatxo",
-"toalliñas"
+"toalliñas",
+"wipes"
 ],
 "pañales": [
 "bolquers",
 "pixoihal",
-"cueiros"
+"cueiros",
+"nappies"
 ],
 "suavizante": [
 "suavitzant",
 "leungarri",
-"suavizante"
+"suavizante",
+"fabric softener"
 ],
 "lejía": [
 "lleixiu",
 "lixiba",
-"lixivia"
+"lixivia",
+"bleach"
 ],
 "fregasuelos": [
 "fregaterres",
 "zoru-garbigarri",
-"friegachans"
+"friegachans",
+"floor cleaner"
 ],
 "esponja": [
 "esponja",
 "belaki",
-"esponxa"
+"esponxa",
+"sponge"
 ],
 "arena": [
 "sorra",
 "harea",
-"area"
+"area",
+"cat litter"
 ],
 "comida": [
 "menjar",
 "janari",
-"comida"
+"comida",
+"food"
 ],
 "vinagre": [
 "vinagre",
 "ozpin",
-"vinagre"
+"vinagre",
+"vinegar"
 ],
 "mayonesa": [
 "maionesa",
 "maionesa",
-"maionesa"
+"maionesa",
+"mayonnaise"
 ],
 "ketchup": [
 "quètxup",
+"ketchup",
 "ketchup",
 "ketchup"
 ],
 "sopa": [
 "sopa",
 "zopa",
-"sopa"
+"sopa",
+"soup"
 ],
 "caldo": [
 "brou",
 "salda",
-"caldo"
+"caldo",
+"stock"
 ],
 "pizza": [
+"pizza",
 "pizza",
 "pizza",
 "pizza"
@@ -2558,99 +3069,119 @@
 "tortilla": [
 "truita",
 "tortilla",
-"tortilla"
+"tortilla",
+"omelette"
 ],
 "croquetas": [
 "croquetes",
 "kroketa",
-"croquetas"
+"croquetas",
+"croquettes"
 ],
 "empanada": [
 "empanada",
 "enpanada",
-"empanada"
+"empanada",
+"pie"
 ],
 "pollo asado": [
 "pollastre rostit",
 "oilasko errea",
-"polo asado"
+"polo asado",
+"roast chicken"
 ],
 "zumos": [
 "sucs",
 "zuku",
-"zumes"
+"zumes",
+"juices"
 ],
 "refrescos": [
 "refrescos",
 "freskagarri",
-"refrescos"
+"refrescos",
+"soft drinks"
 ],
 "cervezas": [
 "cerveses",
 "garagardo",
-"cervexas"
+"cervexas",
+"beers"
 ],
 "vinos": [
 "vins",
 "ardo",
-"viños"
+"viños",
+"wines"
 ],
 "sidra": [
 "sidra",
 "sagardo",
-"sidra"
+"sidra",
+"cider"
 ],
 "té": [
 "te",
 "te",
-"té"
+"té",
+"tea"
 ],
 "infusión": [
 "infusió",
 "infusio",
-"infusión"
+"infusión",
+"herbal tea"
 ],
 "cacahuetes": [
 "cacauets",
 "kakahuete",
-"cacahuetes"
+"cacahuetes",
+"peanuts"
 ],
 "patatas fritas": [
 "patates fregides",
 "patata frijitu",
-"patacas fritidas"
+"patacas fritidas",
+"crisps"
 ],
 "aceite de oliva": [
 "oli d'oliva",
 "oliba-olio",
-"aceite de oliva"
+"aceite de oliva",
+"olive oil"
 ],
 "mantequilla de cacahuete": [
 "mantega de cacauet",
 "kakahuete-gurin",
-"manteiga de cacahuete"
+"manteiga de cacahuete",
+"peanut butter"
 ],
 "yogures": [
 "iogurts",
 "jogurt",
-"iogures"
+"iogures",
+"yoghurts"
 ],
 "quesitos": [
 "formatgets",
 "gaztatxo",
-"queixiños"
+"queixiños",
+"cheese triangles"
 ],
 "jamón cocido": [
 "pernil cuit",
 "urdaiazpiko egosi",
-"xamón cocido"
+"xamón cocido",
+"cooked ham"
 ],
 "salchichón": [
 "salsitxó",
 "saltxitxoi",
+"salchichón",
 "salchichón"
 ],
 "fuet": [
+"fuet",
 "fuet",
 "fuet",
 "fuet"
@@ -2658,509 +3189,611 @@
 "lomo": [
 "llom",
 "solomo",
-"lombo"
+"lombo",
+"loin"
 ],
 "costillas": [
 "costelles",
 "saihets",
-"costelas"
+"costelas",
+"ribs"
 ],
 "chuletas": [
 "costelles",
 "txuleta",
-"chuletas"
+"chuletas",
+"chops"
 ],
 "hamburguesa": [
 "hamburguesa",
 "hanburgesa",
-"hamburguesa"
+"hamburguesa",
+"burger"
 ],
 "hamburguesas": [
 "hamburgueses",
 "hanburgesa",
-"hamburguesas"
+"hamburguesas",
+"burgers"
 ],
 "albóndigas": [
 "mandonguilles",
 "albondiga",
-"albóndegas"
+"albóndegas",
+"meatballs"
 ],
 "solomillo": [
 "filet",
 "solomo",
-"solombo"
+"solombo",
+"sirloin"
 ],
 "muslos": [
 "cuixes",
 "izter",
-"coxas"
+"coxas",
+"thighs"
 ],
 "contramuslos": [
 "contracuixes",
 "kontraizter",
-"contracoxas"
+"contracoxas",
+"thighs"
 ],
 "cuarto": [
 "quart",
 "laurden",
-"cuarto"
+"cuarto",
+"quarter"
 ],
 "trasero": [
 "posterior",
 "atzeko",
-"traseiro"
+"traseiro",
+"hind"
 ],
 "filete": [
 "filet",
 "xerra",
-"filete"
+"filete",
+"steak"
 ],
 "pechugas": [
 "pits",
 "bularki",
-"peitugas"
+"peitugas",
+"breasts"
 ],
 "muslo": [
 "cuixa",
 "izter",
-"coxa"
+"coxa",
+"leg"
 ],
 "pata": [
 "pota",
 "hanka",
-"pata"
+"pata",
+"leg"
 ],
 "tarta": [
 "pastís",
 "tarta",
-"torta"
+"torta",
+"cake"
 ],
 "bizcocho": [
 "pa de pessic",
 "bizkotxo",
-"bizcoito"
+"bizcoito",
+"sponge cake"
 ],
 "croissant": [
 "croissant",
 "kruasan",
-"cruasán"
+"cruasán",
+"croissant"
 ],
 "donuts": [
 "dònuts",
 "donut",
-"donuts"
+"donuts",
+"doughnuts"
 ],
 "pan rallado": [
 "pa ratllat",
 "ogi birrindu",
-"pan relado"
+"pan relado",
+"breadcrumbs"
 ],
 "barra": [
 "barra",
 "barra",
-"barra"
+"barra",
+"baguette"
 ],
 "chapata": [
 "xapata",
 "txapata",
-"chapata"
+"chapata",
+"ciabatta"
 ],
 "bollos": [
 "brioixos",
 "opil",
-"bolos"
+"bolos",
+"buns"
 ],
 "flan": [
 "flam",
 "flana",
-"flan"
+"flan",
+"crème caramel"
 ],
 "natillas": [
 "natilles",
 "natilla",
-"natillas"
+"natillas",
+"custard"
 ],
 "arroz con leche": [
 "arròs amb llet",
 "esne-arroz",
-"arroz con leite"
+"arroz con leite",
+"rice pudding"
 ],
 "cuajada": [
 "quallada",
 "gatzatua",
-"callada"
+"callada",
+"junket"
 ],
 "bebidas": [
 "begudes",
 "edari",
-"bebidas"
+"bebidas",
+"drinks"
 ],
 "gaseosa": [
 "gasosa",
 "gaseosa",
-"gasosa"
+"gasosa",
+"lemonade"
 ],
 "tónica": [
 "tònica",
 "tonika",
-"tónica"
+"tónica",
+"tonic"
 ],
 "isotónica": [
 "isotònica",
 "isotoniko",
-"isotónica"
+"isotónica",
+"sports drink"
 ],
 "agua mineral": [
 "aigua mineral",
 "ur mineral",
-"auga mineral"
+"auga mineral",
+"mineral water"
 ],
 "zumo de naranja": [
 "suc de taronja",
 "laranja-zuku",
-"zume de laranxa"
+"zume de laranxa",
+"orange juice"
 ],
 "leche entera": [
 "llet sencera",
 "esne osoa",
-"leite enteiro"
+"leite enteiro",
+"whole milk"
 ],
 "leche semidesnatada": [
 "llet semidesnatada",
 "esne erdi-gaingabetua",
-"leite semidesnatado"
+"leite semidesnatado",
+"semi-skimmed milk"
 ],
 "leche desnatada": [
 "llet desnatada",
 "esne gaingabetua",
-"leite desnatado"
+"leite desnatado",
+"skimmed milk"
 ],
 "pan de barra": [
 "barra de pa",
 "ogi barra",
-"barra de pan"
+"barra de pan",
+"baguette"
 ],
 "pechuga de pavo": [
 "pit de gall dindi",
 "indioilar-bularki",
-"peituga de pavo"
+"peituga de pavo",
+"turkey breast"
 ],
 "pechuga de pollo": [
 "pit de pollastre",
 "oilasko-bularki",
-"peituga de polo"
+"peituga de polo",
+"chicken breast"
 ],
 "papel higiénico": [
 "paper higiènic",
 "komuneko paper",
-"papel hixiénico"
+"papel hixiénico",
+"toilet paper"
 ],
 "gel de ducha": [
 "gel de dutxa",
 "dutxako gel",
-"xel de ducha"
+"xel de ducha",
+"shower gel"
 ],
 "pasta de dientes": [
 "pasta de dents",
 "hortzetako pasta",
-"pasta de dentes"
+"pasta de dentes",
+"toothpaste"
 ],
 "cepillo de dientes": [
 "raspall de dents",
 "hortzetako eskuila",
-"cepillo de dentes"
+"cepillo de dentes",
+"toothbrush"
 ],
 "cepillo": [
 "raspall",
 "eskuila",
-"cepillo"
+"cepillo",
+"brush"
 ],
 "jabón": [
 "sabó",
 "xaboi",
-"xabón"
+"xabón",
+"soap"
 ],
 "agua oxigenada": [
 "aigua oxigenada",
 "ur oxigenatu",
-"auga osixenada"
+"auga osixenada",
+"hydrogen peroxide"
 ],
 "crema de cacao": [
 "crema de cacau",
 "kakao-krema",
-"crema de cacao"
+"crema de cacao",
+"chocolate spread"
 ],
 "helados": [
 "gelats",
 "izozki",
-"xeados"
+"xeados",
+"ice creams"
 ],
 "verdura congelada": [
 "verdura congelada",
 "barazki izoztu",
-"verdura conxelada"
+"verdura conxelada",
+"frozen vegetables"
 ],
 "sin lactosa": [
 "sense lactosa",
 "laktosarik gabe",
-"sen lactosa"
+"sen lactosa",
+"lactose-free"
 ],
 "sin gluten": [
 "sense gluten",
 "glutenik gabe",
-"sen glute"
+"sen glute",
+"gluten-free"
 ],
 "sin azúcar": [
 "sense sucre",
 "azukrerik gabe",
-"sen azucre"
+"sen azucre",
+"sugar-free"
 ],
 "sin alcohol": [
 "sense alcohol",
 "alkoholik gabe",
-"sen alcohol"
+"sen alcohol",
+"alcohol-free"
 ],
 "sin azúcares añadidos": [
 "sense sucres afegits",
 "azukre gehiturik gabe",
-"sen azucres engadidos"
+"sen azucres engadidos",
+"no added sugar"
 ],
 "de": [
 "de",
 "",
-"de"
+"de",
+""
 ],
 "del": [
 "del",
 "",
-"do"
+"do",
+""
 ],
 "y": [
 "i",
 "eta",
-"e"
+"e",
+""
 ],
 "en": [
 "en",
 "",
-"en"
+"en",
+""
 ],
 "al": [
 "al",
 "",
-"ao"
+"ao",
+""
 ],
 "la": [
 "la",
 "",
-"a"
+"a",
+""
 ],
 "el": [
 "el",
 "",
-"o"
+"o",
+""
 ],
 "los": [
 "els",
 "",
-"os"
+"os",
+""
 ],
 "las": [
 "les",
 "",
-"as"
+"as",
+""
 ],
 "a": [
 "a",
 "",
-"a"
+"a",
+""
 ],
 "o": [
 "o",
 "edo",
-"ou"
+"ou",
+""
 ],
 "melón": [
 "meló",
 "meloi",
-"melón"
+"melón",
+"melon"
 ],
 "entero": [
 "sencer",
 "oso",
-"enteiro"
+"enteiro",
+"whole"
 ],
 "loncheado": [
 "llescat",
 "xerratan",
-"en lonchas"
+"en lonchas",
+"sliced"
 ],
 "loncheada": [
 "llescada",
 "xerratan",
-"en lonchas"
+"en lonchas",
+"sliced"
 ],
 "cerezas": [
 "cireres",
 "gerezi",
-"cereixas"
+"cereixas",
+"cherries"
 ],
 "berenjena": [
 "albergínia",
 "alberjinia",
-"berenxena"
+"berenxena",
+"aubergine"
 ],
 "pepino": [
 "cogombre",
 "pepino",
-"pepino"
+"pepino",
+"cucumber"
 ],
 "macarrones": [
 "macarrons",
 "makarroi",
-"macarróns"
+"macarróns",
+"macaroni"
 ],
 "butifarra": [
 "botifarra",
 "butifarra",
-"butifarra"
+"butifarra",
+"botifarra"
 ],
 "costilla": [
 "costella",
 "saihets",
-"costela"
+"costela",
+"rib"
 ],
 "pastel": [
 "pastís",
 "pastel",
-"pastel"
+"pastel",
+"cake"
 ],
 "gramos": [
 "grams",
 "gramo",
-"gramos"
+"gramos",
+"grams"
 ],
 "porción": [
 "porció",
 "zati",
-"porción"
+"porción",
+"portion"
 ],
 "cortes": [
 "talls",
 "ebaki",
-"cortes"
+"cortes",
+"cuts"
 ],
 "intensidad": [
 "intensitat",
 "intentsitate",
-"intensidade"
+"intensidade",
+"intensity"
 ],
 "crecimiento": [
 "creixement",
 "hazkunde",
-"crecemento"
+"crecemento",
+"growth"
 ],
 "sueltas": [
 "soltes",
 "solte",
-"soltas"
+"soltas",
+"loose"
 ],
 "piñones": [
 "pinyons",
 "pinaziak",
-"piñóns"
+"piñóns",
+"pine nuts"
 ],
 "envase": [
 "envàs",
 "ontzi",
-"envase"
+"envase",
+"pack"
 ],
 "espuma": [
 "escuma",
 "apar",
-"escuma"
+"escuma",
+"foam"
 ],
 "lote": [
 "lot",
 "sorta",
-"lote"
+"lote",
+"lot"
 ],
 "boniato": [
 "moniato",
 "batata",
-"pataca doce"
+"pataca doce",
+"sweet potato"
 ],
 "rape": [
 "rap",
 "zapo",
-"peixe sapo"
+"peixe sapo",
+"monkfish"
 ],
 "rebozado": [
 "arrebossat",
 "arrautzaztatu",
-"rebozado"
+"rebozado",
+"battered"
 ],
 "deshidratado": [
 "deshidratat",
 "deshidratatu",
-"deshidratado"
+"deshidratado",
+"dried"
 ],
 "litro": [
 "litre",
 "litro",
-"litro"
+"litro",
+"litre"
 ],
 "azucarado": [
 "ensucrat",
 "azukredun",
-"azucrado"
+"azucrado",
+"sweetened"
 ],
 "selección": [
 "selecció",
 "hautaketa",
-"selección"
+"selección",
+"selection"
 ],
 "desalado": [
 "dessalat",
 "gezatu",
-"desalado"
+"desalado",
+"desalted"
 ],
 "macarrón": [
 "macarró",
 "makarroi",
-"macarrón"
+"macarrón",
+"macaroni"
 ],
 "espaguetis": [
 "espaguetis",
 "espagetiak",
-"espaguetes"
+"espaguetes",
+"spaghetti"
 ],
 "tallarines": [
 "tallarines",
 "talarin",
-"tallarines"
+"tallarines",
+"tagliatelle"
 ],
 "lasaña": [
 "lasanya",
 "lasaina",
-"lasaña"
+"lasaña",
+"lasagne"
 ],
 "pepinillos": [
 "cogombrets",
 "pepinilo",
-"pepiniños"
+"pepiniños",
+"gherkins"
 ],
 "pepinillo": [
 "cogombret",
 "pepinilo",
-"pepiniño"
+"pepiniño",
+"gherkin"
 ],
 "aguacate": [
 "alvocat",
 "ahuakate",
-"aguacate"
+"aguacate",
+"avocado"
 ],
 "kiwi": [
+"kiwi",
 "kiwi",
 "kiwi",
 "kiwi"
@@ -3168,514 +3801,617 @@
 "mandarinas": [
 "mandarines",
 "mandarina",
-"mandarinas"
+"mandarinas",
+"mandarins"
 ],
 "naranjas": [
 "taronges",
 "laranja",
-"laranxas"
+"laranxas",
+"oranges"
 ],
 "limones": [
 "llimones",
 "limoi",
-"limóns"
+"limóns",
+"lemons"
 ],
 "manzanas": [
 "pomes",
 "sagar",
-"mazás"
+"mazás",
+"apples"
 ],
 "plátanos": [
 "plàtans",
 "platano",
-"plátanos"
+"plátanos",
+"bananas"
 ],
 "peras": [
 "peres",
 "udare",
-"peras"
+"peras",
+"pears"
 ],
 "uvas": [
 "raïm",
 "mahats",
-"uvas"
+"uvas",
+"grapes"
 ],
 "fresones": [
 "maduixots",
 "marrubi",
-"amorodos"
+"amorodos",
+"strawberries"
 ],
 "puerro": [
 "porro",
 "porru",
-"porro"
+"porro",
+"leek"
 ],
 "puerros": [
 "porros",
 "porru",
-"porros"
+"porros",
+"leeks"
 ],
 "brócoli": [
 "bròquil",
 "brokoli",
-"brócoli"
+"brócoli",
+"broccoli"
 ],
 "coliflor": [
 "coliflor",
 "azalore",
-"coliflor"
+"coliflor",
+"cauliflower"
 ],
 "col": [
 "col",
 "aza",
-"repolo"
+"repolo",
+"cabbage"
 ],
 "judías verdes": [
 "mongetes tendres",
 "babarrun berde",
-"feixóns"
+"feixóns",
+"green beans"
 ],
 "champiñón": [
 "xampinyó",
 "txanpinoi",
-"champiñón"
+"champiñón",
+"mushroom"
 ],
 "ajos": [
 "alls",
 "baratxuri",
-"allos"
+"allos",
+"garlic"
 ],
 "leches": [
 "llets",
 "esne",
-"leites"
+"leites",
+"milks"
 ],
 "yogur natural": [
 "iogurt natural",
 "jogurt natural",
-"iogur natural"
+"iogur natural",
+"natural yoghurt"
 ],
 "cuñas": [
 "falques",
 "zati",
-"cuñas"
+"cuñas",
+"wedges"
 ],
 "trozo": [
 "tros",
 "zati",
-"anaco"
+"anaco",
+"piece"
 ],
 "mitades": [
 "meitats",
 "erdi",
-"metades"
+"metades",
+"halves"
 ],
 "filetes de merluza": [
 "filets de lluç",
 "legatz-xerra",
-"filetes de pescada"
+"filetes de pescada",
+"hake fillets"
 ],
 "salmón ahumado": [
 "salmó fumat",
 "izokin ketua",
-"salmón afumado"
+"salmón afumado",
+"smoked salmon"
 ],
 "bacalao desalado": [
 "bacallà dessalat",
 "bakailao gezatua",
-"bacallau desalgado"
+"bacallau desalgado",
+"desalted cod"
 ],
 "jamón serrano": [
 "pernil serrà",
 "urdaiazpiko serrano",
-"xamón serrán"
+"xamón serrán",
+"serrano ham"
 ],
 "queso curado": [
 "formatge curat",
 "gazta ondua",
-"queixo curado"
+"queixo curado",
+"cured cheese"
 ],
 "queso fresco": [
 "formatge fresc",
 "gazta freskoa",
-"queixo fresco"
+"queixo fresco",
+"fresh cheese"
 ],
 "queso rallado": [
 "formatge ratllat",
 "gazta birrindua",
-"queixo relado"
+"queixo relado",
+"grated cheese"
 ],
 "nata para cocinar": [
 "nata per cuinar",
 "sukaldatzeko esnegaina",
-"nata para cociñar"
+"nata para cociñar",
+"cooking cream"
 ],
 "aceite de girasol": [
 "oli de gira-sol",
 "ekilore-olio",
-"aceite de xirasol"
+"aceite de xirasol",
+"sunflower oil"
 ],
 "agua con gas": [
 "aigua amb gas",
 "ur gasduna",
-"auga con gas"
+"auga con gas",
+"sparkling water"
 ],
 "pan integral": [
 "pa integral",
 "ogi integrala",
-"pan integral"
+"pan integral",
+"wholemeal bread"
 ],
 "arroz redondo": [
 "arròs rodó",
 "arroz biribila",
-"arroz redondo"
+"arroz redondo",
+"round rice"
 ],
 "atún en aceite": [
 "tonyina en oli",
 "hegaluzea olioan",
-"atún en aceite"
+"atún en aceite",
+"tuna in oil"
 ],
 "tomate frito": [
 "tomàquet fregit",
 "tomate frijitua",
-"tomate fritido"
+"tomate fritido",
+"tomato sauce"
 ],
 "huevos camperos": [
 "ous de pagès",
 "baserriko arrautzak",
-"ovos camperos"
+"ovos camperos",
+"free-range eggs"
 ],
 "activo": [
 "actiu",
 "aktibo",
-"activo"
+"activo",
+"active"
 ],
 "cremosa": [
 "cremosa",
 "krematsu",
-"cremosa"
+"cremosa",
+"creamy"
 ],
 "asados": [
 "rostits",
 "erre",
-"asados"
+"asados",
+"roasted"
 ],
 "ahumados": [
 "fumats",
 "ketu",
-"afumados"
+"afumados",
+"smoked"
 ],
 "batido": [
 "batut",
 "irabiaki",
-"batido"
+"batido",
+"milkshake"
 ],
 "batidos": [
 "batuts",
 "irabiaki",
-"batidos"
+"batidos",
+"milkshakes"
 ],
 "mascarilla": [
 "mascareta",
 "maskara",
-"máscara"
+"máscara",
+"mask"
 ],
 "alubias": [
 "mongetes",
 "babarrun",
-"fabas"
+"fabas",
+"beans"
 ],
 "aceituna": [
 "oliva",
 "oliba",
-"oliva"
+"oliva",
+"olive"
 ],
 "acondicionador": [
 "condicionador",
 "girogarri",
-"acondicionador"
+"acondicionador",
+"conditioner"
 ],
 "barritas": [
 "barretes",
 "barratxo",
-"barriñas"
+"barriñas",
+"bars"
 ],
 "barrita": [
 "barreta",
 "barratxo",
-"barriña"
+"barriña",
+"bar"
 ],
 "caramelos": [
 "caramels",
 "karamelu",
-"caramelos"
+"caramelos",
+"sweets"
 ],
 "chicle": [
 "xiclet",
 "txikle",
-"chicle"
+"chicle",
+"chewing gum"
 ],
 "chicles": [
 "xiclets",
 "txikle",
-"chicles"
+"chicles",
+"chewing gum"
 ],
 "enjuague": [
 "esbandida",
 "ahoko garbigarri",
-"enxaugue"
+"enxaugue",
+"mouthwash"
 ],
 "tortitas": [
 "coquetes",
 "opiltxo",
-"galletas"
+"galletas",
+"rice cakes"
 ],
 "guantes": [
 "guants",
 "eskularru",
-"luvas"
+"luvas",
+"gloves"
 ],
 "guante": [
 "guant",
 "eskularru",
-"luva"
+"luva",
+"glove"
 ],
 "tarrito": [
 "potet",
 "potetxo",
-"tarriño"
+"tarriño",
+"baby food jar"
 ],
 "fiambre": [
 "embotit",
 "hestebete",
-"fiambre"
+"fiambre",
+"cold meat"
 ],
 "cocida": [
 "cuita",
 "egosi",
-"cocida"
+"cocida",
+"cooked"
 ],
 "golosinas": [
 "llaminadures",
 "litxarreria",
-"lambetadas"
+"lambetadas",
+"sweets"
 ],
 "puré": [
 "puré",
 "pure",
-"puré"
+"puré",
+"purée"
 ],
 "masa": [
 "massa",
 "ore",
-"masa"
+"masa",
+"dough"
 ],
 "postre": [
 "postres",
 "postre",
-"sobremesa"
+"sobremesa",
+"dessert"
 ],
 "loción": [
 "loció",
 "lozio",
-"loción"
+"loción",
+"lotion"
 ],
 "flúor": [
 "fluor",
 "fluor",
-"flúor"
+"flúor",
+"fluoride"
 ],
 "cubo": [
 "galleda",
 "ontzi",
-"balde"
+"balde",
+"bucket"
 ],
 "dorada": [
 "daurada",
 "urraburu",
-"dourada"
+"dourada",
+"sea bream"
 ],
 "rizos": [
 "rínxols",
 "kizkur",
-"rizos"
+"rizos",
+"curls"
 ],
 "laca": [
 "laca",
 "laka",
-"laca"
+"laca",
+"hairspray"
 ],
 "mejillón": [
 "musclo",
 "muskuilu",
-"mexillón"
+"mexillón",
+"mussel"
 ],
 "mejillon": [
 "musclo",
 "muskuilu",
-"mexillón"
+"mexillón",
+"mussel"
 ],
 "longaniza": [
 "llonganissa",
 "lukainka",
+"longaniza",
 "longaniza"
 ],
 "compresa": [
 "compresa",
 "konpresa",
-"compresa"
+"compresa",
+"sanitary pad"
 ],
 "compresas": [
 "compreses",
 "konpresa",
-"compresas"
+"compresas",
+"sanitary pads"
 ],
 "dentífrico": [
 "dentifrici",
 "hortzetako pasta",
-"dentífrico"
+"dentífrico",
+"toothpaste"
 ],
 "margarina": [
 "margarina",
 "margarina",
-"margarina"
+"margarina",
+"margarine"
 ],
 "bolsas": [
 "bosses",
 "poltsa",
-"bolsas"
+"bolsas",
+"bags"
 ],
 "bayeta": [
 "baieta",
 "zapi",
-"baeta"
+"baeta",
+"cloth"
 ],
 "bayetas": [
 "baietes",
 "zapi",
-"baetas"
+"baetas",
+"cloths"
 ],
 "palitos": [
 "pals",
 "makiltxo",
-"paus"
+"paus",
+"sticks"
 ],
 "empanado": [
 "arrebossat",
 "ogiztatu",
-"empanado"
+"empanado",
+"breaded"
 ],
 "surtido": [
 "assortit",
 "sorta",
-"sortido"
+"sortido",
+"assortment"
 ],
 "desechables": [
 "d'un sol ús",
 "erabili eta botatzeko",
-"desbotables"
+"desbotables",
+"disposable"
 ],
 "quitamanchas": [
 "llevataques",
 "orban-kentzaile",
-"quitamanchas"
+"quitamanchas",
+"stain remover"
 ],
 "discos": [
 "discos",
 "disko",
-"discos"
+"discos",
+"pads"
 ],
 "desmaquillantes": [
 "desmaquillants",
 "makillaje-kentzaile",
-"desmaquillantes"
+"desmaquillantes",
+"make-up remover"
 ],
 "desmaquilladoras": [
 "desmaquilladores",
 "makillaje-kentzaile",
-"desmaquilladoras"
+"desmaquilladoras",
+"make-up remover"
 ],
 "maquinilla": [
 "maquineta",
 "makinatxo",
-"maquiniña"
+"maquiniña",
+"razor"
 ],
 "canelones": [
 "canelons",
 "kaneloi",
-"canelóns"
+"canelóns",
+"cannelloni"
 ],
 "vermut": [
 "vermut",
 "bermut",
-"vermú"
+"vermú",
+"vermouth"
 ],
 "lejia": [
 "lleixiu",
 "lixiba",
-"lixivia"
+"lixivia",
+"bleach"
 ],
 "sandwich": [
 "sandvitx",
 "ogitarteko",
-"sándwich"
+"sándwich",
+"sandwich"
 ],
 "sándwich": [
 "sandvitx",
 "ogitarteko",
-"sándwich"
+"sándwich",
+"sandwich"
 ],
 "judias": [
 "mongetes",
 "babarrun",
-"fabas"
+"fabas",
+"beans"
 ],
 "regaliz": [
 "regalèssia",
 "erregaliz",
-"regaliz"
+"regaliz",
+"liquorice"
 ],
 "dátiles": [
 "dàtils",
 "datil",
-"dátiles"
+"dátiles",
+"dates"
 ],
 "sorbete": [
 "sorbet",
 "sorbete",
-"sorbete"
+"sorbete",
+"sorbet"
 ],
 "néctar": [
 "nèctar",
 "nektar",
-"néctar"
+"néctar",
+"nectar"
 ],
 "protector": [
 "protector",
 "babesle",
+"protector",
 "protector"
 ],
 "ligero": [
 "lleuger",
 "arin",
-"lixeiro"
+"lixeiro",
+"light"
 ],
 "alimento": [
 "aliment",
 "elikagai",
-"alimento"
+"alimento",
+"food"
 ],
 "fermentada": [
 "fermentada",
 "hartzitu",
-"fermentada"
+"fermentada",
+"fermented"
 ],
 "margaritas": [
 "margarides",
 "margarita",
-"margaridas"
+"margaridas",
+"daisies"
 ],
 "tirma": [
+"tirma",
 "tirma",
 "tirma",
 "tirma"
@@ -3683,19 +4419,23 @@
 "surtidos": [
 "assortits",
 "sorta",
-"sortidos"
+"sortidos",
+"assorted"
 ],
 "cuatro": [
 "quatre",
 "lau",
-"catro"
+"catro",
+"four"
 ],
 "empanadas": [
 "empanades",
 "enpanada",
-"empanadas"
+"empanadas",
+"pasties"
 ],
 "mousse": [
+"mousse",
 "mousse",
 "mousse",
 "mousse"
@@ -3703,152 +4443,182 @@
 "kéfir": [
 "quefir",
 "kefir",
-"kéfir"
+"kéfir",
+"kefir"
 ],
 "bífidus": [
 "bífidus",
 "bifidus",
-"bífidus"
+"bífidus",
+"bifidus"
 ],
 "antitranspirante": [
 "antitranspirant",
 "izerdi-kontrako",
-"antitranspirante"
+"antitranspirante",
+"antiperspirant"
 ],
 "jamon": [
 "pernil",
 "urdaiazpiko",
-"xamón"
+"xamón",
+"ham"
 ],
 "atun": [
 "tonyina",
 "hegaluze",
-"atún"
+"atún",
+"tuna"
 ],
 "solo": [
 "només",
 "bakarrik",
-"só"
+"só",
+"only"
 ],
 "partir": [
 "partir",
 "zatitu",
-"partir"
+"partir",
+"slicing"
 ],
 "flor": [
 "flor",
 "lore",
-"flor"
+"flor",
+"flower"
 ],
 "color": [
 "color",
 "kolore",
-"cor"
+"cor",
+"colour"
 ],
 "hidratación": [
 "hidratació",
 "hidratazio",
-"hidratación"
+"hidratación",
+"hydration"
 ],
 "láctea": [
 "làctia",
 "esneki",
-"láctea"
+"láctea",
+"dairy"
 ],
 "micelar": [
 "micel·lar",
 "mizelar",
-"micelar"
+"micelar",
+"micellar"
 ],
 "protege": [
 "protegeix",
 "babesten du",
-"protexe"
+"protexe",
+"protects"
 ],
 "cuida": [
 "cuida",
 "zaintzen du",
-"coida"
+"coida",
+"cares"
 ],
 "gragea": [
 "gragea",
 "gragea",
-"gragea"
+"gragea",
+"dragée"
 ],
 "mostrador": [
 "taulell",
 "salmahai",
-"mostrador"
+"mostrador",
+"counter"
 ],
 "fruta deshidratada": [
 "fruita deshidratada",
 "fruta deshidratatua",
-"froita deshidratada"
+"froita deshidratada",
+"dried fruit"
 ],
 "aproximadamente": [
 "aproximadament",
 "gutxi gorabehera",
-"aproximadamente"
+"aproximadamente",
+"approximately"
 ],
 "aproximado": [
 "aproximat",
 "gutxi gorabeherako",
-"aproximado"
+"aproximado",
+"approximate"
 ],
 "eléctrico": [
 "elèctric",
 "elektriko",
-"eléctrico"
+"eléctrico",
+"electric"
 ],
 "estilo": [
 "estil",
 "estilo",
-"estilo"
+"estilo",
+"style"
 ],
 "tipo": [
 "tipus",
 "mota",
-"tipo"
+"tipo",
+"type"
 ],
 "valor": [
 "valor",
 "balio",
-"valor"
+"valor",
+"value"
 ],
 "todo": [
 "tot",
 "dena",
-"todo"
+"todo",
+"all"
 ],
 "ácido": [
 "àcid",
 "azido",
-"ácido"
+"ácido",
+"acid"
 ],
 "encías": [
 "genives",
 "oi",
-"enxivas"
+"enxivas",
+"gums"
 ],
 "minerales": [
 "minerals",
 "mineral",
-"minerais"
+"minerais",
+"minerals"
 ],
 "tarritos": [
 "potets",
 "potetxo",
-"tarriños"
+"tarriños",
+"baby food jars"
 ],
 "fiambres": [
 "embotits",
 "hestebete",
-"fiambres"
+"fiambres",
+"cold meats"
 ],
 "aceitunas rellenas": [
 "olives farcides",
 "oliba beteak",
-"olivas recheas"
+"olivas recheas",
+"stuffed olives"
 ]
 },
 "ca": {

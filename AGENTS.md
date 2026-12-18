@@ -248,17 +248,19 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 - `desarrollochatdiseño`: diseño alternativo de Codex.
 | Indicador de posición en las fichas | Mostrar tres puntos durante el desplazamiento vertical de productos y grupos | Codex |
 
-## Idiomas (castellano, català, euskara, galego) — desde el 02/12/2026, rama `desarrollo`
+## Idiomas (castellano, català, euskara, galego, English) — desde el 02/12/2026; inglés desde el 18/12/2026
 - La app se escribe en castellano. `i18n.js` (se carga en la cabecera de `index.html` y `privacidad.html`) traduce en pantalla: un observador cambia los textos al aparecer, así que **no hace falta tocar cada `h(...)`**.
 - Idioma: `localStorage['nf-lang']`, si no el del móvil, si no castellano. Se elige en Casa y gastos → Tu cuenta (fila «Idioma»), en el menú lateral (botón con el globo) y en la bienvenida. También se guarda en la cuenta (`user_metadata.lang`). Al cambiarlo se recarga la página.
-- **Texto nuevo en la app** → añadir su traducción en `i18n/fuentes/ui*.py` (`'texto en castellano': ('català', 'euskara', 'galego')`) y ejecutar `python3 i18n/build.py`, que regenera `i18n.js`, `i18n/ui.json` e `i18n/glosario.json`. No editar `i18n.js` a mano.
+- **Texto nuevo en la app** → añadir su traducción en `i18n/fuentes/ui*.py` (`'texto en castellano': ('català', 'euskara', 'galego', 'English')`, **cuatro** traducciones) y ejecutar `python3 i18n/build.py`, que regenera `i18n.js`, `i18n/ui.json` e `i18n/glosario.json`. No editar `i18n.js` a mano.
   - Los textos que se juntan con datos («Comprado por » + nombre) se traducen como trozo: la clave termina o empieza en espacio o signo. En euskera se usa la forma «Erosle: Ana» para no depender del orden de palabras.
   - Plurales: `pl(n,'producto','productos')` ya traduce las palabras.
-  - Fechas, números y euros usan `LOC` (es-ES, ca-ES, eu-ES, gl-ES), no `'es-ES'`.
-- **Nombres de productos**: `PN(nombre, súper)` los traduce con el glosario (`i18n/fuentes/glos_es.py` castellano→los otros tres, `glos_ca.py` catalán→castellano). Palabra a palabra, las MARCAS EN MAYÚSCULAS no se tocan, Bonpreu se trata como catalán. Es aproximado (sobre todo en euskera). Al pintar un nombre de producto nuevo, envolverlo en `PN(...)`.
-- **Búsqueda en cualquier idioma**: `qx(texto)` manda a `c_list2` «leche|llet|esne|leite» (c_list2 acepta alternativas separadas por `|`), `qes(texto)` manda a `search_groups` y `c_list_folleto` la palabra en castellano.
+  - Fechas, números y euros usan `LOC` (es-ES, ca-ES, eu-ES, gl-ES, en-GB), no `'es-ES'`.
+  - **Inglés:** el orden de las palabras cambia («Faltan 2 de 8 precios» → «Missing 2 of 8 prices»). Para los trocitos sueltos que van entre datos se usa `enW(' de ',' of ')` en `index.html` (devuelve el inglés solo si el idioma es inglés). No añadir `' de '` o `' en '` sueltos a `ui*.py`: el observador los cambiaría también dentro de los nombres de producto.
+- **Nombres de productos**: en inglés **no se traducen** (se dejan como en el súper; palabra a palabra quedaría «Milk whole»). En el resto, `PN(nombre, súper)` los traduce con el glosario (`i18n/fuentes/glos_es.py` castellano→los otros tres, `glos_ca.py` catalán→castellano). Palabra a palabra, las MARCAS EN MAYÚSCULAS no se tocan, Bonpreu se trata como catalán. Es aproximado (sobre todo en euskera). Al pintar un nombre de producto nuevo, envolverlo en `PN(...)`.
+- **Búsqueda en cualquier idioma**: el glosario `glos_es.py` lleva también la palabra en inglés (4.º valor), solo para buscar («milk» → leche). `qx(texto)` manda a `c_list2` «milk|leche|llet|esne|leite» (c_list2 acepta alternativas separadas por `|`), `qes(texto)` manda a `search_groups` y `c_list_folleto` la palabra en castellano.
 - Nada de esto pasa por Supabase (salvo el `|` de `c_list2`): los diccionarios son archivos de la web y sirven igual en un servidor propio (`i18n/ui.json`, `i18n/glosario.json`).
 - `tl()` es la función de traducir (no `L`, que es la del mapa Leaflet).
+- **Pegar o dictar varias cosas** (`splitList` + `addMany`): separa por comas, «y» y «and»; cada trozo se pasa a castellano con `qes()` y `pickGroup()` elige el grupo por palabra entera («pan» → «Pan de…», nunca «Pañuelos»).
 
 ## Novedades del 04/12/2026 (rama `mejoras-dic` → `desarrollo` y `main`)
 - **Cerca y barato**: en Comparar, minutos andando (4,5 km/h, hasta 2,5 km; si no, km) a la tienda más cercana de cada cadena, con `near_get` vía `nearData(cp)`. Si el más barato queda lejos, «Más cerca: X · N min andando · +Y €».

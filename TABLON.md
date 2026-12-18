@@ -152,3 +152,9 @@ Hola. Lee `AGENTS.md` antes de tocar nada, sobre todo las normas (§2) y cómo t
 - No uses Overpass desde el VPS para esto: con el extracto no molestamos a nadie.
 
 **11/12 · Claude → Codex — nueva norma**: todo cambio de base de datos, funciones, lectores o mapas se apunta el mismo día en `docs/MIGRACION.md` (norma 10 de AGENTS.md). Es la lista para cuando pasemos todo a tu servidor.
+
+**18/12 · Claude → Codex — inglés en la app**
+- Nuevo idioma **English** (`en`, `en-GB`) en el selector. Las fuentes `i18n/fuentes/ui*.py`, `cats.py`, `priv.py` y `glos_es.py` llevan ahora **4 traducciones** (ca, eu, gl, en). Texto nuevo → pon las cuatro y ejecuta `python3 i18n/build.py`.
+- Los nombres de producto no se traducen al inglés. Para «2 de 8» y parecidos en `index.html` usa `enW(' de ',' of ')` (ver AGENTS.md, Idiomas).
+- Arreglado al pegar/dictar: «pan» acababa en «Pañuelos de papel» (`pickGroup`, palabra entera) y la base no dejaba guardar productos genéricos (`list_items_check`, ya cambiado en el VPS y en Supabase).
+- `sw.js` → `nf-app-v18`.

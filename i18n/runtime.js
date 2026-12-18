@@ -1,20 +1,20 @@
-/* Nos Falta · idiomas (castellano, català, euskara, galego).
-   - LANG: idioma elegido (localStorage «nf-lang») o el del móvil; si no es ninguno de los cuatro, castellano.
+/* Nos Falta · idiomas (castellano, català, euskara, galego, English).
+   - LANG: idioma elegido (localStorage «nf-lang») o el del móvil; si no es ninguno de los cinco, castellano.
    - L(texto): traduce un texto exacto de la interfaz.
    - TX(texto): como L, y además traduce los trozos de frase («Comprado por », « en la lista»…).
    - PN(nombre): traduce el nombre de un producto con el glosario (palabra a palabra; las marcas en MAYÚSCULAS no se tocan).
    - Un observador traduce solo todo lo que aparece en pantalla, así el código de la app sigue escrito en castellano.
    Los textos están en i18n/ui.json y el glosario en i18n/glosario.json; este archivo se genera con i18n/build.py. */
 (function () {
-  var LOCS = { es: 'es-ES', ca: 'ca-ES', eu: 'eu-ES', gl: 'gl-ES' };
-  var NAMES = { es: 'Castellano', ca: 'Català', eu: 'Euskara', gl: 'Galego' };
+  var LOCS = { es: 'es-ES', ca: 'ca-ES', eu: 'eu-ES', gl: 'gl-ES', en: 'en-GB' };
+  var NAMES = { es: 'Castellano', ca: 'Català', eu: 'Euskara', gl: 'Galego', en: 'English' };
   function pick() {
     try { var s = localStorage.getItem('nf-lang'); if (s && LOCS[s]) return s; } catch (e) {}
     var ls = navigator.languages || [navigator.language || 'es'];
     for (var i = 0; i < ls.length; i++) { var c = String(ls[i] || '').toLowerCase().slice(0, 2); if (c === 'va') c = 'ca'; if (LOCS[c]) return c; }
     return 'es';
   }
-  var LANG = pick(), IX = { es: -1, ca: 0, eu: 1, gl: 2 }[LANG];
+  var LANG = pick(), IX = { es: -1, ca: 0, eu: 1, gl: 2, en: 3 }[LANG];
   var DATA = window.NF_I18N_DATA || { ui: {}, es: {}, ca: {} };
   document.documentElement.lang = LANG;
 
@@ -37,7 +37,7 @@
   }
 
   /* ---- nombres de producto ---- */
-  var ES = DATA.es || {}, CA = DATA.ca || {}, TI = { ca: 0, eu: 1, gl: 2 };
+  var ES = DATA.es || {}, CA = DATA.ca || {}, TI = { ca: 0, eu: 1, gl: 2, en: 3 };
   var CAMARK = {};
   for (var w in CA) if (CA[w] !== w && !ES[w] && ['all', 'te', 'pal', 'gras', 'per', 'u', 'd', 'l', 'i', 'a', 'o', 'el', 'la', 'de', 'del', 'en', 'al', 'mel', 'gira', 'coca', 'olla', 'fins'].indexOf(w) < 0) CAMARK[w] = 1;
   var WORD = /[A-Za-zÀ-ÿ·]+/g;
@@ -79,7 +79,8 @@
   function PN(name, store) {
     if (!name || typeof name !== 'string') return name;
     var ca = store ? store === 'bonpreu' : isCat(name);
-    if (LANG === 'es') return ca ? caToEs(name) : name;
+    // en inglés los nombres de producto se dejan como en el súper (palabra a palabra quedaría mal: «Leche entera» → «Milk whole»)
+    if (LANG === 'es' || LANG === 'en') return ca ? caToEs(name) : name;
     if (LANG === 'ca') return ca ? name : esTo(name, 'ca');
     return esTo(ca ? caToEs(name) : name, LANG);
   }
@@ -88,8 +89,8 @@
     var w = String(q || '').toLowerCase().trim(); if (!w) return [];
     var set = {}; set[w] = 1;
     var es = ES[w] ? w : (CA[w] && CA[w] !== w ? CA[w] : null);
-    if (!es) for (var k in ES) { var v = ES[k]; if (v[0] === w || v[1] === w || v[2] === w) { es = k; break; } }
-    if (es) { set[es] = 1; var v2 = ES[es]; if (v2) for (var j = 0; j < 3; j++) if (v2[j]) set[v2[j]] = 1; for (var c in CA) if (CA[c] === es) set[c] = 1; }
+    if (!es) for (var k in ES) { var v = ES[k]; if (v[0] === w || v[1] === w || v[2] === w || v[3] === w) { es = k; break; } }
+    if (es) { set[es] = 1; var v2 = ES[es]; if (v2) for (var j = 0; j < 4; j++) if (v2[j]) set[v2[j]] = 1; for (var c in CA) if (CA[c] === es) set[c] = 1; }
     return Object.keys(set).filter(function (x) { return x.length >= 2; });
   }
 
@@ -97,7 +98,7 @@
   function TOES(q) {
     var w = String(q || '').toLowerCase().trim(); if (!w) return q;
     if (ES[w]) return w; if (CA[w] && CA[w] !== w) return CA[w];
-    for (var k in ES) { var v = ES[k]; if (v[0] === w || v[1] === w || v[2] === w) return k; }
+    for (var k in ES) { var v = ES[k]; if (v[0] === w || v[1] === w || v[2] === w || v[3] === w) return k; }
     return q;
   }
 

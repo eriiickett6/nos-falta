@@ -8,7 +8,7 @@ def load(p, name):
 ui = {}
 for f in ['ui1.py', 'ui2.py', 'ui3.py', 'ui4.py', 'cats.py', 'priv.py']:
     for k, v in load(f, 'T').items(): ui[k] = list(v)
-es = {k: list(v) for k, v in load('glos_es.py', 'G').items()}; es['para'] = ['per a', '', 'para']
+es = {k: list(v) for k, v in load('glos_es.py', 'G').items()}; es['para'] = ['per a', '', 'para', 'for']
 ca = load('glos_ca.py', 'C')
 json.dump(ui, open(os.path.join(B, 'ui.json'), 'w'), ensure_ascii=False, indent=0)
 json.dump({'es': es, 'ca': ca}, open(os.path.join(B, 'glosario.json'), 'w'), ensure_ascii=False, indent=0)
