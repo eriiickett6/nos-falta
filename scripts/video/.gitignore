@@ -1,0 +1,5 @@
+raw/
+raw.webm
+package/
+*.tgz
+supabase.js

@@ -56,6 +56,7 @@ Base del catálogo (db-cat)
 | `supabase/functions/<nombre>/index.ts` | Código de cada edge function (copia de lo desplegado). |
 | `supabase/sql/*.sql` + `supabase/sql/README.md` | SQL y notas de las funciones de la base de datos. |
 | `memoria/` | Material de la memoria del proyecto. |
+| `memoria/nos-falta-video.mp4` + `scripts/video/` | Vídeo de presentación (vertical, ~80 s) y los scripts para regrabarlo en local con datos de ejemplo (ver `scripts/video/README.md`). |
 | `dist/` | Restos de Wix. No usar. |
 
 ### Frontend (index.html)
