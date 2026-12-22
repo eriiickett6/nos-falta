@@ -24,7 +24,7 @@ const BRANDS: [string, RegExp][] = [
   ['clarel', /cl[aà]rel/i], ['veritas', /veritas/i], ['lasirena', /la sirena/i], ['spargc', /\bspar\b/i],
   ['condis', /condis/i], ['carrefour', /carrefour/i], ['dia', /^(dia|dia\s*%|dia market|dia maxi|la plaza de dia)\b/i],
   ['alcampo', /alcampo|simply|sabeco/i], ['bonpreu', /bonpreu|esclat/i],
-  ['ahorramas', /ahorramas/i], ['gadis', /\bgadis\b/i], ['ametller', /ametller/i], ['froiz', /froiz/i], ['hiperdino', /hiper\s*dino/i],
+  ['ahorramas', /ahorramas/i], ['gadis', /\bgadis\b/i], ['ametller', /ametller/i], ['froiz', /froiz/i], ['hiperdino', /hiper\s*dino/i], ['primaprix', /prima\s*prix/i],
 ];
 const H = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' };
 const J = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: H });
@@ -52,7 +52,7 @@ Deno.serve(async (req) => {
     // un recuadro (s, w, n, e) cada vez, sin pedir todo de golpe (normas de uso de Overpass)
     const S = +body.s, W = +body.w, N = +body.n, E = +body.e;
     if (![S, W, N, E].every(Number.isFinite) || N - S > 2 || E - W > 2) return J({ error: 'recuadro_no_valido' }, 400);
-    const q = `[out:json][timeout:90];nwr["shop"~"^(supermarket|convenience|department_store|chemist|frozen_food)$"](${S},${W},${N},${E});out center tags;`;
+    const q = `[out:json][timeout:90];nwr["shop"~"^(supermarket|convenience|department_store|chemist|frozen_food|variety_store)$"](${S},${W},${N},${E});out center tags;`;
     const el = await overpass(q, 100000);
     if (!el) { await sb.from('import_config').upsert({ key: `fill_${S}_${W}`, value: 'error' }, { onConflict: 'key' }); return J({ error: 'overpass' }, 503); }
     const rows: any[] = [];
@@ -114,7 +114,7 @@ Deno.serve(async (req) => {
   const lat = +pc.lat, lon = +pc.lon, place = pc.place;
 
   // 2) supermercados alrededor
-  const q = `[out:json][timeout:25];nwr["shop"~"^(supermarket|convenience|department_store|chemist|frozen_food)$"](around:${R},${lat},${lon});out center tags 1500;`;
+  const q = `[out:json][timeout:25];nwr["shop"~"^(supermarket|convenience|department_store|chemist|frozen_food|variety_store)$"](around:${R},${lat},${lon});out center tags 1500;`;
   const el: any[] = (await overpass(q)) || [];
   if (!el.length) { if (hit && hit.lat) return J(out(hit)); return J({ error: 'mapa_no_disponible', cp, place, lat, lon }, 503); }
   const shops: any[] = [];

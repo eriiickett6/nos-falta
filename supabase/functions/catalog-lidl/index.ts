@@ -133,7 +133,7 @@ Deno.serve(async (req) => {
     if (body.reset && rows.length > 300) {
       const ids = rows.map(x => x.ext_id);
       const { data: act } = await sb.from('c_items').select('ext_id').eq('store', 'lidl').eq('active', true);
-      const gone = (act || []).map((x: any) => x.ext_id).filter((x: string) => !seen.has(x));
+      const gone = (act || []).map((x: any) => x.ext_id).filter((x: string) => !seen.has(x) && !x.startsWith('fl-')); // los «fl-» solo salen en el folleto
       for (let i = 0; i < gone.length; i += 200) await sb.from('c_items').update({ active: false }).eq('store', 'lidl').in('ext_id', gone.slice(i, i + 200));
       return J({ ok: true, products: ids.length, retired: gone.length });
     }
@@ -173,8 +173,8 @@ Deno.serve(async (req) => {
         if (row.store_cat) { const cs = row.store_cat.split('*'); for (let i = cs.length; i > 0 && !cat; i--) cat = catOf.get(cs.slice(0, i).join('*')) || null; }
         const up: any = { ...row, cat_id: cat, updated_at: new Date().toISOString(), price_src: row.price != null ? 'web' : null, price_date: null };
         if (!up.url) up.url = jobs.find((j: any) => j.ext_id === id)?.url;
-        if (row.price == null && srcOf.get(id) === 'openprices') {
-          // sin precio en Lidl pero con uno de Open Prices: se actualiza aparte sin tocar el precio (en bloque se borraría)
+        if (row.price == null && ['openprices', 'folleto', 'folleto_normal'].includes(srcOf.get(id) as string)) {
+          // sin precio en la web de Lidl pero con uno de Open Prices o de su folleto: se actualiza aparte sin tocar el precio (en bloque se borraría)
           const keep: any = { ...up }; for (const f of ['price', 'unit_price', 'unit', 'old_price', 'promo_until', 'promo_text', 'active', 'net_qty', 'net_unit', 'size_label', 'price_src', 'price_date']) delete keep[f];
           await sb.from('c_items').update(keep).eq('store', 'lidl').eq('ext_id', id); kept++; st.set(id, 'done'); continue;
         }

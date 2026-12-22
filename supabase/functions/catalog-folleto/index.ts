@@ -77,9 +77,11 @@ function parsePage(items: It[], vf: string, vt: string) {
   // fechas de la página: "Des del divendres 27/11 fins al 29/11" / "Desde el viernes 27/11 hasta el 29/11"
   const head = items.filter(i => i.h >= 12 && /\d{1,2}\/\d{1,2}/.test(i.s)).map(i => i.s).join(' ');
   const ds = [...head.matchAll(/(\d{1,2})\/(\d{1,2})/g)].map(m => [+m[1], +m[2]]);
-  const yr = Number(vf.slice(0, 4));
-  const iso = (dm: number[]) => `${yr}-${String(dm[1]).padStart(2, '0')}-${String(dm[0]).padStart(2, '0')}`;
-  const from = ds[0] ? iso(ds[0]) : vf, to = ds[1] ? iso(ds[1]) : vt;
+  // el año sale de las fechas del folleto: en el del 28/12 al 3/1, enero ya es del año siguiente
+  const iso = (dm: number[]) => { const md = `${String(dm[1]).padStart(2, '0')}-${String(dm[0]).padStart(2, '0')}`; const y0 = vf.slice(0, 4), y1 = vt.slice(0, 4); return `${y0 !== y1 && dm[1] < 7 ? y1 : y0}-${md}`; };
+  // solo fechas de dentro del folleto; si la página habla de dos tramos, se cogen la primera y la última (nunca al revés)
+  const dd = ds.map(iso).filter(x => x >= vf && x <= vt).sort();
+  const from = dd[0] || vf, to = dd.length > 1 && dd[dd.length - 1] > from ? dd[dd.length - 1] : vt;
   const out: any[] = [];
   const take = (b: any, p: any, how: string) => {
     p.used = true;
@@ -164,10 +166,15 @@ Deno.serve(async (req) => {
     const rows: any[] = [];
     for (const pg of pages || []) for (const o of parsePage(pg.items, pg.valid_from, pg.valid_to)) rows.push({ store: 'lidl', flyer, page: pg.page, ...o });
     for (let i = 0; i < rows.length; i += 200) { const { error } = await sb.from('c_flyer_offers').insert(rows.slice(i, i + 200)); if (error) return { error: error.message }; }
-    const { data: m } = await sb.rpc('c_flyer_match', { p_store: 'lidl', p_flyer: flyer });
-    const { data: a } = await sb.rpc('c_flyer_apply', { p_store: 'lidl' });
+    // si algo falla no se marca como leído: se reintenta en la siguiente pasada (antes fallaba en silencio)
+    const { data: m, error: e1 } = await sb.rpc('c_flyer_match', { p_store: 'lidl', p_flyer: flyer });
+    if (e1) return { error: 'match: ' + e1.message, flyer };
+    const { data: nw, error: e2 } = await sb.rpc('c_flyer_new', { p_store: 'lidl', p_flyer: flyer });
+    if (e2) return { error: 'nuevos: ' + e2.message, flyer };
+    const { data: a, error: e3 } = await sb.rpc('c_flyer_apply', { p_store: 'lidl' });
+    if (e3) return { error: 'aplicar: ' + e3.message, flyer };
     await sb.from('import_config').upsert({ key: 'fl_parsed_' + flyer, value: new Date().toISOString() }, { onConflict: 'key' });
-    return { ok: true, flyer, pages: (pages || []).length, offers: rows.length, by_math: rows.filter(r => r.how === 'cuenta').length, match: m, apply: a };
+    return { ok: true, flyer, pages: (pages || []).length, offers: rows.length, by_math: rows.filter(r => r.how === 'cuenta').length, match: m, nuevos: nw, apply: a };
   };
 
   if (b.action === 'ingest') return J(await ingest(b.flyer, b.from ?? 1, b.to ?? (b.from ?? 1) + 8));

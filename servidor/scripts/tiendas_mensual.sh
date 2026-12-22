@@ -5,7 +5,7 @@ cd "$(dirname "$0")/../osm"
 wget -q -N https://download.geofabrik.de/europe/spain-latest.osm.pbf
 wget -q -N https://download.geofabrik.de/africa/canary-islands-latest.osm.pbf
 for f in spain canary-islands; do
-  osmium tags-filter $f-latest.osm.pbf nwr/shop=supermarket,convenience,department_store,chemist,frozen_food -o $f-shops.osm.pbf --overwrite
+  osmium tags-filter $f-latest.osm.pbf nwr/shop=supermarket,convenience,department_store,chemist,frozen_food,variety_store -o $f-shops.osm.pbf --overwrite
   osmium export $f-shops.osm.pbf -f geojsonseq --add-unique-id=type_id -o $f-shops.geojsonseq --overwrite
 done
 python3 ../repo/scripts/tiendas_osm.py spain-shops.geojsonseq canary-islands-shops.geojsonseq > tiendas_osm.csv

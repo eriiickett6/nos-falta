@@ -286,4 +286,9 @@ T = {
 'Ordenar los pasillos a mi manera ': ('Ordenar els passadissos a la meva manera ', 'Korridoreak nire erara ordenatu ', 'Ordenar os corredores á miña maneira ', 'Sort the aisles my way '),
 'Subir ': ('Pujar ', 'Igo: ', 'Subir ', 'Move up '),
 'Bajar ': ('Baixar ', 'Jaitsi: ', 'Baixar ', 'Move down '),
+# Lidl, Primaprix y arreglos (23/12/2026)
+'Aún sin precios': ('Encara sense preus', 'Oraindik preziorik gabe', 'Aínda sen prezos', 'No prices yet'),
+'Precios de su web y de sus folletos': ('Preus del seu web i dels seus fullets', 'Bere webeko eta liburuxketako prezioak', 'Prezos da súa web e dos seus folletos', 'Prices from their website and leaflets'),
+'Outlet de marcas: los productos cambian a menudo': ('Outlet de marques: els productes canvien sovint', 'Marken outleta: produktuak maiz aldatzen dira', 'Outlet de marcas: os produtos cambian a miúdo', 'Brand outlet: products change often'),
+'Precio normal (sin oferta) visto en su folleto del ': ('Preu normal (sense oferta) vist al seu fullet del ', 'Prezio arrunta (eskaintzarik gabe), liburuxkan ikusia: ', 'Prezo normal (sen oferta) visto no seu folleto do ', 'Regular price (not on offer) seen in their leaflet of '),
 }

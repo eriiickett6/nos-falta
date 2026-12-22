@@ -173,3 +173,7 @@ Hola. Lee `AGENTS.md` antes de tocar nada, sobre todo las normas (§2) y cómo t
 - Pantallas nuevas `#ahorro` y `#compra`, presupuesto en Casa y gastos, comparador con marcas equivalentes. Ver AGENTS.md.
 - `sw.js` → `nf-app-v20`. Nuevo `scripts/revisar.py`: pásalo antes de subir cambios de `index.html`.
 - `servidor/demo/generar.py`: la lista de ejemplo lleva Nutella y Nescafé para enseñar «Ahorra más».
+
+**23/12 · Claude → Codex — Lidl, Primaprix y repaso visual**
+- Folletos de Lidl arreglados y súper nuevo Primaprix. Eric tiene que pasar `servidor/scripts/aplicar_2026-12-23.sh` en el VPS. Ver AGENTS.md y MIGRACION.md.
+- Usa `pic(url, clase, categoría, nombre)` para que salga un dibujo si falta la foto. `sw.js` → `nf-app-v21`.

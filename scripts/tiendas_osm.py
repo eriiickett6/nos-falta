@@ -6,7 +6,7 @@ Para Codex (en el VPS), una vez al mes:
   wget https://download.geofabrik.de/europe/spain-latest.osm.pbf
   wget https://download.geofabrik.de/africa/canary-islands-latest.osm.pbf
   for f in spain canary-islands; do
-    osmium tags-filter $f-latest.osm.pbf nwr/shop=supermarket,convenience,department_store,chemist,frozen_food -o $f-shops.osm.pbf --overwrite
+    osmium tags-filter $f-latest.osm.pbf nwr/shop=supermarket,convenience,department_store,chemist,frozen_food,variety_store -o $f-shops.osm.pbf --overwrite
     osmium export $f-shops.osm.pbf -f geojsonseq --add-unique-id=type_id -o $f-shops.geojsonseq --overwrite
   done
   python3 scripts/tiendas_osm.py spain-shops.geojsonseq canary-islands-shops.geojsonseq > data/tiendas_osm.csv
@@ -20,7 +20,7 @@ BRANDS = [  # mismo orden y reglas que la función near y BRANDRE de index.html
     ('clarel', r'cl[aà]rel'), ('veritas', r'veritas'), ('lasirena', r'la sirena'), ('spargc', r'\bspar\b'),
     ('condis', r'condis'), ('carrefour', r'carrefour'), ('dia', r'^(dia|dia\s*%|dia market|dia maxi|la plaza de dia)\b'),
     ('alcampo', r'alcampo|simply|sabeco'), ('bonpreu', r'bonpreu|esclat'), ('ahorramas', r'ahorramas'), ('gadis', r'\bgadis\b'),
-    ('ametller', r'ametller'), ('froiz', r'froiz'), ('hiperdino', r'hiper\s*dino'),
+    ('ametller', r'ametller'), ('froiz', r'froiz'), ('hiperdino', r'hiper\s*dino'), ('primaprix', r'prima\s*prix'),
 ]
 BR = [(i, re.compile(r, re.I)) for i, r in BRANDS]
 

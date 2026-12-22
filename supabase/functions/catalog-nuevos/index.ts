@@ -3,16 +3,19 @@
 // una ficha cada ~1,5 s, y si el servidor responde 202/403/429/503 o un reto, paramos ese súper (pausa_<store>) y no insistimos.
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
-type Cfg = { base: string; maps: string[]; re: RegExp; kind: 'ld' | 'next' };
+// index: el mapa es un índice y se siguen los que casan · dias: solo lo cambiado en los últimos N días (outlet que renueva productos)
+type Cfg = { base: string; maps: string[]; re: RegExp; kind: 'ld' | 'next'; index?: RegExp; dias?: number };
 const S: Record<string, Cfg> = {
   veritas: { base: 'https://www.veritas.es', kind: 'ld', re: /veritas\.es\/compra\/[a-z0-9-]+-(\d+)$/, maps: ['https://www.veritas.es/media/sitemap/sitemap_es.xml'] },
   clarel: { base: 'https://www.clarel.es', kind: 'ld', re: /clarel\.es\/es\/[a-z0-9-]+-(\d{5,})$/, maps: ['https://www.clarel.es/sitemap.xml'] },
   lasirena: { base: 'https://www.lasirena.es', kind: 'ld', re: /lasirena\.es\/es\/[a-z0-9-]+-(\d+)\/p$/, maps: ['https://www.lasirena.es/es/sitemap/product-0.xml'] },
   spargc: { base: 'https://www.spargrancanariaonline.es', kind: 'next', re: /\/product\/[^\/<\s]+\/([0-9a-f-]{36})$/, maps: ['https://www.spargrancanariaonline.es/server-sitemap/products.xml'] },
+  // Primaprix (23/12/2026): outlet de marcas. Su web guarda fichas de hace años, así que solo se lee lo publicado hace poco y con la oferta sin caducar.
+  primaprix: { base: 'https://primaprix.eu', kind: 'ld', re: /primaprix\.eu\/es\/producto\/([a-z0-9%-]+)\/?$/, maps: ['https://primaprix.eu/sitemap_index.xml'], index: /product-sitemap\d+\.xml$/, dias: 45 },
 };
 const UA = 'Mozilla/5.0 (compatible; NosFaltaBot/0.1; proyecto escolar)';
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const unent = (s: string) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const unent = (s: string) => s.replace(/&amp;|&#38;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const num = (s: any) => { if (s == null || s === '') return null; const n = parseFloat(String(s).replace(',', '.')); return isFinite(n) ? n : null; };
 function parseNet(t: string): { q: number | null; u: string | null; n: number } {
   const s = (t || '').toLowerCase();
@@ -98,6 +101,15 @@ function parse(store: string, cfg: Cfg, html: string, url: string, id: string) {
     gtin = p.ean || p.gtin || p.eans?.[0] || null; size = size || sv(p.format) || sv(p.size) || null; promo = promoOf(JSON.stringify(p.promotions || p.promotion || p.offers || ''));
     if (!price) { const t = html.replace(/<script[\s\S]*?<\/script>/g, ' ').match(/(\d{1,3},\d{2})\s*€/); price = t ? num(t[1]) : null; }
   }
+  if (store === 'primaprix') {
+    const ld = ldAll(html).find((x) => isType(x, 'Product')); const vu = String((Array.isArray(ld?.offers) ? ld.offers[0] : ld?.offers)?.priceValidUntil || '').slice(0, 10);
+    if (vu && vu < new Date().toISOString().slice(0, 10)) price = null;   // oferta caducada: ya no está en tienda
+    // «GALLO» + «DISNEY MICKEY 290G» → «Gallo disney mickey 290g»; la categoría sale de la descripción («Pasta Gallo…»)
+    const b = brand && !name.toLowerCase().includes(brand.toLowerCase()) ? brand + ' ' : ''; const n0 = unent((b + name).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim().toLowerCase();
+    name = n0.charAt(0).toUpperCase() + n0.slice(1);
+    path = unent(String(ld?.description || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim().replace(/^pack de \d+ (?:unidades de )?/i, '').split(/[.,]\s| en (?:formato|envase|botella|paquete|bolsa|pack|lata|bote|tarrina|caja|pieza)\b| de \d/)[0].slice(0, 70) || null;
+    old = null; promo = null;   // su «precio medio de mercado» no es un precio anterior
+  }
   if (img && img.startsWith('/')) img = cfg.base + img;
   const net = parseNet((size || '') + ' ' + name);
   const kgp = /\/\s*kg\b|al peso|a granel|peso variable/i.test(name + ' ' + (size || ''));
@@ -107,7 +119,7 @@ function parse(store: string, cfg: Cfg, html: string, url: string, id: string) {
     net_qty: kgp && !net.q ? 1 : net.q, net_unit: kgp && !net.q ? 'kg' : net.u, pack_n: net.n > 1 ? net.n : null,
     price, unit_price: price && net.q && net.u ? +(price / net.q).toFixed(2) : null, unit: net.u, loose: kgp && !net.q,
     old_price: old && price && old > price ? old : null, promo_until: null, promo_text: promo,
-    store_cat: path ? path.toLowerCase().replace(/\s*>\s*/g, '*').slice(0, 300) : null, store_cat_path: path, active: price != null,
+    store_cat: path && store !== 'primaprix' ? path.toLowerCase().replace(/\s*>\s*/g, '*').slice(0, 300) : null, store_cat_path: path, active: price != null,
     ...(gtin ? { gtin: String(gtin) } : {}),
   };
 }
@@ -132,13 +144,23 @@ Deno.serve(async (req) => {
   }
   if (body.action === 'seed') {
     const seen = new Set<string>(); const rows: any[] = [];
-    for (const mu of cfg.maps) {
+    let maps = cfg.maps; const min = cfg.dias ? new Date(Date.now() - cfg.dias * 864e5).toISOString().slice(0, 10) : '';
+    if (cfg.index) {
+      const r = await get(cfg.maps[0]); if (!r.ok) { await save('seed_' + store, { error: 'HTTP ' + r.status }); return J({ error: r.status }); }
+      maps = [...(await r.text()).matchAll(/<loc>\s*([^<\s]+)/g)].map((m) => m[1]).filter((u) => cfg.index!.test(u)); await sleep(1500);
+    }
+    for (const mu of maps) {
       const r = await get(mu); if (!r.ok) { await save('seed_' + store, { error: 'HTTP ' + r.status }); return J({ error: r.status }); }
       const xml = await r.text();
-      for (const m of xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) { const loc = abs(unent(m[1])); const id = idOf(loc); if (!id || seen.has(id)) continue; seen.add(id); rows.push({ store, ext_id: id, url: loc, status: 'new' }); }
+      for (const m of xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>(?:\s*<lastmod>([^<]+))?/g)) { if (min && !(m[2] && m[2].slice(0, 10) >= min)) continue; const loc = abs(unent(m[1])); const id = idOf(loc); if (!id || seen.has(id)) continue; seen.add(id); rows.push({ store, ext_id: id, url: loc, status: 'new' }); }
       await sleep(1500);
     }
     for (let i = 0; i < rows.length; i += 1000) { const { error } = await sb.from('c_queue').upsert(rows.slice(i, i + 1000), { onConflict: 'store,ext_id', ignoreDuplicates: !body.reset }); if (error) return J({ error: error.message }); }
+    if (cfg.dias && rows.length > 300) {   // lo que ya no es reciente se retira del catálogo
+      const { data: act } = await sb.from('c_items').select('ext_id').eq('store', store).eq('active', true).limit(20000);
+      const gone = (act || []).map((x: any) => x.ext_id).filter((x: string) => !seen.has(x));
+      for (let i = 0; i < gone.length; i += 100) await sb.from('c_items').update({ active: false }).eq('store', store).in('ext_id', gone.slice(i, i + 100));
+    }
     await save('seed_' + store, { ok: true, products: rows.length, at: new Date().toISOString() });
     return J({ ok: true, products: rows.length });
   }

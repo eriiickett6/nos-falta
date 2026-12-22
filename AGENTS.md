@@ -351,3 +351,13 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 - **Quién puede usar Plus**: `plusOk()`. Con `PLUS.on=false`, todos. Con `on:true`, quien pague (`ME.profile.plus`, aún no existe en el servidor) o quien esté en los 14 días de prueba (`nf-plus-prueba`). **Antes de cobrar hay que comprobarlo en el servidor**: lo del móvil se puede saltar.
 - El código 00000 (ver todos los súpers) sigue funcionando, pero ya no se anuncia en «Mi zona».
 - **Antes de publicar**: `python3 scripts/revisar.py`.
+
+## Precios de Lidl y Primaprix (23/12/2026)
+- **Lidl publica en su web 226 precios de 777 productos** (medido el 22/12). Lo demás sale de los folletos. `price_src`: `web` · `folleto` (oferta en marcha) · `folleto_normal` (el «antes» del último folleto, con `price_date`; la ficha lo explica) · `openprices`.
+- `c_flyer_same(folleto, ficha)`: todas las palabras del folleto tienen que estar en la ficha y como mucho sobra una. **No relajarlo**: con solo parecido (0,45) unía lasaña con pizza y Rexona con Axe. Lo que no casa se crea como producto propio (`fl-…`) si la cuenta tamaño × €/kg cuadra.
+- Las revistas de Lidl (`revista-…`) pesan >100 MB: no van por la función; se leen aparte y se cargan con SQL.
+- Toda llamada `rpc` de un lector tiene 8 s de límite (rol `authenticator`): mirar siempre `error`, no solo `data`.
+- **Primaprix** (`catalog-nuevos`): solo fichas con `lastmod` de los últimos 45 días y `priceValidUntil` sin pasar. La categoría sale de la descripción. Su «precio medio de mercado» no es un precio anterior: no usarlo como tachado.
+- **Probado el 22/12**: Open Prices tiene 93 precios de Lidl, 47 de Carrefour, 28 de Eroski y 20 de Consum en toda España (no sirve). Plusfresc: tienda solo por JavaScript. Sorli y Novavenda: sin catálogo con precios. Lupa, Supeco y Froiz: 403. Costco: sin mapa de productos.
+- Fotos de **Dia y Froiz**: no dejan enseñarlas en otras webs. `pic(url, clase, categoría, nombre)` pone un dibujo (`emoOf`) si la foto no carga.
+
