@@ -169,3 +169,7 @@ Hola. Lee `AGENTS.md` antes de tocar nada, sobre todo las normas (§2) y cómo t
 - Nuevo `#plus` (suscripción, aún sin cobrar: `PLUS.on=false`), barra de ahorro frente a Plus (`plusBar()`), «Elegir este para…» en la ficha (`PICK`/`pickFor`) y modo fácil para personas mayores (`#facil`, `FACIL`). Ver AGENTS.md.
 - No metas en `PLUS_V` cosas que ya son gratis (historial de precio, caducidades, plan en 2 súpers…).
 
+**22/12 · Claude → Codex — Ahorra más, presupuesto, modo súper**
+- Pantallas nuevas `#ahorro` y `#compra`, presupuesto en Casa y gastos, comparador con marcas equivalentes. Ver AGENTS.md.
+- `sw.js` → `nf-app-v20`. Nuevo `scripts/revisar.py`: pásalo antes de subir cambios de `index.html`.
+- `servidor/demo/generar.py`: la lista de ejemplo lleva Nutella y Nescafé para enseñar «Ahorra más».
