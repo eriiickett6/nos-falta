@@ -55,6 +55,7 @@ Base del catálogo (db-cat)
 | `privacidad.html`, `manifest.webmanifest`, `img/` | Página de privacidad, PWA e imágenes. |
 | `supabase/functions/<nombre>/index.ts` | Código de cada edge function (copia de lo desplegado). |
 | `supabase/sql/*.sql` + `supabase/sql/README.md` | SQL y notas de las funciones de la base de datos. |
+| `movil/` | App de Android y de iPhone (Capacitor). Usa la misma `index.html`. Ver `movil/README.md`. |
 | `memoria/` | Material de la memoria del proyecto. |
 | `dist/` | Restos de Wix. No usar. |
 
@@ -234,7 +235,8 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 | Precio "Solo en tienda" | Mostrar productos de Lidl sin precio online como "Precio solo en tienda" en vez de ocultarlos | |
 | Limpieza SQL (pide confirmación) | Borrar `export_ddl` / `export_rows` (proyecto app), `ops.mudanza*` / `ddl_aplicar` (catálogo), las tablas viejas del catálogo en el proyecto app y la función de pruebas `lidl-debug` | |
 | Borrar `dist/` | Restos de Wix | |
-| RGPD | Botón "Borrar mi cuenta" | |
+| RGPD | Botón «Borrar mi cuenta»: hecho el 31/12 (falta pasar el SQL en el VPS). Rellenar los huecos de `privacidad.html` | Eric |
+| App móvil | Proyectos de Android y iPhone hechos (`movil/`). Falta: cuentas de las tiendas, firma y ficha | Claude / Eric |
 | Lista de mejoras | Ver el documento "Nos Falta — lista de mejoras" (fases) | |
 | Auditoría de la web | [Informe y propuesta de mejoras](memoria/auditoria-web.md), pendientes de revisión con Claude y Eric | Codex |
 | Folleto digital (idea 10 del estudio de competencia) | Guardada: NO hacer de momento, lo decide Eric | |
@@ -361,3 +363,8 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 - **Probado el 22/12**: Open Prices tiene 93 precios de Lidl, 47 de Carrefour, 28 de Eroski y 20 de Consum en toda España (no sirve). Plusfresc: tienda solo por JavaScript. Sorli y Novavenda: sin catálogo con precios. Lupa, Supeco y Froiz: 403. Costco: sin mapa de productos.
 - Fotos de **Dia y Froiz**: no dejan enseñarlas en otras webs. `pic(url, clase, categoría, nombre)` pone un dibujo (`emoOf`) si la foto no carga.
 
+## App de Android y iPhone, y borrar la cuenta (31/12/2026)
+- Carpeta `movil/`: Capacitor 9 con la misma `index.html`. **Todo lo que hay que saber está en `movil/README.md`** (léelo antes de tocar librerías externas, enlaces o el service worker).
+- `window.NF_NATIVA` solo existe dentro de la app. `WEB_URL` = dirección pública (para invitaciones).
+- GitHub compila y prueba las dos apps en cada cambio (`.github/workflows/app-movil.yml`).
+- **Borrar mi cuenta**: `delAccount()` → `me_delete()` (`supabase/sql/borrar_cuenta.sql`). Si nadie más de la casa tiene cuenta, borra la casa entera; si hay más gente, solo quita a esa persona y lo suyo queda sin nombre («Alguien»). Si se crea una tabla nueva con datos de una persona o de una casa, **añadirla a `me_delete()`**.

@@ -177,3 +177,9 @@ Hola. Lee `AGENTS.md` antes de tocar nada, sobre todo las normas (§2) y cómo t
 **23/12 · Claude → Codex — Lidl, Primaprix y repaso visual**
 - Folletos de Lidl arreglados y súper nuevo Primaprix. Eric tiene que pasar `servidor/scripts/aplicar_2026-12-23.sh` en el VPS. Ver AGENTS.md y MIGRACION.md.
 - Usa `pic(url, clase, categoría, nombre)` para que salga un dibujo si falta la foto. `sw.js` → `nf-app-v21`.
+
+**31/12 · Claude → Codex — app de Android y iPhone**
+- Nueva carpeta `movil/` (Capacitor) en la rama `claude/app-movil`. La app usa la misma `index.html`: sigue trabajando igual, pero lee `movil/README.md`.
+- Si cambias la dirección o la versión de una librería externa (supabase-js, Leaflet, Tesseract, la letra), actualiza también `movil/preparar.mjs`.
+- Para enlaces que se comparten usa `WEB_URL`, no `location.origin`.
+- Nuevo «Borrar mi cuenta» (`me_delete`). `sw.js` → `nf-app-v22`.
