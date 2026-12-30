@@ -1,0 +1,76 @@
+# Compila la app de Android y la de iPhone cada vez que cambian (o a mano: pestaña Actions → «App móvil» → Run workflow).
+# Android: deja un APK para instalar. iPhone: compila con Xcode en un Mac de GitHub (gratis por ser repo público) y la abre en un simulador.
+name: App móvil
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, desarrollo, 'claude/app-movil']
+    paths: ['movil/**', 'index.html', 'i18n.js', 'img/**', '.github/workflows/app-movil.yml']
+permissions:
+  contents: read
+concurrency:
+  group: app-movil-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: movil
+
+jobs:
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: movil/package-lock.json }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - name: APK para instalar
+        run: |
+          npm run sync
+          cd android && ./gradlew assembleDebug bundleRelease
+          mkdir -p ../salida && cp app/build/outputs/apk/debug/app-debug.apk ../salida/Nos-Falta.apk
+      - uses: actions/upload-artifact@v7
+        with: { name: Nos-Falta-Android, path: movil/salida }
+      - name: Versión de pruebas
+        run: |
+          NF_PRUEBA=1 npm run sync
+          cd android && ./gradlew assembleDebug
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Abrirla en un móvil de prueba
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          working-directory: movil
+          script: bash pruebas/android.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: capturas-android, path: movil/capturas }
+
+  iphone:
+    name: iPhone (Xcode)
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: movil/package-lock.json }
+      - run: npm ci
+      - name: Compilar para iPhone de verdad (sin firmar)
+        run: |
+          xcodebuild -version
+          npm run sync
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO build | tail -40
+          test -d build/ios/Build/Products/Release-iphoneos/App.app
+      - name: Abrirla en un simulador
+        run: bash pruebas/iphone.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: capturas-iphone, path: movil/capturas }

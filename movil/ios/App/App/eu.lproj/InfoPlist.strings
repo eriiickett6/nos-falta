@@ -1,0 +1,4 @@
+"NSMicrophoneUsageDescription" = "Etxean falta dena diktatzeko.";
+"NSSpeechRecognitionUsageDescription" = "Diktatzen duzuna zerrendan idazteko.";
+"NSCameraUsageDescription" = "Tiketaren guztizkoa irakurtzeko edo zure argazkia jartzeko. Tiketaren argazkia ez da zure mugikorretik ateratzen.";
+"NSPhotoLibraryUsageDescription" = "Tiket baten argazkia edo zure profileko argazkia aukeratzeko.";

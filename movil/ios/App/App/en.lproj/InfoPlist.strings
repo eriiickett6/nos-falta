@@ -1,0 +1,4 @@
+"NSMicrophoneUsageDescription" = "To dictate what you need at home.";
+"NSSpeechRecognitionUsageDescription" = "To write down on your list what you say.";
+"NSCameraUsageDescription" = "To read the total on a receipt or set your photo. Receipt photos never leave your phone.";
+"NSPhotoLibraryUsageDescription" = "To choose a receipt photo or your profile photo.";

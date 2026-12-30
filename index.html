@@ -1903,7 +1903,7 @@ function ticketParse(txt){const T=txt.normalize('NFD').replace(/[̀-ͯ]/g,'').to
   const B=[['mercadona',/MERCADONA/],['dia',/\bDIA\b|DIA RETAIL/],['lidl',/LIDL/],['aldi',/ALDI/],['alcampo',/ALCAMPO|AUCHAN/],['carrefour',/CARREFOUR/],['condis',/CONDIS/],['bonpreu',/BONPREU|ESCLAT/],['bonarea',/BONAREA|BON ?AREA/],['ametller',/AMETLLER/],['eroski',/EROSKI/],['consum',/CONSUM/],['caprabo',/CAPRABO/],['ahorramas',/AHORRAMAS/],['gadis',/GADIS/],['froiz',/FROIZ/],['hiperdino',/HIPERDINO/]];
   let store=null;for(const [id,re] of B)if(re.test(T)){store=id;break}return{total,store}}
 async function readTicket(file,form){const st=form.querySelector('.tk-st');st.textContent='Leyendo el ticket…';
-  try{const T=await loadTess();const r=await T.recognize(file,'spa');const {total,store}=ticketParse(r.data.text||'');
+  try{const T=await loadTess();const r=await T.recognize(file,'spa',(window.NF_NATIVA&&NF_NATIVA.ocr)||{});const {total,store}=ticketParse(r.data.text||'');
     if(total)form.elements.t.value=String(total);if(store&&[...form.elements.s.options].some(o=>o.value===store))form.elements.s.value=store;
     if(!form.elements.n.value)form.elements.n.value='Ticket del súper';
     st.textContent=total?'Total leído: '+fmt(total)+'. Revísalo antes de apuntarlo.':'No hemos encontrado el total. Escríbelo tú.'}
@@ -1934,6 +1934,8 @@ const LKEY='nf-casa-actual';
 // quien ya usaba la app sin cuenta en este móvil: al crear la cuenta se queda con su casa
 if(SES&&!SES.uid){lsSet('nf-legacy',JSON.stringify(SES))}
 let LEGACY=null;try{LEGACY=JSON.parse(lsGet('nf-legacy')||'null')}catch(e){}
+// dirección pública de la app (para los enlaces de invitación). Dentro de la app de Android/iPhone (NF_NATIVA, ver movil/nativo.js) no vale location.origin
+const WEB_URL=window.NF_NATIVA?NF_NATIVA.web:location.origin+location.pathname;
 const invite=normCode(new URLSearchParams(location.search).get('casa'));
 const O={step:'hola',active:false,busy:false,err:'',email:'',cp:'',place:null,near:null,open:null,sent:[]};
 const STEPS=[['cuenta','Tu cuenta'],['nombre','Tu nombre'],['cp','Tu barrio'],['casa','Tu casa'],['invitar','Tu gente']];
@@ -2055,7 +2057,7 @@ function rOnb(){const box=$('#onb');if(!box)return;const s=O.step;let card;
     if(invite&&O.open==null)O.open='join';
     card=[stepsBar(),h('h2',null,'Tu casa'),h('p',{class:'sub'},'Una casa es la lista que compartes con la gente con la que vives. Puedes crear la tuya o entrar en la de tu familia.'),
       ...opts,h('div',{class:'choice'},opt('create','i-home','Crear una casa nueva','Y luego invitas a los demás',createBody),opt('join','i-users','Tengo un código','Entra en la casa de tu familia',joinBody))];
-  }else if(s==='invitar'){const code=SES?SES.code:'';const url=location.origin+location.pathname+'?casa='+code;
+  }else if(s==='invitar'){const code=SES?SES.code:'';const url=WEB_URL+'?casa='+code;
     const text='¡Únete a nuestra casa en Nos Falta para hacer la lista de la compra juntos! Código: '+prettyCode(code);
     const idInp=h('input',{name:'id',placeholder:'Nombre #1234',autocomplete:'off','aria-label':'ID de la persona'});
     const f=h('form',{class:'idform',async onsubmit(e){e.preventDefault();const v=idInp.value.trim();if(!/#\s*\d{4}$/.test(v)){O.err='Escribe el nombre y el número, así: Laura #4821';rOnb();return}
@@ -2092,8 +2094,20 @@ function rAcct(){const box=$('#acct');if(!box)return;const p=ME&&ME.profile;if(!
       h('a',{class:'btn btn-s btn-sm',href:'#plus'},ic('i-spark'),'Nos Falta Plus'),
       h('button',{class:'btn btn-s btn-sm',type:'button',onclick(){startCoach()}},'Ver el tutorial'),
       h('button',{class:'btn btn-s btn-sm',type:'button',onclick(){sheetForm('Unirme a otra casa',[h('label',{class:'field'},'Código de la casa',h('input',{name:'c',required:true,maxlength:12,placeholder:'ABCD-1234',style:'text-transform:uppercase;letter-spacing:.08em'}))],'Unirme',async fd=>{const d=await call('casa_join',{p_code:normCode(fd.get('c')),p_member:null});await meLoad();toast('¡Ya estás dentro!');await enterHouse(d.code)})}},'Unirme a otra casa'),
-      h('button',{class:'btn btn-s btn-sm btn-out',type:'button',onclick:signOut},ic('i-out'),'Cerrar sesión'))),
+      h('button',{class:'btn btn-s btn-sm btn-out',type:'button',onclick:signOut},ic('i-out'),'Cerrar sesión'),
+      isDemo()?null:h('button',{class:'btn btn-s btn-sm btn-out',type:'button',onclick:delAccount},'Borrar mi cuenta'))),
     hs.length>1?h('div',{class:'house-chips'},h('span',{class:'s',style:'align-self:center;font-weight:700'},'Tus casas:'),...hs.map(x=>h('button',{class:'chip',type:'button','aria-pressed':String(SES&&x.code===SES.code),async onclick(){if(SES&&x.code===SES.code)return;await enterHouse(x.code);toast('Ahora estás en «'+x.name+'»')}},x.name))):'',themeRow(),langRow())}
+// borrar la cuenta para siempre (lo exigen el RGPD, Apple y Google). Lo hace me_delete() en el servidor: supabase/sql/borrar_cuenta.sql
+function delAccount(){const solo=!ST.members.some(m=>m.id!==SES.member&&m.app!==false),P=(...k)=>h('p',{class:'s',style:'margin:0;font-size:15px;line-height:1.5'},...k);
+  sheetForm('Borrar mi cuenta',[P('Se borran tu email, tu nombre, tu foto y tu acceso. No se puede deshacer.'),
+    P(solo?'Eres la única persona con cuenta en esta casa: también se borran la casa, la lista y los gastos.':'Tu casa sigue para los demás. Lo que apuntaste o pagaste se queda, pero sin tu nombre. Si tenéis cuentas pendientes, saldadlas antes.'),
+    (ME.houses||[]).length>1?P('Pasa lo mismo en tus otras casas.'):null,
+    h('label',{class:'field'},'Tu email, para confirmar',h('input',{name:'e',type:'email',required:true,autocomplete:'off',autocapitalize:'none',placeholder:ME.email||''}))].filter(Boolean),'Borrar mi cuenta para siempre',async fd=>{
+    if(String(fd.get('e')).trim().toLowerCase()!==String(ME.email||'').toLowerCase()){toast('Ese no es el email de tu cuenta');throw 0}
+    if(!navigator.onLine){toast('Necesitas internet para borrar la cuenta');throw 0}
+    try{await call('me_delete')}catch(e){toast('No se ha podido borrar. Prueba otra vez en un momento.');throw e}
+    try{await sb.auth.signOut({scope:'local'})}catch(e){}
+    cClear();ME=null;SES=null;saveSes();lsSet(LKEY,null);lsSet('nf-legacy',null);LEGACY=null;ST=EMPTY;O.active=false;update();go('hola');toast('Tu cuenta se ha borrado')})}
 // idioma: se guarda en el móvil y en la cuenta; al cambiarlo se recarga la app ya traducida
 const LANGS=[['es','Castellano'],['ca','Català'],['eu','Euskara'],['gl','Galego'],['en','English']];
 async function setLang(k){if(!window.NF_LANG||k===NF_LANG.LANG)return;try{await sb.auth.updateUser({data:{lang:k}})}catch(e){}NF_LANG.setLang(k)}
@@ -2116,7 +2130,7 @@ mqDark.addEventListener('change',()=>{if(THEME==='auto')applyTheme()});
 {const b=$('#themeBtn');if(b)b.addEventListener('click',()=>setTheme(isDark()?'light':'dark'));{const lb=$('#langBtn');if(lb){lb.querySelector('span').textContent=(LANGS.find(x=>x[0]===(window.NF_LANG?NF_LANG.LANG:'es'))||LANGS[0])[1];lb.addEventListener('click',openLangPick)}}{const lt=$('#langTop');if(lt)lt.addEventListener('click',e=>{e.preventDefault();openLangPick()})}const o=$('#outBtn');if(o)o.addEventListener('click',()=>signOut())}
 applyTheme();
 function openInvite(){if(!SES||!ST.household)return;const root=$('#sheetRoot');const close=()=>root.replaceChildren();const code=SES.code;
-  const url=location.origin+location.pathname+'?casa='+code;const text='¡Únete a «'+ST.household.name+'» en Nos Falta para hacer la lista de la compra juntos! Código: '+prettyCode(code);
+  const url=WEB_URL+'?casa='+code;const text='¡Únete a «'+ST.household.name+'» en Nos Falta para hacer la lista de la compra juntos! Código: '+prettyCode(code);
   const idInp=h('input',{name:'id',placeholder:'Nombre #1234',autocomplete:'off','aria-label':'ID de la persona'});const msg=h('div',{'aria-live':'polite'});
   const f=h('form',{class:'idform',async onsubmit(e){e.preventDefault();const v=idInp.value.trim();if(!/#\s*\d{4}$/.test(v)){msg.replaceChildren(h('div',{class:'ferr'},'Escribe el nombre y el número, así: Laura #4821'));return}
     try{const r=await call('casa_invite',{p_code:code,p_handle:v});idInp.value='';msg.replaceChildren(h('span',{class:'tag tag-g'},'✓ Invitación enviada a '+r.name+'. La verá al abrir la app.'))}catch(err){}}},idInp,h('button',{class:'btn btn-s',type:'submit'},'Invitar'));
@@ -2499,7 +2513,7 @@ window.addEventListener('hashchange',route);
   update();route();if(location.hash==='#zona')rZona();
   sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&ME){ME=null;SES=null;ST=EMPTY;update();go('hola')}});
   setInterval(()=>{if(!document.hidden&&SES&&navigator.onLine&&!$('#sheetRoot').children.length)refresh()},8000);
-  syncUI();if('serviceWorker' in navigator&&location.protocol==='https:'){
+  syncUI();if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.NF_NATIVA){  // en la app nativa los archivos ya van dentro
     // versión nueva publicada → se instala sola y la app se recarga una vez (sin Ctrl+Shift+R)
     const had=!!navigator.serviceWorker.controller;let reloaded=false;
     navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded&&!document.querySelector('.sheet,input:focus,textarea:focus')){reloaded=true;location.reload()}});

@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."; set -a; . ./.env; set +a
 API=https://nosfalta.vibesgoagency.com/api
 git -C repo pull -q --ff-only || true
 [ -w /var/www/nosfalta ] || { sudo mkdir -p /var/www/nosfalta && sudo chown "$USER": /var/www/nosfalta; }
-rsync -a --delete --exclude .git --exclude dist --exclude memoria --exclude docs --exclude supabase --exclude scripts --exclude '*.md' repo/ /var/www/nosfalta/
+rsync -a --delete --exclude .git --exclude dist --exclude memoria --exclude docs --exclude supabase --exclude scripts --exclude movil --exclude .github --exclude '*.md' repo/ /var/www/nosfalta/
 cd /var/www/nosfalta
 python3 - "$API" "$ANON_KEY" <<'PY'
 import sys,re

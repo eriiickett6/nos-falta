@@ -1,0 +1,40 @@
+{
+  "name": "nos-falta-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "App de Nos Falta para Android y iPhone (Capacitor). Usa la misma index.html que la web.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "web": "node preparar.mjs",
+    "sync": "node preparar.mjs && cap sync",
+    "android": "npm run sync && cap open android",
+    "ios": "npm run sync && cap open ios",
+    "apk": "npm run sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor-community/keep-awake": "9.0.0",
+    "@capacitor-community/speech-recognition": "9.0.0",
+    "@capacitor/android": "9.2.1",
+    "@capacitor/app": "9.0.3",
+    "@capacitor/browser": "9.0.3",
+    "@capacitor/clipboard": "9.0.3",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/haptics": "9.0.0",
+    "@capacitor/ios": "9.2.1",
+    "@capacitor/keyboard": "9.0.0",
+    "@capacitor/share": "9.0.3",
+    "@capacitor/splash-screen": "9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1",
+    "@fontsource-variable/plus-jakarta-sans": "6.0.2",
+    "@supabase/supabase-js": "2.45.4",
+    "@tesseract.js-data/spa": "1.0.0",
+    "esbuild": "0.28.2",
+    "leaflet": "1.9.4",
+    "tesseract.js": "5.1.1"
+  }
+}

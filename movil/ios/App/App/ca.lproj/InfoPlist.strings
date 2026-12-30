@@ -1,0 +1,4 @@
+"NSMicrophoneUsageDescription" = "Per dictar el que falta a casa.";
+"NSSpeechRecognitionUsageDescription" = "Per escriure a la llista el que dictes.";
+"NSCameraUsageDescription" = "Per llegir el total del tiquet o posar la teva foto. La foto del tiquet no surt del teu mòbil.";
+"NSPhotoLibraryUsageDescription" = "Per triar la foto d’un tiquet o la teva foto de perfil.";

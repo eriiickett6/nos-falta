@@ -69,7 +69,7 @@ a{color:var(--br)}
 <tr><td>Email y contraseña (la contraseña se guarda cifrada, nunca la vemos)</td><td>Crear tu cuenta, dejarte entrar y enviarte correos de la cuenta (confirmar email, recuperar contraseña)</td><td>Contrato: es necesario para darte el servicio (art. 6.1.b RGPD)</td><td>Mientras tengas cuenta</td></tr>
 <tr><td>Nombre o mote que eliges</td><td>Que los miembros de tu casa vean quién apunta o compra cada cosa</td><td>Contrato (6.1.b)</td><td>Mientras tengas cuenta</td></tr>
 <tr><td>Código postal y zona aproximada (barrio, coordenadas del código postal, no tu dirección exacta)</td><td>Mostrar los supermercados de tu zona y sus precios</td><td>Contrato (6.1.b)</td><td>Mientras tengas cuenta</td></tr>
-<tr><td>Tu casa: nombre, miembros, lista de la compra, productos vigilados, gastos y quién pagó</td><td>La lista compartida, el reparto de gastos y los avisos de bajadas de precio</td><td>Contrato (6.1.b)</td><td>Mientras exista la casa. Si sales de una casa, tus datos en ella se <mark>[anonimizan / borran]</mark></td></tr>
+<tr><td>Tu casa: nombre, miembros, lista de la compra, productos vigilados, gastos y quién pagó</td><td>La lista compartida, el reparto de gastos y los avisos de bajadas de precio</td><td>Contrato (6.1.b)</td><td>Mientras exista la casa. Si borras tu cuenta, lo que apuntaste en una casa con más gente se queda sin tu nombre</td></tr>
 <tr><td>Dirección IP al registrarte</td><td>Evitar registros masivos automáticos (seguridad)</td><td>Interés legítimo en proteger el servicio (6.1.f)</td><td>30 días y se borra sola</td></tr>
 <tr><td>Registros técnicos del servidor (fecha, IP, errores)</td><td>Seguridad y arreglar fallos</td><td>Interés legítimo (6.1.f)</td><td>Lo que guarde el proveedor, normalmente <mark>[7 días]</mark></td></tr>
 </table>
@@ -87,14 +87,17 @@ a{color:var(--br)}
 <tr><td>OpenStreetMap (Overpass API)</td><td>Buscar los súpers cerca de tu código postal. Solo se envía la zona, nunca tu email ni tu nombre</td><td>Servidores de la comunidad OSM (UE)</td></tr>
 <tr><td>Webs de los supermercados</td><td>Las fotos y logos de productos se cargan desde la web de cada súper, que recibe tu IP</td><td>Según cada súper</td></tr>
 <tr><td><mark>[Proveedor de email transaccional, si se usa]</mark></td><td>Enviar correos de la cuenta</td><td><mark>[…]</mark></td></tr>
-<tr><td><mark>[Apple / Google, cuando haya app nativa]</mark></td><td><mark>[Notificaciones push, descarga de la app]</mark></td><td><mark>[…]</mark></td></tr>
+<tr><td>Apple y Google</td><td>Descargar la app desde su tienda. Si dictas la lista, el reconocimiento de voz de tu móvil pasa el audio a texto; nosotros solo recibimos el texto</td><td>Según tu móvil</td></tr>
 </table>
 <p>Los otros miembros de tu casa ven tu nombre o mote, lo que apuntas, lo que compras y los gastos que registras. No ven tu email.</p>
 
 <h3>1.4 Tus derechos</h3>
 <p>Puedes pedir en cualquier momento: <b>ver</b> tus datos, <b>corregirlos</b>, <b>borrarlos</b>, <b>limitar</b> u <b>oponerte</b> a su uso, y <b>llevártelos</b> en un archivo (portabilidad).
-Escribe a <mark>[privacidad@…]</mark> desde el email de tu cuenta. Te contestamos en un mes como máximo.
-<mark>[Cuando exista, añadir: también puedes borrar tu cuenta desde la app en Casa → Mi cuenta → Borrar cuenta.]</mark></p>
+Escribe a <mark>[privacidad@…]</mark> desde el email de tu cuenta. Te contestamos en un mes como máximo.</p>
+<div class="box" id="borrar-cuenta">
+<p><b>Borrar tu cuenta.</b> Lo haces tú, en la app o en la web: entra con tu cuenta, abre «Casa» y pulsa «Borrar mi cuenta» en tu tarjeta. Se borra al momento.</p>
+<p>Se borran tu email, tu contraseña, tu nombre, tu foto y tu código postal. Si nadie más tiene cuenta en tu casa, se borra también la casa con su lista y sus gastos. Si hay más gente, lo que apuntaste o pagaste se queda en la casa, pero sin tu nombre.</p>
+</div>
 <p>Si crees que no hemos tratado bien tus datos, puedes reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
 
 <h3>1.5 Menores</h3>

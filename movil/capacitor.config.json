@@ -1,0 +1,24 @@
+{
+  "appId": "com.vibesgoagency.nosfalta",
+  "appName": "Nos Falta",
+  "webDir": "www",
+  "backgroundColor": "#F6F4EF",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover",
+      "style": "DEFAULT"
+    },
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "backgroundColor": "#0F3D2E",
+      "showSpinner": false
+    }
+  }
+}

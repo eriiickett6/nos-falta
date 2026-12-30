@@ -5231,6 +5231,72 @@
 "Prezo normal (sen oferta) visto no seu folleto do ",
 "Regular price (not on offer) seen in their leaflet of "
 ],
+"Borrar mi cuenta": [
+"Esborrar el meu compte",
+"Nire kontua ezabatu",
+"Borrar a miña conta",
+"Delete my account"
+],
+"Se borran tu email, tu nombre, tu foto y tu acceso. No se puede deshacer.": [
+"S’esborren el teu correu, el teu nom, la teva foto i el teu accés. No es pot desfer.",
+"Zure posta, izena, argazkia eta sarbidea ezabatzen dira. Ezin da desegin.",
+"Bórranse o teu correo, o teu nome, a túa foto e o teu acceso. Non se pode desfacer.",
+"Your email, name, photo and access are deleted. This can’t be undone."
+],
+"Eres la única persona con cuenta en esta casa: también se borran la casa, la lista y los gastos.": [
+"Ets l’única persona amb compte en aquesta casa: també s’esborren la casa, la llista i les despeses.",
+"Etxe honetan kontua duen pertsona bakarra zara: etxea, zerrenda eta gastuak ere ezabatuko dira.",
+"Es a única persoa con conta nesta casa: tamén se borran a casa, a lista e os gastos.",
+"You’re the only person with an account in this household: the household, its list and its expenses are deleted too."
+],
+"Tu casa sigue para los demás. Lo que apuntaste o pagaste se queda, pero sin tu nombre. Si tenéis cuentas pendientes, saldadlas antes.": [
+"La casa continua per als altres. El que vas apuntar o pagar es queda, però sense el teu nom. Si teniu comptes pendents, salda’ls abans.",
+"Etxeak besteentzat jarraitzen du. Idatzi edo ordaindu zenuena geratzen da, baina zure izenik gabe. Kontuak zor badituzue, kitatu aurretik.",
+"A casa segue para os demais. O que apuntaches ou pagaches queda, pero sen o teu nome. Se tedes contas pendentes, saldádeas antes.",
+"Your household carries on for the others. What you added or paid stays, but without your name. If you have pending balances, settle them first."
+],
+"Pasa lo mismo en tus otras casas.": [
+"Passa el mateix a les teves altres cases.",
+"Gauza bera gertatzen da zure beste etxeetan.",
+"Pasa o mesmo nas túas outras casas.",
+"The same applies to your other households."
+],
+"Tu email, para confirmar": [
+"El teu correu, per confirmar",
+"Zure posta, berresteko",
+"O teu correo, para confirmar",
+"Your email, to confirm"
+],
+"Borrar mi cuenta para siempre": [
+"Esborrar el meu compte per sempre",
+"Nire kontua betiko ezabatu",
+"Borrar a miña conta para sempre",
+"Delete my account forever"
+],
+"Ese no es el email de tu cuenta": [
+"Aquest no és el correu del teu compte",
+"Hori ez da zure kontuko posta",
+"Ese non é o correo da túa conta",
+"That’s not your account email"
+],
+"Necesitas internet para borrar la cuenta": [
+"Necessites internet per esborrar el compte",
+"Internet behar duzu kontua ezabatzeko",
+"Precisas internet para borrar a conta",
+"You need internet to delete your account"
+],
+"No se ha podido borrar. Prueba otra vez en un momento.": [
+"No s’ha pogut esborrar. Torna-ho a provar d’aquí a un moment.",
+"Ezin izan da ezabatu. Saiatu berriro une batean.",
+"Non se puido borrar. Proba outra vez nun momento.",
+"It couldn’t be deleted. Try again in a moment."
+],
+"Tu cuenta se ha borrado": [
+"El teu compte s’ha esborrat",
+"Zure kontua ezabatu da",
+"A túa conta borrouse",
+"Your account has been deleted"
+],
 "Fruta y verdura": [
 "Fruita i verdura",
 "Fruta eta barazkiak",
@@ -6766,5 +6832,47 @@
 ", Mihai Olteanena (CC BY-SA 4.0). Logotipoak beren jabeenak dira eta supermerkatu bakoitza ezagutzeko baino ez dira.",
 ", de Mihai Oltean (CC BY-SA 4.0). Os logotipos son dos seus donos e só serven para recoñecer cada supermercado.",
 ", by Mihai Oltean (CC BY-SA 4.0). Logos belong to their owners and are only used to recognise each supermarket."
+],
+"Borrar tu cuenta.": [
+"Esborrar el teu compte.",
+"Zure kontua ezabatu.",
+"Borrar a túa conta.",
+"Deleting your account."
+],
+"Lo haces tú, en la app o en la web: entra con tu cuenta, abre «Casa» y pulsa «Borrar mi cuenta» en tu tarjeta. Se borra al momento.": [
+"Ho fas tu, a l’app o al web: entra amb el teu compte, obre «Casa» i prem «Esborrar el meu compte» a la teva targeta. S’esborra a l’instant.",
+"Zuk egiten duzu, aplikazioan edo webgunean: sartu zure kontuarekin, ireki «Etxea» eta sakatu «Nire kontua ezabatu» zure fitxan. Berehala ezabatzen da.",
+"Faralo ti, na app ou na web: entra coa túa conta, abre «Casa» e preme «Borrar a miña conta» na túa tarxeta. Bórrase no momento.",
+"You do it yourself, in the app or on the website: log in, open “Household” and tap “Delete my account” on your card. It is deleted straight away."
+],
+"Se borran tu email, tu contraseña, tu nombre, tu foto y tu código postal. Si nadie más tiene cuenta en tu casa, se borra también la casa con su lista y sus gastos. Si hay más gente, lo que apuntaste o pagaste se queda en la casa, pero sin tu nombre.": [
+"S’esborren el teu correu, la contrasenya, el nom, la foto i el codi postal. Si ningú més té compte a la teva casa, també s’esborra la casa amb la llista i les despeses. Si hi ha més gent, el que vas apuntar o pagar es queda a la casa, però sense el teu nom.",
+"Zure posta, pasahitza, izena, argazkia eta posta-kodea ezabatzen dira. Zure etxean beste inork konturik ez badu, etxea ere ezabatzen da, zerrenda eta gastuekin. Jende gehiago badago, idatzi edo ordaindu zenuena etxean geratzen da, baina zure izenik gabe.",
+"Bórranse o teu correo, o contrasinal, o nome, a foto e o código postal. Se ninguén máis ten conta na túa casa, bórrase tamén a casa coa súa lista e os seus gastos. Se hai máis xente, o que apuntaches ou pagaches queda na casa, pero sen o teu nome.",
+"Your email, password, name, photo and postcode are deleted. If nobody else has an account in your household, the household is deleted too, with its list and expenses. If there are other people, what you added or paid stays in the household, but without your name."
+],
+"Apple y Google": [
+"Apple i Google",
+"Apple eta Google",
+"Apple e Google",
+"Apple and Google"
+],
+"Descargar la app desde su tienda. Si dictas la lista, el reconocimiento de voz de tu móvil pasa el audio a texto; nosotros solo recibimos el texto": [
+"Descarregar l’app des de la seva botiga. Si dictes la llista, el reconeixement de veu del teu mòbil passa l’àudio a text; nosaltres només rebem el text",
+"Aplikazioa haien dendatik deskargatzea. Zerrenda diktatzen baduzu, zure mugikorraren ahots-ezagutzak audioa testu bihurtzen du; guk testua bakarrik jasotzen dugu",
+"Descargar a app desde a súa tenda. Se ditas a lista, o recoñecemento de voz do teu móbil pasa o audio a texto; nós só recibimos o texto",
+"Downloading the app from their store. If you dictate your list, your phone’s speech recognition turns the audio into text; we only receive the text"
+],
+"Según tu móvil": [
+"Segons el teu mòbil",
+"Zure mugikorraren arabera",
+"Segundo o teu móbil",
+"Depends on your phone"
+],
+"Mientras exista la casa. Si borras tu cuenta, lo que apuntaste en una casa con más gente se queda sin tu nombre": [
+"Mentre existeixi la casa. Si esborres el teu compte, el que vas apuntar en una casa amb més gent es queda sense el teu nom",
+"Etxeak dirauen bitartean. Zure kontua ezabatzen baduzu, jende gehiago duen etxe batean idatzi zenuena zure izenik gabe geratzen da",
+"Mentres exista a casa. Se borras a túa conta, o que apuntaches nunha casa con máis xente queda sen o teu nome",
+"As long as the household exists. If you delete your account, what you added to a household with other people stays without your name"
 ]
 }
