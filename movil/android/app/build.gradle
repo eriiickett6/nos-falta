@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "com.vibesgoagency.nosfalta"
+    namespace = "es.nosfalta.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.vibesgoagency.nosfalta"
+        applicationId "es.nosfalta.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // La versión sale de movil/package.json: «1.2.3» → versionCode 10203. Hay que subirla en cada envío a la tienda.

@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">Nos Falta</string>
     <string name="title_activity_main">Nos Falta</string>
-    <string name="package_name">com.vibesgoagency.nosfalta</string>
+    <string name="package_name">es.nosfalta.app</string>
     <string name="custom_url_scheme">nosfalta</string>
 </resources>

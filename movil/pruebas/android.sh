@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Instala la versión de pruebas en el emulador, hace capturas y comprueba el resultado.
 set -uo pipefail
-mkdir -p capturas; A=com.vibesgoagency.nosfalta
+mkdir -p capturas; A=es.nosfalta.app
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk || exit 1
 adb logcat -c; adb shell am start -W -n $A/.MainActivity
 foto(){ sleep "$1"; adb exec-out screencap -p > "capturas/$2.png"; }

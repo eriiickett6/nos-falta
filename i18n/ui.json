@@ -5297,6 +5297,30 @@
 "A túa conta borrouse",
 "Your account has been deleted"
 ],
+"Código copiado": [
+"Codi copiat",
+"Kodea kopiatuta",
+"Código copiado",
+"Code copied"
+],
+"Compartir código": [
+"Compartir el codi",
+"Kodea partekatu",
+"Compartir código",
+"Share code"
+],
+"La lista funciona mejor cuando está toda la casa. Mándales el código o añádelos por su ID.": [
+"La llista funciona millor quan hi és tota la casa. Envia’ls el codi o afegeix-los pel seu ID.",
+"Zerrendak hobeto funtzionatzen du etxe osoa dagoenean. Bidali kodea edo gehitu beren IDaren bidez.",
+"A lista funciona mellor cando está toda a casa. Mándalles o código ou engádeos polo seu ID.",
+"The list works best when the whole household is in. Send them the code or add them by their ID."
+],
+"Mándales el código o, si ya tienen la app, invítales por su ID.": [
+"Envia’ls el codi o, si ja tenen l’app, convida’ls pel seu ID.",
+"Bidali kodea edo, aplikazioa badute, gonbidatu beren IDaren bidez.",
+"Mándalles o código ou, se xa teñen a app, convídaos polo seu ID.",
+"Send them the code or, if they already have the app, invite them by their ID."
+],
 "Fruta y verdura": [
 "Fruita i verdura",
 "Fruta eta barazkiak",

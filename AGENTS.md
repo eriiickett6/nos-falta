@@ -365,6 +365,7 @@ El filtro «Ofertas del folleto» aparece en el catálogo de Lidl. `c_list_folle
 
 ## App de Android y iPhone, y borrar la cuenta (31/12/2026)
 - Carpeta `movil/`: Capacitor 9 con la misma `index.html`. **Todo lo que hay que saber está en `movil/README.md`** (léelo antes de tocar librerías externas, enlaces o el service worker).
-- `window.NF_NATIVA` solo existe dentro de la app. `WEB_URL` = dirección pública (para invitaciones).
+- `window.NF_NATIVA` solo existe dentro de la app. `WEB_URL` = dirección pública (para invitaciones); en la app está vacía hasta tener dominio propio.
+- **En la app no puede salir «Vibes Go» en ningún sitio** (norma de Eric): el dominio se cambia solo en `movil/package.json`.
 - GitHub compila y prueba las dos apps en cada cambio (`.github/workflows/app-movil.yml`).
 - **Borrar mi cuenta**: `delAccount()` → `me_delete()` (`supabase/sql/borrar_cuenta.sql`). Si nadie más de la casa tiene cuenta, borra la casa entera; si hay más gente, solo quita a esa persona y lo suyo queda sin nombre («Alguien»). Si se crea una tabla nueva con datos de una persona o de una casa, **añadirla a `me_delete()`**.

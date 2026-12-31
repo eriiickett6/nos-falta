@@ -1,4 +1,4 @@
-package com.vibesgoagency.nosfalta;
+package es.nosfalta.app;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

@@ -303,4 +303,9 @@ T = {
 'Necesitas internet para borrar la cuenta': ('Necessites internet per esborrar el compte', 'Internet behar duzu kontua ezabatzeko', 'Precisas internet para borrar a conta', 'You need internet to delete your account'),
 'No se ha podido borrar. Prueba otra vez en un momento.': ('No s’ha pogut esborrar. Torna-ho a provar d’aquí a un moment.', 'Ezin izan da ezabatu. Saiatu berriro une batean.', 'Non se puido borrar. Proba outra vez nun momento.', 'It couldn’t be deleted. Try again in a moment.'),
 'Tu cuenta se ha borrado': ('El teu compte s’ha esborrat', 'Zure kontua ezabatu da', 'A túa conta borrouse', 'Your account has been deleted'),
+# Invitar solo con el código (app sin dominio propio todavía)
+'Código copiado': ('Codi copiat', 'Kodea kopiatuta', 'Código copiado', 'Code copied'),
+'Compartir código': ('Compartir el codi', 'Kodea partekatu', 'Compartir código', 'Share code'),
+'La lista funciona mejor cuando está toda la casa. Mándales el código o añádelos por su ID.': ('La llista funciona millor quan hi és tota la casa. Envia’ls el codi o afegeix-los pel seu ID.', 'Zerrendak hobeto funtzionatzen du etxe osoa dagoenean. Bidali kodea edo gehitu beren IDaren bidez.', 'A lista funciona mellor cando está toda a casa. Mándalles o código ou engádeos polo seu ID.', 'The list works best when the whole household is in. Send them the code or add them by their ID.'),
+'Mándales el código o, si ya tienen la app, invítales por su ID.': ('Envia’ls el codi o, si ja tenen l’app, convida’ls pel seu ID.', 'Bidali kodea edo, aplikazioa badute, gonbidatu beren IDaren bidez.', 'Mándalles o código ou, se xa teñen a app, convídaos polo seu ID.', 'Send them the code or, if they already have the app, invite them by their ID.'),
 }

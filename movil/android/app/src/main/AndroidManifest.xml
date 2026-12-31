@@ -23,15 +23,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Invitaciones: https://nosfalta.vibesgoagency.com/?casa=CODIGO abre la app.
-                 Necesita .well-known/assetlinks.json en la web (ver movil/README.md); hasta entonces se abre la web. -->
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="nosfalta.vibesgoagency.com" android:path="/" />
-            </intent-filter>
-            <!-- nosfalta://casa/CODIGO -->
+            <!-- nosfalta://casa/CODIGO. Los enlaces https se añaden cuando haya dominio propio (ver movil/README.md). -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

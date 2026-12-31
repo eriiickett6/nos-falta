@@ -1934,7 +1934,7 @@ const LKEY='nf-casa-actual';
 // quien ya usaba la app sin cuenta en este móvil: al crear la cuenta se queda con su casa
 if(SES&&!SES.uid){lsSet('nf-legacy',JSON.stringify(SES))}
 let LEGACY=null;try{LEGACY=JSON.parse(lsGet('nf-legacy')||'null')}catch(e){}
-// dirección pública de la app (para los enlaces de invitación). Dentro de la app de Android/iPhone (NF_NATIVA, ver movil/nativo.js) no vale location.origin
+// dirección pública (para los enlaces de invitación). En la app de Android/iPhone sale de movil/package.json y puede estar vacía: entonces se invita solo con el código
 const WEB_URL=window.NF_NATIVA?NF_NATIVA.web:location.origin+location.pathname;
 const invite=normCode(new URLSearchParams(location.search).get('casa'));
 const O={step:'hola',active:false,busy:false,err:'',email:'',cp:'',place:null,near:null,open:null,sent:[]};
@@ -2057,16 +2057,16 @@ function rOnb(){const box=$('#onb');if(!box)return;const s=O.step;let card;
     if(invite&&O.open==null)O.open='join';
     card=[stepsBar(),h('h2',null,'Tu casa'),h('p',{class:'sub'},'Una casa es la lista que compartes con la gente con la que vives. Puedes crear la tuya o entrar en la de tu familia.'),
       ...opts,h('div',{class:'choice'},opt('create','i-home','Crear una casa nueva','Y luego invitas a los demás',createBody),opt('join','i-users','Tengo un código','Entra en la casa de tu familia',joinBody))];
-  }else if(s==='invitar'){const code=SES?SES.code:'';const url=WEB_URL+'?casa='+code;
+  }else if(s==='invitar'){const code=SES?SES.code:'';const url=WEB_URL?WEB_URL+'?casa='+code:'';
     const text='¡Únete a nuestra casa en Nos Falta para hacer la lista de la compra juntos! Código: '+prettyCode(code);
     const idInp=h('input',{name:'id',placeholder:'Nombre #1234',autocomplete:'off','aria-label':'ID de la persona'});
     const f=h('form',{class:'idform',async onsubmit(e){e.preventDefault();const v=idInp.value.trim();if(!/#\s*\d{4}$/.test(v)){O.err='Escribe el nombre y el número, así: Laura #4821';rOnb();return}
       try{const r=await call('casa_invite',{p_code:code,p_handle:v});O.sent.push(r.name);O.err='';toast('Invitación enviada a '+r.name);rOnb()}catch(err){}}},idInp,h('button',{class:'btn btn-s',type:'submit'},'Invitar'));
-    card=[stepsBar(),h('h2',null,'Invita a tu gente'),h('p',{class:'sub'},'La lista funciona mejor cuando está toda la casa. Mándales el enlace o añádelos por su ID.'),
+    card=[stepsBar(),h('h2',null,'Invita a tu gente'),h('p',{class:'sub'},'La lista funciona mejor cuando está toda la casa. '+(url?'Mándales el enlace o añádelos por su ID.':'Mándales el código o añádelos por su ID.')),
       h('div',{class:'bigcode'},h('span',{class:'s'},'Código de tu casa'),h('b',null,prettyCode(code)),
-        h('div',{class:'row2'},h('button',{class:'btn btn-p btn-sm',type:'button',async onclick(){try{if(navigator.share){await navigator.share({title:'Nos Falta',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
-            try{await navigator.clipboard.writeText(text+'\n'+url);toast('Enlace copiado')}catch(e){toast('Código: '+prettyCode(code))}}},ic('i-share'),'Compartir enlace'),
-          h('a',{class:'btn btn-s btn-sm',href:'https://wa.me/?text='+encodeURIComponent(text+' '+url),target:'_blank',rel:'noopener'},'WhatsApp'))),
+        h('div',{class:'row2'},h('button',{class:'btn btn-p btn-sm',type:'button',async onclick(){try{if(navigator.share){await navigator.share({title:'Nos Falta',text,...(url?{url}:{})});return}}catch(e){if(e&&e.name==='AbortError')return}
+            try{await navigator.clipboard.writeText(text+(url?'\n'+url:''));toast(url?'Enlace copiado':'Código copiado')}catch(e){toast('Código: '+prettyCode(code))}}},ic('i-share'),url?'Compartir enlace':'Compartir código'),
+          h('a',{class:'btn btn-s btn-sm',href:'https://wa.me/?text='+encodeURIComponent(text+(url?' '+url:'')),target:'_blank',rel:'noopener'},'WhatsApp'))),
       h('div',{class:'field'},'¿Ya tiene la app? Invítale por su ID',f,h('span',{class:'s'},'Su ID lo ve en «Casa y gastos», por ejemplo: Laura #4821.')),
       O.sent.length?h('div',{class:'sentlist'},...O.sent.map(n=>h('span',{class:'tag tag-g'},'✓ '+n))):null,ferr(),
       h('div',{class:'onb-actions'},h('button',{class:'btn btn-p',type:'button',async onclick(){O.active=false;O.sent=[];await enterHouse(code)}},'Entrar en mi casa'),
@@ -2130,16 +2130,16 @@ mqDark.addEventListener('change',()=>{if(THEME==='auto')applyTheme()});
 {const b=$('#themeBtn');if(b)b.addEventListener('click',()=>setTheme(isDark()?'light':'dark'));{const lb=$('#langBtn');if(lb){lb.querySelector('span').textContent=(LANGS.find(x=>x[0]===(window.NF_LANG?NF_LANG.LANG:'es'))||LANGS[0])[1];lb.addEventListener('click',openLangPick)}}{const lt=$('#langTop');if(lt)lt.addEventListener('click',e=>{e.preventDefault();openLangPick()})}const o=$('#outBtn');if(o)o.addEventListener('click',()=>signOut())}
 applyTheme();
 function openInvite(){if(!SES||!ST.household)return;const root=$('#sheetRoot');const close=()=>root.replaceChildren();const code=SES.code;
-  const url=WEB_URL+'?casa='+code;const text='¡Únete a «'+ST.household.name+'» en Nos Falta para hacer la lista de la compra juntos! Código: '+prettyCode(code);
+  const url=WEB_URL?WEB_URL+'?casa='+code:'';const text='¡Únete a «'+ST.household.name+'» en Nos Falta para hacer la lista de la compra juntos! Código: '+prettyCode(code);
   const idInp=h('input',{name:'id',placeholder:'Nombre #1234',autocomplete:'off','aria-label':'ID de la persona'});const msg=h('div',{'aria-live':'polite'});
   const f=h('form',{class:'idform',async onsubmit(e){e.preventDefault();const v=idInp.value.trim();if(!/#\s*\d{4}$/.test(v)){msg.replaceChildren(h('div',{class:'ferr'},'Escribe el nombre y el número, así: Laura #4821'));return}
     try{const r=await call('casa_invite',{p_code:code,p_handle:v});idInp.value='';msg.replaceChildren(h('span',{class:'tag tag-g'},'✓ Invitación enviada a '+r.name+'. La verá al abrir la app.'))}catch(err){}}},idInp,h('button',{class:'btn btn-s',type:'submit'},'Invitar'));
   const sheet=h('div',{class:'sheet',onclick(e){e.stopPropagation()}},h('div',{class:'grab'}),h('h2',{style:'font-size:21px;margin-bottom:6px'},'Invita a tu gente'),
-    h('p',{class:'s',style:'margin:0 0 14px'},'Mándales el enlace o, si ya tienen la app, invítales por su ID.'),
+    h('p',{class:'s',style:'margin:0 0 14px'},url?'Mándales el enlace o, si ya tienen la app, invítales por su ID.':'Mándales el código o, si ya tienen la app, invítales por su ID.'),
     h('div',{class:'bigcode'},h('span',{class:'s'},'Código de «'+ST.household.name+'»'),h('b',null,prettyCode(code)),
-      h('div',{class:'row2'},h('button',{class:'btn btn-p btn-sm',type:'button',async onclick(){try{if(navigator.share){await navigator.share({title:'Nos Falta',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
-          try{await navigator.clipboard.writeText(text+'\n'+url);toast('Enlace copiado')}catch(e){toast('Código: '+prettyCode(code))}}},ic('i-share'),'Compartir enlace'),
-        h('a',{class:'btn btn-s btn-sm',href:'https://wa.me/?text='+encodeURIComponent(text+' '+url),target:'_blank',rel:'noopener'},'WhatsApp'))),
+      h('div',{class:'row2'},h('button',{class:'btn btn-p btn-sm',type:'button',async onclick(){try{if(navigator.share){await navigator.share({title:'Nos Falta',text,...(url?{url}:{})});return}}catch(e){if(e&&e.name==='AbortError')return}
+          try{await navigator.clipboard.writeText(text+(url?'\n'+url:''));toast(url?'Enlace copiado':'Código copiado')}catch(e){toast('Código: '+prettyCode(code))}}},ic('i-share'),url?'Compartir enlace':'Compartir código'),
+        h('a',{class:'btn btn-s btn-sm',href:'https://wa.me/?text='+encodeURIComponent(text+(url?' '+url:'')),target:'_blank',rel:'noopener'},'WhatsApp'))),
     h('div',{class:'field',style:'margin-top:16px'},'Invitar por ID',f,h('span',{class:'s'},'Cada persona ve su ID en «Casa y gastos», por ejemplo: Laura #4821.')),msg);
   root.replaceChildren(h('div',{class:'scrim',onclick:close},sheet));idInp.focus()}
 

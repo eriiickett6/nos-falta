@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Compila la versión de pruebas, la abre en un simulador de iPhone, hace capturas y comprueba el resultado.
 set -uo pipefail
-mkdir -p capturas; A=com.vibesgoagency.nosfalta
+mkdir -p capturas; A=es.nosfalta.app
 NF_PRUEBA=1 npm run sync || exit 1
 ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];l=[(k,x) for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')];p=[x for k,x in l if k==l[-1][0]];print(next((x for x in p if x['name'].endswith('Pro')),p[0])['udid'])")
 xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination "id=$ID" -derivedDataPath build/sim CODE_SIGNING_ALLOWED=NO build > build/sim.log 2>&1 || { tail -60 build/sim.log; exit 1; }

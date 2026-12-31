@@ -4,7 +4,6 @@
    y aquí eso se conecta con el móvil. Así no hay dos versiones de la app. */
 import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { App } from '@capacitor/app';
-import { Browser } from '@capacitor/browser';
 import { Clipboard } from '@capacitor/clipboard';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { Keyboard } from '@capacitor/keyboard';
@@ -13,7 +12,7 @@ import { SplashScreen } from '@capacitor/splash-screen';
 import { KeepAwake } from '@capacitor-community/keep-awake';
 import { SpeechRecognition as Voz } from '@capacitor-community/speech-recognition';
 
-const WEB = 'https://nosfalta.vibesgoagency.com/';
+const WEB = __DOMINIO_PUBLICO__;                     // de package.json → dominio.publico. Vacío = la app no enseña ninguna dirección
 const plataforma = Capacitor.getPlatform();          // 'android' | 'ios' | 'web' (al probar en el ordenador)
 const enMovil = Capacitor.isNativePlatform();
 const nada = () => {};
@@ -82,16 +81,25 @@ if (enMovil) {
   window.SpeechRecognition = window.webkitSpeechRecognition = Dictado;
 
   /* ---------- Enlaces ----------
-     Las páginas propias (privacidad) se abren encima de la app con la versión de la web, que siempre está al día.
+     La página de privacidad va dentro de la app y se abre encima, sin perder lo que estabas escribiendo y sin enseñar ninguna dirección.
      WhatsApp, mapas y webs de los súpers los abre el móvil en su app o en el navegador. */
+  const cierraPagina = () => { const p = document.getElementById('nf-pagina'); if (p) p.remove(); return !!p; };
+  const abrePagina = h => {
+    cierraPagina();
+    const p = document.createElement('div'), b = document.createElement('button'), f = document.createElement('iframe');
+    p.id = 'nf-pagina'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Privacidad y condiciones');
+    b.type = 'button'; b.className = 'btn btn-s btn-sm'; b.textContent = 'Cerrar'; b.onclick = cierraPagina;
+    f.src = h; f.title = 'Privacidad y condiciones';
+    p.append(b, f); document.body.append(p); b.focus();
+  };
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     const h = a.getAttribute('href');
-    if (/^privacidad\.html/.test(h)) { e.preventDefault(); Browser.open({ url: WEB + h }).catch(nada); }
+    if (/^privacidad\.html/.test(h)) { e.preventDefault(); abrePagina(h); }
   }, true);
 
-  // Abren la app con un enlace: https://nosfalta…/?casa=CODIGO  o  nosfalta://casa/CODIGO
+  // Abren la app con un enlace: nosfalta://casa/CODIGO  (y https://DOMINIO/?casa=CODIGO cuando haya dominio propio)
   const casaDe = u => { try { const x = new URL(u); const c = x.searchParams.get('casa') || (/^\/*casa\/([A-Za-z0-9-]+)/.exec((x.host || '') + x.pathname) || [])[1]; return (c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); } catch (e) { return ''; } };
   App.addListener('appUrlOpen', ({ url }) => {
     const c = casaDe(url);
@@ -99,9 +107,10 @@ if (enMovil) {
   });
 
   /* ---------- Botón «atrás» de Android ----------
-     Primero cierra lo que esté abierto (tutorial, ficha); luego vuelve a la pantalla anterior; en Inicio, sale. */
+     Primero cierra lo que esté abierto (privacidad, tutorial, ficha); luego vuelve a la pantalla anterior; en Inicio, sale. */
   if (plataforma === 'android') App.addListener('backButton', () => {
     const coach = document.getElementById('coach'), hoja = document.querySelector('#sheetRoot .scrim');
+    if (cierraPagina()) return;
     if (coach && !coach.hidden && coach.children.length) { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return; }
     if (hoja) { hoja.click(); return; }
     const volver = document.querySelector('#s-bienvenida.on .back');        // registro: «← Volver»

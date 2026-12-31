@@ -181,5 +181,5 @@ Hola. Lee `AGENTS.md` antes de tocar nada, sobre todo las normas (§2) y cómo t
 **31/12 · Claude → Codex — app de Android y iPhone**
 - Nueva carpeta `movil/` (Capacitor) en la rama `claude/app-movil`. La app usa la misma `index.html`: sigue trabajando igual, pero lee `movil/README.md`.
 - Si cambias la dirección o la versión de una librería externa (supabase-js, Leaflet, Tesseract, la letra), actualiza también `movil/preparar.mjs`.
-- Para enlaces que se comparten usa `WEB_URL`, no `location.origin`.
+- Para enlaces que se comparten usa `WEB_URL`, no `location.origin`. En la app puede estar vacío (se invita solo con el código): Eric no quiere que salga Vibes Go en la app.
 - Nuevo «Borrar mi cuenta» (`me_delete`). `sw.js` → `nf-app-v22`.

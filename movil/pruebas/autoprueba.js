@@ -16,6 +16,18 @@
     ok('sin service worker', !(navigator.serviceWorker && (await navigator.serviceWorker.getRegistrations()).length));
     const sa = getComputedStyle(document.querySelector('.topbar')).paddingTop; ok('margen de arriba ' + sa, true);
     await t('compartir', async () => typeof navigator.share === 'function' && (await P.Share.canShare()).value);
+    await t('invitar sin dirección', async () => {
+      const real = navigator.share; let d = null; Object.defineProperty(navigator, 'share', { value: async x => { d = x; }, configurable: true, writable: true });
+      document.querySelector('#invite').click(); await new Promise(r => setTimeout(r, 200));
+      const hoja = document.querySelector('#sheetRoot .sheet'); hoja.querySelector('.btn-p').click(); await new Promise(r => setTimeout(r, 200));
+      const wa = decodeURIComponent(hoja.querySelector('a[href*="wa.me"]').href); document.querySelector('#sheetRoot').replaceChildren(); Object.defineProperty(navigator, 'share', { value: real, configurable: true, writable: true });
+      return d && !d.url && !/https?:|vibes/i.test(d.text) && !/vibes|casa=/i.test(wa);
+    });
+    await t('privacidad dentro de la app', async () => {
+      const a = document.createElement('a'); a.href = 'privacidad.html'; document.body.append(a); a.click(); a.remove(); await new Promise(r => setTimeout(r, 1500));
+      const f = document.querySelector('#nf-pagina iframe'), x = f.contentDocument.body.innerText; document.querySelector('#nf-pagina button').click();
+      return x.length > 2000 && !/vibes/i.test(x) && !document.querySelector('#nf-pagina');
+    });
     await t('copiar', async () => { await navigator.clipboard.writeText('NF-1234'); return true; });
     await t('vibrar', async () => navigator.vibrate(8));
     await t('pantalla encendida', async () => { const w = await navigator.wakeLock.request('screen'); const s = (await P.KeepAwake.isKeptAwake()).isKeptAwake; await w.release(); return s; });
