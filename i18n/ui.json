@@ -5231,6 +5231,252 @@
 "Prezo normal (sen oferta) visto no seu folleto do ",
 "Regular price (not on offer) seen in their leaflet of "
 ],
+"Nutrición": [
+"Nutrició",
+"Nutrizioa",
+"Nutrición",
+"Nutrition"
+],
+"Muy floja": [
+"Molt fluixa",
+"Oso ahula",
+"Moi frouxa",
+"Very poor"
+],
+"Floja": [
+"Fluixa",
+"Ahula",
+"Frouxa",
+"Poor"
+],
+"Regular": [
+"Regular",
+"Erdipurdikoa",
+"Regular",
+"Fair"
+],
+"Buena": [
+"Bona",
+"Ona",
+"Boa",
+"Good"
+],
+"Muy buena": [
+"Molt bona",
+"Oso ona",
+"Moi boa",
+"Very good"
+],
+"Azúcar": [
+"Sucre",
+"Azukrea",
+"Azucre",
+"Sugar"
+],
+"Grasa sat.": [
+"Greix sat.",
+"Gantz asea",
+"Graxa sat.",
+"Sat. fat"
+],
+"Sal": [
+"Sal",
+"Gatza",
+"Sal",
+"Salt"
+],
+"Fibra": [
+"Fibra",
+"Zuntza",
+"Fibra",
+"Fibre"
+],
+"Proteína": [
+"Proteïna",
+"Proteina",
+"Proteína",
+"Protein"
+],
+"Bajo": [
+"Baix",
+"Gutxi",
+"Baixo",
+"Low"
+],
+"Baja": [
+"Baixa",
+"Gutxi",
+"Baixa",
+"Low"
+],
+"Medio": [
+"Mitjà",
+"Ertaina",
+"Medio",
+"Medium"
+],
+"Media": [
+"Mitjana",
+"Ertaina",
+"Media",
+"Medium"
+],
+"Alto": [
+"Alt",
+"Asko",
+"Alto",
+"High"
+],
+"Alta": [
+"Alta",
+"Asko",
+"Alta",
+"High"
+],
+"Mejor nota y ": [
+"Millor nota i ",
+"Nota hobea eta ",
+"Mellor nota e ",
+"Better score and "
+],
+" menos por kilo": [
+" menys per quilo",
+" gutxiago kiloko",
+" menos por quilo",
+" less per kilo"
+],
+" menos por litro": [
+" menys per litre",
+" gutxiago litroko",
+" menos por litro",
+" less per litre"
+],
+"Mejor nota al mismo precio": [
+"Millor nota al mateix preu",
+"Nota hobea prezio berean",
+"Mellor nota ao mesmo prezo",
+"Better score, same price"
+],
+"Ultraprocesado, ": [
+"Ultraprocessat, ",
+"Ultraprozesatua, ",
+"Ultraprocesado, ",
+"Ultra-processed, "
+],
+"aditivo": [
+"additiu",
+"gehigarri",
+"aditivo",
+"additive"
+],
+"aditivos": [
+"additius",
+"gehigarri",
+"aditivos",
+"additives"
+],
+"Ultraprocesado, sin aditivos. ": [
+"Ultraprocessat, sense additius. ",
+"Ultraprozesatua, gehigarririk gabe. ",
+"Ultraprocesado, sen aditivos. ",
+"Ultra-processed, no additives. "
+],
+"Sin aditivos. ": [
+"Sense additius. ",
+"Gehigarririk gabe. ",
+"Sen aditivos. ",
+"No additives. "
+],
+"Por 100 g: ": [
+"Per 100 g: ",
+"100 g-ko: ",
+"Por 100 g: ",
+"Per 100 g: "
+],
+"Por 100 ml: ": [
+"Per 100 ml: ",
+"100 ml-ko: ",
+"Por 100 ml: ",
+"Per 100 ml: "
+],
+"Datos de su ficha en ": [
+"Dades de la seva fitxa a ",
+"Datuak bere fitxatik: ",
+"Datos da súa ficha en ",
+"Data from its page at "
+],
+"Datos de la etiqueta del envase.": [
+"Dades de l'etiqueta de l'envàs.",
+"Ontziaren etiketako datuak.",
+"Datos da etiqueta do envase.",
+"Data from the label on the pack."
+],
+"Datos del mismo producto en ": [
+"Dades del mateix producte a ",
+"Produktu beraren datuak hemen: ",
+"Datos do mesmo produto en ",
+"Data from the same product at "
+],
+"Valor medio de este alimento: su ficha no trae etiqueta.": [
+"Valor mitjà d'aquest aliment: la seva fitxa no porta etiqueta.",
+"Elikagai honen batez besteko balioa: bere fitxak ez dakar etiketarik.",
+"Valor medio deste alimento: a súa ficha non trae etiqueta.",
+"Average value for this food: its page has no label."
+],
+"Nota orientativa, no es un consejo médico.": [
+"Nota orientativa, no és un consell mèdic.",
+"Nota orientagarria da, ez da aholku medikoa.",
+"Nota orientativa, non é un consello médico.",
+"For guidance only, not medical advice."
+],
+"Es agua: sin azúcar, sin sal añadida y sin calorías.": [
+"És aigua: sense sucre, sense sal afegida i sense calories.",
+"Ura da: azukrerik, gatz gehiturik eta kaloriarik gabe.",
+"É auga: sen azucre, sen sal engadido e sen calorías.",
+"It's water: no sugar, no added salt and no calories."
+],
+"Nos basamos en una fórmula científica pública (2023). Restan las calorías, el azúcar, la grasa saturada y la sal. Suman la fibra, la proteína y la fruta, verdura o legumbre. Los aditivos se enseñan, pero no cambian la nota. Solo ponemos nota a los productos que hemos podido comprobar.": [
+"Ens basem en una fórmula científica pública (2023). Resten les calories, el sucre, el greix saturat i la sal. Sumen la fibra, la proteïna i la fruita, verdura o llegum. Els additius s'ensenyen, però no canvien la nota. Només posem nota als productes que hem pogut comprovar.",
+"Formula zientifiko publiko batean oinarritzen gara (2023). Kendu egiten dute kaloriek, azukreak, gantz aseak eta gatzak. Gehitu egiten dute zuntzak, proteinak eta frutak, barazkiak edo lekaleak. Gehigarriak erakusten dira, baina ez dute nota aldatzen. Egiaztatu ahal izan ditugun produktuei bakarrik jartzen diegu nota.",
+"Baseámonos nunha fórmula científica pública (2023). Restan as calorías, o azucre, a graxa saturada e o sal. Suman a fibra, a proteína e a froita, verdura ou legume. Os aditivos amósanse, pero non cambian a nota. Só poñemos nota aos produtos que puidemos comprobar.",
+"Based on a public scientific formula (2023). Calories, sugar, saturated fat and salt take points away. Fibre, protein and fruit, vegetables or pulses add points. Additives are shown but do not change the score. We only score products we have been able to check."
+],
+"Cómo se calcula": [
+"Com es calcula",
+"Nola kalkulatzen den",
+"Como se calcula",
+"How it works"
+],
+"Este dato está mal": [
+"Aquesta dada està malament",
+"Datu hau gaizki dago",
+"Este dato está mal",
+"This data is wrong"
+],
+"¿Qué pone en el envase? (opcional)": [
+"Què hi posa a l'envàs? (opcional)",
+"Zer jartzen du ontzian? (aukerakoa)",
+"Que pon no envase? (opcional)",
+"What does the pack say? (optional)"
+],
+"Pone 12 g de azúcar, no 22…": [
+"Hi posa 12 g de sucre, no 22…",
+"12 g azukre jartzen du, ez 22…",
+"Pon 12 g de azucre, non 22…",
+"It says 12 g of sugar, not 22…"
+],
+"Nota nutricional: ": [
+"Nota nutricional: ",
+"Nutrizio-nota: ",
+"Nota nutricional: ",
+"Nutrition score: "
+],
+" de 100. ": [
+" de 100. ",
+" / 100. ",
+" de 100. ",
+" out of 100. "
+],
 "Fruta y verdura": [
 "Fruita i verdura",
 "Fruta eta barazkiak",
