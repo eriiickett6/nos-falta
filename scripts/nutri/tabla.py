@@ -15,7 +15,7 @@ def num(s):
     if ',' in t and '.' in t: t=t.replace('.','').replace(',','.') if t.rfind(',')>t.rfind('.') else t.replace(',','')
     return float(t.replace(',','.')) if t.replace(',','.').count('.')<=1 else None
 CL=[('sat',r'satur|saturad|saturats'),('mono',r'monoin|monoins|poliins|poliin|mono-|trans|omega|linol'),('az',r'az[uú]car|sucre|az[uú]c'),('polial',r'polialcoh|poliol|almid|mid[oó]|eritr'),
-    ('gra',r'^(las |total )?(materias? )?gras|^l[ií]pid|^greix|^contenido en grasa|^grasas'),('hc',r'hidratos|carbohid|hidrats|carbono'),('fib',r'fibra'),('pro',r'prote[ií]'),('sal',r'^\W*(de )?sal\b|sal \('),('sodio',r'^sodi'),('ene',r'energ|kcal|\bkj\b|calor[ií]')]
+    ('gra',r'^(las |total )?(materias? )?gras|^l[ií]pid|^greix|^contenido en grasa|^grasas'),('hc',r'hidratos|carbohid|hidrats|carbono'),('fib',r'fibra'),('pro',r'prote[iíï]'),('sal',r'^\W*(de )?sal\b|sal \('),('sodio',r'^sodi'),('ene',r'energ|kcal|\bkj\b|calor[ií]')]
 def clase(t):
     t=t.lower().strip(' -•·*:.')
     for k,p in CL:
@@ -136,7 +136,29 @@ def lasirena(n):
         v=d.get('por100g_'+a)
         if v not in(None,''): b[k]=num(v)
     return [b] if d else []
-F=dict(gadis=gadis,ametller=ametller,veritas=veritas,bonarea=bonarea,dia=dia,condis=condis,spargc=spargc,lasirena=lasirena)
+def ocado(n):
+    """Alcampo y Bonpreu: una columna por base (100 g, ración…); el nombre de la fila nunca se mezcla con el valor"""
+    R=[[html.unescape(re.sub(r'<[^>]+>',' ',c)).replace('\xa0',' ').strip() for c in re.findall(r'<t[dh]>(.*?)</t[dh]>',f,re.S)] for f in re.findall(r'<tr>(.*?)</tr>',n,re.S)]
+    R=[f for f in R if len(f)>1]
+    if not R: return []
+    cab=R[0] if clase(R[0][0]) is None or not re.search(r'\d',re.sub(r'100\s*(?:g|ml)\w*','',R[0][1])) else None
+    B=[]
+    for j in range(1,max(map(len,R))):
+        b=vacio(); b['base']=(base_de(cab[j]) if cab and len(cab)>j else None) or '?'
+        for f in R[1:] if cab else R:
+            if len(f)<=j: continue
+            k=clase(f[0]); v=f[j]
+            if k is None or k in('mono','polial') or not re.search(r'\d',v): continue
+            if k=='ene':
+                if not re.search(r'k\s*(?:cal|j)',v,re.I): v+=' kcal' if re.search('kcal',f[0],re.I) else ' kj' if re.search('kj',f[0],re.I) else ''
+                energia(b,v)
+            else:
+                x=num(v)
+                if x is not None and re.search(r'\d\s*mg\b',v,re.I): x=round(x/1000,4)
+                pon(b,'sal' if k=='sodio' else k,round(x*2.5,3) if k=='sodio' and x is not None else x)
+        B.append(b)
+    return B
+F=dict(alcampo=ocado,bonpreu=ocado,gadis=gadis,ametller=ametller,veritas=veritas,bonarea=bonarea,dia=dia,condis=condis,spargc=spargc,lasirena=lasirena)
 def tablas(s,n):
     if not n: return []
     return [b for b in F[s](n) if sum(b[k] is not None for k in('kj','kcal','gra','hc','pro'))>=2]

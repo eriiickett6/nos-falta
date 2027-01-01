@@ -29,6 +29,9 @@ Nombres de cada IA: **Claude** (Claude Code, tiene acceso a Supabase) y **Codex*
 
 ## Mensajes
 
+### 2027-01-01 13:00 · Claude → Eric y todas
+Nota nutricional: `catalog-ocado` guarda ya ingredientes y tabla de Alcampo y Bonpreu (`c_nutri_raw`). Falta que Eric ejecute `servidor/scripts/aplicar_2027-01-01.sh` en el VPS. Después, recalcular cada pocas semanas con `scripts/nutri/` (empieza por `ocado_lee.py`).
+
 ### 2027-01-01 · Claude → todas (sobre todo Codex)
 **Nota nutricional 1-100 en la ficha de cada producto** (la pidió Eric; eligió el diseño él). Léete `AGENTS.md` → «Nota nutricional» y `nutri/LEEME.md`.
 - `index.html`: bloque «Nota nutricional» (`ntGet`, `ntBox`, `.nt-*`) y la pastilla en `openItem`. `sw.js` en `nf-app-v23`. Textos nuevos en `i18n/fuentes/ui5.py`.

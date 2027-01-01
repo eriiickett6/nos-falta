@@ -120,6 +120,17 @@ function toItem(store: string, base: string, e: any, ctx?: { code: string, path:
   };
 }
 
+// 01/01/2027 · nota nutricional: ingredientes y tabla de la ficha, en HTML sin atributos (los interpreta scripts/nutri/ocado_lee.py)
+export function section(html: string, titles: string[]): string | null {
+  for (const t of titles) {
+    const m = new RegExp('<h2[^>]*>\\s*' + t + '\\s*</h2>', 'i').exec(html); if (!m) continue;
+    const start = m.index + m[0].length, end = html.indexOf('<h2', start);
+    const x = html.slice(start, Math.min(end < 0 ? start + 20000 : end, start + 20000)).replace(/<!--[\s\S]*?-->/g, '').replace(/<(\/?[a-z0-9]+)[^>]*>/gi, '<$1>').replace(/<\/?(div|span|a|svg|path|button|section)>/gi, ' ').replace(/\s+/g, ' ').trim();
+    if (x.replace(/<[^>]+>/g, '').trim()) return x.slice(0, 6000);
+  }
+  return null;
+}
+
 Deno.serve(async (req) => {
   const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
   const { data: cfg } = await sb.from('import_config').select('value').eq('key', 'import_token').single();
@@ -192,11 +203,41 @@ Deno.serve(async (req) => {
     // antes solo pasaba con la cola vacía y, con 96.000 fichas en cola, Alcampo y Bonpreu dejaron de refrescarse el 08/12
     const { count: catNew } = await sb.from('c_queue').select('ext_id', { count: 'exact', head: true }).eq('store', store).eq('status', 'new').like('ext_id', 'cat:%');
     if (!catNew) await sb.from('c_queue').update({ status: 'new' }).eq('store', store).eq('status', 'done').like('ext_id', 'cat:%').lt('last_at', new Date(Date.now() - 3 * 86400e3).toISOString());
-    let { data: q } = await sb.from('c_queue').select('*').eq('store', store).eq('status', 'new').order('prio', { ascending: false }).order('last_at', { ascending: true, nullsFirst: true }).limit(body.n ?? 30);
+    const total = body.n ?? 30;
+    let saved = 0, bad = 0, skipped = 0, nutri = 0, blocked = false;
+    // fichas que faltan para la nota nutricional: 1 página de cada ronda, o todas si no quedan categorías. Salen del mismo cupo: NO se piden más páginas
+    const { data: nq } = await sb.from('c_nutri_cola').select('item_id, tries, c_items!inner(ext_id, url, name, loose)').eq('store', store).eq('estado', 'new').order('tries').order('item_id').limit(catNew ? 1 : total);
+    for (const j of (nq || []) as any[]) {
+      if (Date.now() - t0 > 90000) break;
+      const it = Array.isArray(j.c_items) ? j.c_items[0] : j.c_items; let estado = 'hecho', err: string | null = null;
+      nutri++;
+      try {
+        const r = await get(it.url);
+        if ([202, 403, 429, 503].includes(r.status)) {
+          blocked = true;
+          await sb.from('import_config').upsert({ key: bkey, value: new Date(Date.now() + 6 * 3600e3).toISOString() }, { onConflict: 'key' });
+          break;
+        }
+        if (r.status === 404) estado = 'sin ficha';
+        else if (!r.ok) throw new Error('HTTP ' + r.status);
+        else {
+          const html = await r.text(); const p = qProduct(html, String(it.ext_id));
+          if (!p) throw new Error('sin producto');
+          const ing = section(html, ['Ingredientes', 'Ingredients']), tab = section(html, ['Datos nutricionales', 'Dades nutricionals']);
+          const { error } = await sb.from('c_nutri_raw').upsert({ item_id: j.item_id, store, name: String(p.name || it.name).trim(), ing, tab, read_at: new Date().toISOString() }, { onConflict: 'item_id' });
+          if (error) throw new Error(error.message);
+          if (!ing && !tab) estado = 'sin tabla';
+        }
+      } catch (e) { err = String(e).slice(0, 200); estado = j.tries >= 2 ? 'error' : 'new'; bad++; }
+      await sb.from('c_nutri_cola').update({ estado, err, tries: err ? j.tries + 1 : j.tries, last_at: new Date().toISOString() }).eq('item_id', j.item_id);
+      await sleep(PAUSE);
+    }
+    if (blocked || nutri >= total) return J({ ok: true, nutri, errors: bad, blocked, ms: Date.now() - t0 });
+    let { data: q } = await sb.from('c_queue').select('*').eq('store', store).eq('status', 'new').order('prio', { ascending: false }).order('last_at', { ascending: true, nullsFirst: true }).limit(total - nutri);
     if (!q?.length) {
       // cola vacía: las categorías leídas hace más de 3 días vuelven a la cola para refrescar precios
       await sb.from('c_queue').update({ status: 'new' }).eq('store', store).eq('status', 'done').like('ext_id', 'cat:%').lt('last_at', new Date(Date.now() - 3 * 86400e3).toISOString());
-      return J({ ok: true, picked: 0, refilled: true });
+      return J({ ok: true, picked: 0, nutri, refilled: true });
     }
     // fichas cuyo producto ya se leyó hoy desde su categoría: no hace falta pedirlas
     const pids = (q || []).filter((j: any) => String(j.ext_id).startsWith('p:')).map((j: any) => String(j.ext_id).slice(2));
@@ -205,7 +246,6 @@ Deno.serve(async (req) => {
       const { data: f } = await sb.from('c_items').select('ext_id').eq('store', store).in('ext_id', pids).gt('updated_at', new Date(Date.now() - 20 * 3600e3).toISOString());
       for (const x of f || []) fresh.add(String(x.ext_id));
     }
-    let saved = 0, bad = 0, skipped = 0, blocked = false;
     for (const job of q || []) {
       if (Date.now() - t0 > 100000) break;
       let status = 'done', err: string | null = null;
@@ -254,7 +294,7 @@ Deno.serve(async (req) => {
       await sb.from('c_queue').update({ status, err, last_at: new Date().toISOString(), tries: status === 'error' ? job.tries + 1 : 0 }).eq('store', store).eq('ext_id', job.ext_id);
       await sleep(PAUSE);
     }
-    return J({ ok: true, picked: (q || []).length, saved, skipped, errors: bad, blocked, ms: Date.now() - t0 });
+    return J({ ok: true, picked: (q || []).length, nutri, saved, skipped, errors: bad, blocked, ms: Date.now() - t0 });
   }
   return J({ error: 'action' });
 });

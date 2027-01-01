@@ -42,7 +42,7 @@ Open Food Facts solo se usa para confirmar, nunca como única fuente.
 
 ## Súpers donde falta mucho
 
-Alcampo, Bonpreu, Froiz, Aldi, Lidl y Clarel no publican la tabla en texto o cortan a los robots (AGENTS.md §2). Ahí solo tienen nota los productos que también vende otro súper, los frescos y los básicos. **No subir la velocidad de los lectores por esto.** HiperDino y Ahorramas solo la publican en foto: quedan sin nota las que no se leen bien y las antiguas. Primaprix aún no está.
+Alcampo y Bonpreu sí publican la tabla, pero hay que leerlos muy despacio: desde el 01/01/2027 `catalog-ocado` la guarda poco a poco y las notas salen al recalcular. Froiz, Aldi, Lidl y Clarel no publican la tabla en texto o cortan a los robots (AGENTS.md §2). Ahí solo tienen nota los productos que también vende otro súper, los frescos y los básicos. **No subir la velocidad de los lectores por esto.** HiperDino y Ahorramas solo la publican en foto: quedan sin nota las que no se leen bien y las antiguas. Primaprix aún no está.
 
 Cobertura el 01/01/2027, sobre los productos que pueden llevar nota (`sd.py`): Mercadona 94 %, Dia 91, Veritas 89, bonÀrea 87, La Sirena 85, Ametller 78, SPAR 77, Gadis 76, Condis 74, HiperDino 59, Ahorramas 50, Froiz 44, Clarel 34, Bonpreu 32, Alcampo 27, Aldi 8 y Lidl 7. En total, 39.935 productos.
 

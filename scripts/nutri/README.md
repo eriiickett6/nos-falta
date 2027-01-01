@@ -13,6 +13,7 @@ cd scripts/nutri && python3 prepara.py && cd trabajo
 python3 ../catalogo.py                 # baja nuestro catálogo (nuestra API, solo lectura)
 for s in dia gadis condis ametller veritas spargc bonarea lasirena; do python3 ../lee.py $s .8; done   # solo abre las fichas nuevas o que han cambiado de nombre
 python3 ../condis27.py                 # Condis: ingredientes largos que la web guarda aparte
+python3 ../ocado_lee.py                # Alcampo y Bonpreu: lo que ha ido guardando el lector del servidor (no abre sus webs)
 python3 ../merca.py                    # Mercadona: conjunto de datos abierto (datania)
 python3 ../pool.py                     # junta lo nuevo con lo guardado
 python3 ../resuelve.py                 # qué tablas son buenas, quién confirma a quién (4 min)
@@ -21,7 +22,7 @@ python3 ../salida.py                   # escribe nutri/*.json
 python3 ../guarda.py                   # guarda lo leído en datos/ para la próxima vez
 ```
 
-Después: pasar las comprobaciones de abajo, cambiar `NT_V` en `index.html` y publicar. Si un súper responde 202, 403, 429 o 503, el lector para solo: **no insistir** (AGENTS.md §2). Alcampo, Bonpreu, Froiz, Aldi, Lidl y Clarel no se leen: cortan a los robots o no publican la tabla en texto.
+Después: pasar las comprobaciones de abajo, cambiar `NT_V` en `index.html` y publicar. Si un súper responde 202, 403, 429 o 503, el lector para solo: **no insistir** (AGENTS.md §2). **Alcampo y Bonpreu** sí publican ingredientes y tabla, pero frenan a los robots rápidos: no usar `lee.py` con ellos. Los lee `catalog-ocado` en el servidor, dentro de su cupo de siempre, y los guarda en `c_nutri_raw`. Froiz (403), Aldi, Lidl y Clarel no se leen: cortan a los robots o no publican la tabla en texto. **Yuka tampoco:** sus condiciones prohíben recoger sus datos con programas y usarlos con ánimo de lucro.
 
 Las recetas cambian. Una vez al año conviene releerlo todo: `lee.py <súper> .8 --todo`.
 
