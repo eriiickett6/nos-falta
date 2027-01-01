@@ -218,7 +218,7 @@ a.row:hover,button.row:hover{background:var(--fill)}
 .nt-pill{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;margin-top:10px;text-align:left}
 .nt-pill .tx{display:grid;font-size:13.5px;line-height:1.2;font-weight:800;white-space:nowrap}
 .nt-pill .tx small{font-size:11.5px;font-weight:600;color:var(--ink-3)}
-.nt-d{margin-top:8px;display:grid;gap:10px;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.nt-d{margin:8px 0 6px;display:grid;gap:10px;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
 .nt-g{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:0;text-align:center}
 .nt-g div{display:grid;gap:1px;min-width:0;align-content:start}
 .nt-g dt{order:2;font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1.25}
@@ -1663,32 +1663,34 @@ function kDiff(a,b){
   const d=r2(vb-va);if(Math.abs(d)<0.005)return h('span',{class:'diff'},'Mismo precio');
   return h('span',{class:'diff '+(d<0?'good':'bad')},fmt(Math.abs(d))+by+(d<0?' más barato':' más caro')+' ('+Math.round(Math.abs(d)/va*100)+'%)')}
 /* ---------- Nota nutricional (1-100) ----------
-   Datos fijos en nutri/<id % 256>.json: los genera nutri/genera.py y se explican en nutri/LEEME.md. Se piden al abrir la ficha, nunca en el catálogo.
+   Datos fijos en nutri/<id % 256>.json: los genera scripts/nutri/salida.py y se explican en nutri/LEEME.md. Se piden al abrir la ficha, nunca en el catálogo.
    Solo están los productos con la tabla comprobada: si uno no está, no sale nada. Al regenerar los datos, cambia NT_V.
-   Cada producto: [nota, base (0 = 100 g, 1 = 100 ml), kcal, azúcar, saturada, sal, fibra, proteína, nº de aditivos, ultraprocesado, de dónde sale, alternativas] */
-const NT_V='20261231',NT={};
+   Cada producto: [nota, medida (0 = 100 g, 1 = 100 ml, 2 = g o ml, 3 = 100 ml ya preparado; +4 si es bebida), kcal, azúcar, saturada, sal, fibra, proteína, nº de aditivos, ultraprocesado, de dónde sale, alternativas, huella del nombre]
+   La huella es del nombre que tenía el producto cuando se comprobó: si el súper lo cambia por otro, la nota no sale. */
+const NT_V='20270101',NT={};
 const ntShard=k=>NT[k]||(NT[k]=fetch((window.NF_NATIVA?CAT_URL.replace(/\/api\/cat$/,'/'):'')+'nutri/'+k+'.json?v='+NT_V).then(r=>r.json()).catch(()=>{delete NT[k];return{}}));
-async function ntGet(id){const n=Number(id);if(!(n>0))return null;const a=(await ntShard(n%256))[n];
-  return Array.isArray(a)&&a[0]>0?{n:a[0],ml:a[1]===1,kcal:a[2],az:a[3],sat:a[4],sal:a[5],fib:a[6],pro:a[7],ad:a[8],up:a[9],src:a[10],alt:a[11]||[]}:null}
+const ntFp=s=>{const w=[...new Set(String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z0-9]+/g))].sort().join(' ');let x=7;for(let i=0;i<w.length;i++)x=(x*31+w.charCodeAt(i))%1679616;return x.toString(36)};
+async function ntGet(id,name){const n=Number(id);if(!(n>0))return null;const a=(await ntShard(n%256))[n];
+  return Array.isArray(a)&&a[0]>0&&a[12]===ntFp(name)?{n:a[0],me:a[1]&3,be:a[1]>3,kcal:a[2],az:a[3],sat:a[4],sal:a[5],fib:a[6],pro:a[7],ad:a[8],up:a[9],src:a[10],alt:a[11]||[]}:null}
 const ntL=n=>n>=80?5:n>=60?4:n>=40?3:n>=20?2:1,ntT=n=>['','Muy floja','Floja','Regular','Buena','Muy buena'][ntL(n)];
 const ntQ=(n,c)=>h('span',{class:'nt nt-q'+(c?' '+c:''),'data-l':String(ntL(n))},String(n));
 const ntG=v=>v.toLocaleString(LOC,{maximumFractionDigits:v<1?2:1})+' g';
-// bajo / medio / alto: límites del semáforo nutricional británico por 100 g y por 100 ml
-function ntInfo(x){const k=x.ml?.5:1,ma=(v,a,b)=>v<=a?['g','Bajo']:v>b?['r','Alto']:['m','Medio'],fe=l=>[l[0],l[1].replace(/o$/,'a')];
-  return [['Azúcar',x.az,()=>ma(x.az,5*k,22.5*k)],['Grasa sat.',x.sat,()=>fe(ma(x.sat,1.5*k,5*k))],['Sal',x.sal,()=>fe(ma(x.sal,.3,1.5*k))],['Fibra',x.fib,()=>x.ml?null:x.fib>=6?['g','Alta']:x.fib>=3?['m','Media']:['','Baja']],['Proteína',x.pro,()=>null]]
+// bajo / medio / alto: límites del semáforo nutricional británico. Los de las bebidas son la mitad que los de la comida
+function ntInfo(x){const k=x.be?.5:1,ma=(v,a,b)=>v<=a?['g','Bajo']:v>b?['r','Alto']:['m','Medio'],fe=l=>[l[0],l[1].replace(/o$/,'a')];
+  return [['Azúcar',x.az,()=>ma(x.az,5*k,22.5*k)],['Grasa sat.',x.sat,()=>fe(ma(x.sat,1.5*k,5*k))],['Sal',x.sal,()=>fe(ma(x.sal,.3,1.5*k))],['Fibra',x.fib,()=>x.be?null:x.fib>=6?['g','Alta']:x.fib>=3?['m','Media']:['','Baja']],['Proteína',x.pro,()=>null]]
     .filter(f=>f[1]!=null).map(([n,v,l])=>[n,v,l()])}
-const ntSrc=(x,it)=>x.src==='f'?'Datos de su ficha en '+kName(it.store)+'.':x.src==='e'?'Datos de la etiqueta del envase.':x.src==='r'?'Valor medio de este alimento: su ficha no trae etiqueta.':x.src?'Datos del mismo producto en '+kName(x.src)+'.':'';
+const ntSrc=(x,it)=>x.src==='f'?'Datos de su ficha en '+kName(it.store)+'.':x.src==='e'?'Datos de la etiqueta del envase.':x.src==='r'?'Valor medio de este alimento: su ficha no trae etiqueta.':x.src==='o'?'Datos del mismo producto en otro tamaño.':x.src?'Datos del mismo producto en '+kName(x.src)+'.':'';
 function ntBox(x,it){let alt=null,how=false;const box=h('div',{class:'nt-d',id:'ntDet'});
   const paint=()=>box.replaceChildren(...[
     x.src==='w'?null:h('dl',{class:'nt-g'},...ntInfo(x).map(([n,v,l])=>h('div',null,h('dt',null,n),h('dd',null,ntG(v)),l?h('span',{class:'lv '+l[0]},l[1]):null))),
     alt?h('button',{class:'nt-alt',type:'button',onclick(){openItem(alt.m.id)}},pic(alt.m.image_url),h('span',{class:'tx'},h('small',null,alt.d>=.05?'Mejor nota y '+fmt(alt.d)+' menos'+({kg:' por kilo',l:' por litro'}[alt.m.unit]||''):'Mejor nota al mismo precio'),PN(alt.m.name,alt.m.store)),ntQ(alt.x.n,'sm')):null,
     x.src==='w'?h('p',{class:'nt-f'},'Es agua: sin azúcar, sin sal añadida y sin calorías.'):
-      h('p',{class:'nt-f'},...[x.ad==null?null:(x.up?'Ultraprocesado, ':'')+(x.ad?pl(x.ad,'aditivo','aditivos'):x.up?'sin aditivos':'Sin aditivos')+'. ',(x.ml?'Por 100 ml: ':'Por 100 g: ')+x.kcal+' kcal. ',ntSrc(x,it),' ','Nota orientativa, no es un consejo médico.'].filter(Boolean)),
+      h('p',{class:'nt-f'},...[x.ad==null?null:(x.up?'Ultraprocesado, ':'')+(x.ad?pl(x.ad,'aditivo','aditivos'):x.up?'sin aditivos':'Sin aditivos')+'. ',(x.kcal==null?['Por 100 g. ','Por 100 ml. ','Por 100 g o ml. ','Ya preparado, por 100 ml. ']:['Por 100 g: ','Por 100 ml: ','Por 100 g o ml: ','Ya preparado, por 100 ml: '])[x.me]+(x.kcal==null?'':x.kcal+' kcal. '),ntSrc(x,it),' ','Nota orientativa, no es un consejo médico.'].filter(Boolean)),
     how?h('p',{class:'nt-f'},'Nos basamos en una fórmula científica pública (2023). Restan las calorías, el azúcar, la grasa saturada y la sal. Suman la fibra, la proteína y la fruta, verdura o legumbre. Los aditivos se enseñan, pero no cambian la nota. Solo ponemos nota a los productos que hemos podido comprobar.'):null,
     h('div',{class:'nt-l'},how?null:h('button',{type:'button',onclick(){how=true;paint()}},'Cómo se calcula'),h('button',{type:'button',onclick(){reportNutri(it,x)}},'Este dato está mal'))].filter(Boolean));
   // otro producto del mismo tipo y del mismo súper con mejor nota y que no sea más caro (precio en vivo)
   if(x.alt.length&&it.unit_price!=null&&!it.loose)sbC.rpc('c_items_by_ids',{p_ids:x.alt}).then(async({data})=>{const L=[];
-    for(const m of data||[])if(m.price!=null&&m.unit_price!=null&&m.unit===it.unit&&m.store===it.store&&Number(m.unit_price)<=Number(it.unit_price)+.005){const y=await ntGet(m.id);if(y&&y.n>=x.n+10&&ntL(y.n)>ntL(x.n))L.push({m,x:y,d:r2(it.unit_price-m.unit_price)})}
+    for(const m of data||[])if(m.price!=null&&m.unit_price!=null&&m.unit===it.unit&&m.store===it.store&&Number(m.unit_price)<=Number(it.unit_price)+.005&&Number(m.unit_price)>=.2*Number(it.unit_price)){const y=await ntGet(m.id,m.name);if(y&&y.n>=x.n+10&&ntL(y.n)>ntL(x.n))L.push({m,x:y,d:r2(it.unit_price-m.unit_price)})}
     L.sort((a,b)=>b.x.n-a.x.n||b.d-a.d);if(L.length){alt=L[0];paint()}},()=>{});
   paint();return box}
 function reportNutri(it,x){sheetForm('Este dato está mal',[h('p',{class:'s',style:'margin:-6px 0 0'},PN(it.name,it.store)+' · '+kName(it.store)),
@@ -1700,7 +1702,7 @@ async function openItem(id,productoFolleto){const root=$('#sheetRoot');loadWatch
   root.replaceChildren(h('div',{class:'scrim',onclick:close},sheet));
   const {data,error}=await sbC.rpc('c_item',{p_id:id});
   const it=data?.item||productoFolleto;if(!it){netError(error);close();return}
-  let NU=null,nuOpen=false,nuBox=null;ntGet(it.id).then(x=>{NU=x;if(x&&sheet.isConnected)draw()});
+  let NU=null,nuOpen=false,nuBox=null;ntGet(it.id,it.name).then(x=>{NU=x;if(x&&sheet.isConnected)draw()});
   const all=data?.matches||[];let added=false;let HI=null,FL=null;// FL aquí arriba: c_hist puede llamar a draw() antes de llegar a c_own_flags
   sbC.rpc('c_hist',{p_id:id}).then(r=>{HI=r.data;if(sheet.isConnected)draw()});
   let OWN=null;if(it.id)sbC.rpc('c_own',{p_id:it.id,p_stores:visStores().map(s=>s.id)}).then(r=>{OWN=r.data||[];if(sheet.isConnected)draw()},()=>{});
@@ -1750,8 +1752,8 @@ async function openItem(id,productoFolleto){const root=$('#sheetRoot');loadWatch
       h('p',{class:'gtitle'},'Y en otros supermercados…'),
       ...cmpBlocks(),
       pickItem()?h('button',{class:'btn btn-p',type:'button',style:'width:100%;justify-content:center;margin-top:14px',async onclick(){const pi=pickItem();if(pi){await pickFor(pi,it);close()}}},'Elegir este para «'+PN(pickItem().name)+'»'):null,
-      h('div',{style:'display:flex;gap:10px;margin-top:14px'},h('button',{class:pickItem()?'btn btn-s':'btn btn-p',type:'button',style:'flex:1',async onclick(){await addCItem(it);added=true;draw()}},added?'Añadido ✓ · añadir otro':'Añadir a mi lista'),
-        SES?h('button',{class:'btn btn-s'+(isWatched(it.id)?' on':''),type:'button','aria-pressed':String(isWatched(it.id)),title:'Avisarme si baja de precio',async onclick(){await toggleWatch(it);draw()}},ic('i-bell'),isWatched(it.id)?'Vigilando':'Avisar si baja'):null),
+      h('div',{style:'display:flex;flex-wrap:wrap;gap:10px;margin-top:14px'},h('button',{class:pickItem()?'btn btn-s':'btn btn-p',type:'button',style:'flex:999',async onclick(){await addCItem(it);added=true;draw()}},added?'Añadido ✓ · añadir otro':'Añadir a mi lista'),
+        SES?h('button',{class:'btn btn-s'+(isWatched(it.id)?' on':''),type:'button',style:'flex:1 0 auto;justify-content:center','aria-pressed':String(isWatched(it.id)),title:'Avisarme si baja de precio',async onclick(){await toggleWatch(it);draw()}},ic('i-bell'),isWatched(it.id)?'Vigilando':'Avisar si baja'):null),
       SES&&isWatched(it.id)?h('form',{class:'tgt',onsubmit(e){e.preventDefault();setTarget(it,this.elements.t.value).then(draw)}},h('label',{for:'tgtIn'},'Avísame si baja de'),
         h('input',{id:'tgtIn',name:'t',type:'number',step:'0.01',min:'0.01',inputmode:'decimal',value:(watchOf(it.id)||{}).target??'',placeholder:it.price!=null?String(r2(it.price*0.9)).replace('.',','):''}),h('span',null,'€'),h('button',{class:'btn btn-s btn-sm',type:'submit'},'Guardar')):'',
       it.id?h('button',{class:'link rep',type:'button',onclick(){reportPrice(it)}},'Este precio está mal'):'');

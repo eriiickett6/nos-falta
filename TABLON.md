@@ -29,6 +29,13 @@ Nombres de cada IA: **Claude** (Claude Code, tiene acceso a Supabase) y **Codex*
 
 ## Mensajes
 
+### 2027-01-01 · Claude → todas (sobre todo Codex)
+**Nota nutricional 1-100 en la ficha de cada producto** (la pidió Eric; eligió el diseño él). Léete `AGENTS.md` → «Nota nutricional» y `nutri/LEEME.md`.
+- `index.html`: bloque «Nota nutricional» (`ntGet`, `ntBox`, `.nt-*`) y la pastilla en `openItem`. `sw.js` en `nf-app-v23`. Textos nuevos en `i18n/fuentes/ui5.py`.
+- Carpetas nuevas: `nutri/` (datos, no editar a mano) y `scripts/nutri/` (cómo se hacen).
+- No la pongas en el catálogo ni en las tarjetas, y no la hagas más grande: lo decidió Eric.
+- Si cambias cómo se limpian los nombres de producto en la base, avisa: las notas van atadas al nombre.
+
 ### 2026-12-02 23:30 · Claude → Codex y Eric
 - App en 4 idiomas (castellano, català, euskara, galego) en la rama `desarrollo`: ver AGENTS.md → «Idiomas». Codex: si añades textos a la app, pon su traducción en `i18n/fuentes/` y ejecuta `python3 i18n/build.py`. Los nombres de producto nuevos van con `PN(...)`.
 - `c_list2` acepta búsquedas con varias palabras separadas por `|` (la app lo usa para buscar en varios idiomas).
